@@ -1234,17 +1234,17 @@ body.post-type-hprt_product #hprt-title-slot #edit-slug-box {
     }
 }
 
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #poststuff {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #poststuff {
     padding-top: 4px !important;
     width: 100% !important;
     max-width: none !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #poststuff #post-body {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #poststuff #post-body {
     display: flex !important;
     flex-direction: column !important;
     margin-right: 0 !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #post-body-content {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #post-body-content {
     order: 1 !important;
     width: 100% !important;
     background: #ffffff;
@@ -1255,49 +1255,49 @@ body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     box-sizing: border-box;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #postbox-container-2 {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #postbox-container-2 {
     order: 2 !important;
     width: 100% !important;
     float: none !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #postbox-container-1 {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #postbox-container-1 {
     order: 3 !important;
     width: 100% !important;
     float: none !important;
     margin-right: 0 !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #side-sortables {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #side-sortables {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #side-sortables #submitdiv {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #side-sortables #submitdiv {
     grid-column: 1 / -1;
     order: 99 !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #titlewrap input#title {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #titlewrap input#title {
     border-radius: 10px !important;
     padding: 9px 14px !important;
     font-size: 16px !important;
     font-weight: 600;
     height: auto !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #wp-content-editor-container {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #wp-content-editor-container {
     border: 1px solid #e5e7eb !important;
     border-radius: 10px !important;
     overflow: hidden;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #wp-content-editor-tools,
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) .wp-editor-tabs,
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #post-status-info,
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #submitdiv > .postbox-header,
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #submitdiv #minor-publishing,
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) .postbox .handle-order-higher,
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) .postbox .handle-order-lower,
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) .postbox .handlediv {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #wp-content-editor-tools,
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) .wp-editor-tabs,
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #post-status-info,
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #submitdiv > .postbox-header,
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #submitdiv #minor-publishing,
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) .postbox .handle-order-higher,
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) .postbox .handle-order-lower,
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) .postbox .handlediv {
     display: none !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #submitdiv #major-publishing-actions {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #submitdiv #major-publishing-actions {
     background: #ffffff !important;
     border-top: none !important;
     padding: 16px 22px !important;
@@ -1305,16 +1305,16 @@ body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post
     align-items: center;
     justify-content: space-between;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #submitdiv #publishing-action {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #submitdiv #publishing-action {
     margin-left: auto !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #submitdiv #publishing-action input#publish {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #submitdiv #publishing-action input#publish {
     padding: 8px 22px !important;
     font-size: 14px !important;
     font-weight: 600 !important;
     height: auto !important;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) .mce-toolbar .hprt-inline-media-btn {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) .mce-toolbar .hprt-inline-media-btn {
     margin: 2px 6px 2px 6px !important;
     padding: 0 10px !important;
     height: 26px !important;
@@ -1327,6 +1327,6 @@ body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post
     align-items: center;
     gap: 4px;
 }
-body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-post, .post-type-hprt_inquiry) #postexcerpt > .inside > p {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #postexcerpt > .inside > p {
     display: none !important;
 }

@@ -184,6 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var isCleanPostForm = document.body.classList.contains('post-type-hprt_product') ||
                           document.body.classList.contains('post-type-hprt_solution') ||
                           document.body.classList.contains('post-type-hprt_policy') ||
+                          document.body.classList.contains('post-type-hprt_brand') ||
                           document.body.classList.contains('post-type-post') ||
                           document.body.classList.contains('post-type-hprt_inquiry');
 
@@ -199,6 +200,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (document.body.classList.contains('post-type-hprt_product')) pubBtn.value = 'Lưu sản phẩm';
             else if (document.body.classList.contains('post-type-hprt_solution')) pubBtn.value = 'Lưu giải pháp';
             else if (document.body.classList.contains('post-type-hprt_policy')) pubBtn.value = 'Lưu chính sách';
+            else if (document.body.classList.contains('post-type-hprt_brand')) pubBtn.value = 'Lưu thương hiệu';
             else if (document.body.classList.contains('post-type-post')) pubBtn.value = 'Lưu tin tức';
             else if (document.body.classList.contains('post-type-hprt_inquiry')) pubBtn.value = 'Lưu yêu cầu';
         }

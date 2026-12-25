@@ -81,6 +81,27 @@ function hprt_vn_register_post_types(): void {
         'taxonomies'    => ['hprt_industry'],
     ]);
 
+    register_post_type('hprt_brand', [
+        'labels' => [
+            'name'          => 'Thương hiệu',
+            'singular_name' => 'Thương hiệu',
+            'add_new'       => 'Thêm thương hiệu',
+            'add_new_item'  => 'Thêm thương hiệu mới',
+            'edit_item'     => 'Chỉnh sửa thương hiệu',
+            'new_item'      => 'Thương hiệu mới',
+            'search_items'  => 'Tìm thương hiệu',
+            'not_found'     => 'Không tìm thấy thương hiệu',
+            'menu_name'     => 'Thương hiệu',
+        ],
+        'public'        => false,
+        'show_ui'       => true,
+        'show_in_menu'  => true,
+        'menu_icon'     => 'dashicons-tag',
+        'menu_position' => 6,
+        'supports'      => ['title', 'editor', 'thumbnail'],
+        'show_in_rest'  => true,
+    ]);
+
     register_post_type('hprt_policy', [
         'labels' => [
             'name'          => 'Chính sách & Điều khoản',
@@ -167,3 +188,72 @@ add_action('manage_hprt_inquiry_posts_custom_column', function (string $col, int
         echo esc_html(get_post_meta($post_id, $map[$col], true) ?: '—');
     }
 }, 10, 2);
+
+add_filter('manage_hprt_brand_posts_columns', function (array $cols): array {
+    return [
+        'cb'           => $cols['cb'],
+        'title'        => 'Tên thương hiệu',
+        'brand_tag'    => 'Mô tả ngắn',
+        'brand_url'    => 'Đường dẫn đích',
+        'brand_order'  => 'Thứ tự',
+        'date'         => 'Ngày cập nhật',
+    ];
+});
+
+add_action('manage_hprt_brand_posts_custom_column', function (string $col, int $post_id): void {
+    if ($col === 'brand_tag') {
+        echo esc_html(get_post_meta($post_id, '_hprt_brand_tagline', true) ?: '—');
+    } elseif ($col === 'brand_url') {
+        $u = get_post_meta($post_id, '_hprt_brand_url', true);
+        echo $u ? '<code>' . esc_html($u) . '</code>' : '—';
+    } elseif ($col === 'brand_order') {
+        echo esc_html((string) (get_post_meta($post_id, '_hprt_brand_order', true) ?: 0));
+    }
+}, 10, 2);
+
+add_action('add_meta_boxes', function (): void {
+    add_meta_box(
+        'hprt_brand_details_box',
+        'Thông tin liên kết & Thứ tự hiển thị',
+        function (WP_Post $post): void {
+            wp_nonce_field('hprt_vn_save_brand', 'hprt_vn_brand_nonce');
+            $tagline = (string) get_post_meta($post->ID, '_hprt_brand_tagline', true);
+            $url     = (string) get_post_meta($post->ID, '_hprt_brand_url', true);
+            $order   = (int) (get_post_meta($post->ID, '_hprt_brand_order', true) ?: 0);
+            ?>
+            <div class="hprt-mb-grid">
+                <div class="hprt-mb-field">
+                    <label for="hprt_brand_tagline">Mô tả ngắn / Khẩu hiệu</label>
+                    <input type="text" id="hprt_brand_tagline" name="hprt_brand_tagline" value="<?php echo esc_attr($tagline); ?>" placeholder="Ví dụ: Máy in hóa đơn nhiệt POS hàng đầu">
+                </div>
+                <div class="hprt-mb-field">
+                    <label for="hprt_brand_order">Thứ tự hiển thị</label>
+                    <input type="number" id="hprt_brand_order" name="hprt_brand_order" value="<?php echo esc_attr((string) $order); ?>" min="0" max="999">
+                </div>
+                <div class="hprt-mb-field hprt-mb-full">
+                    <label for="hprt_brand_url">Đường dẫn đích khi bấm vào (URL)</label>
+                    <input type="text" id="hprt_brand_url" name="hprt_brand_url" value="<?php echo esc_attr($url); ?>" placeholder="Ví dụ: /danh-muc/may-in-hoa-don-pos/ hoặc https://...">
+                </div>
+            </div>
+            <?php
+        },
+        'hprt_brand',
+        'normal',
+        'high'
+    );
+});
+
+add_action('save_post_hprt_brand', function (int $post_id): void {
+    if (!isset($_POST['hprt_vn_brand_nonce']) || !wp_verify_nonce($_POST['hprt_vn_brand_nonce'], 'hprt_vn_save_brand')) {
+        return;
+    }
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+        return;
+    }
+    if (!current_user_can('edit_post', $post_id)) {
+        return;
+    }
+    update_post_meta($post_id, '_hprt_brand_tagline', sanitize_text_field($_POST['hprt_brand_tagline'] ?? ''));
+    update_post_meta($post_id, '_hprt_brand_url', sanitize_text_field($_POST['hprt_brand_url'] ?? ''));
+    update_post_meta($post_id, '_hprt_brand_order', absint($_POST['hprt_brand_order'] ?? 0));
+});

@@ -218,6 +218,7 @@ foreach ($solutions as $s) {
 $pages = [
     'trang-chu' => ['title' => 'Trang chủ', 'template' => ''],
     'gioi-thieu' => ['title' => 'Về HPRT & Multimex Việt Nam', 'template' => 'pages/page-about.php'],
+    'thuong-hieu' => ['title' => 'Thương hiệu HPRT', 'template' => 'pages/page-brands.php'],
     'ho-tro-tai-ve' => ['title' => 'Hỗ trợ & Tải Driver', 'template' => 'pages/page-downloads.php'],
     'tin-tuc' => ['title' => 'Tin tức & Dự án tại Việt Nam', 'template' => ''],
     'lien-he' => ['title' => 'Liên hệ & Chi nhánh Multimex', 'template' => 'pages/page-contact.php'],

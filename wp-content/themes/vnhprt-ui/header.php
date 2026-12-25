@@ -92,7 +92,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                         </div>
                     </li>
 
-                    <li class="hprt-nav-item"><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>" class="hprt-nav-link <?php echo is_page('gioi-thieu') ? 'active' : ''; ?>">Thương hiệu</a></li>
+                    <li class="hprt-nav-item"><a href="<?php echo esc_url(home_url('/thuong-hieu/')); ?>" class="hprt-nav-link <?php echo is_page('thuong-hieu') ? 'active' : ''; ?>">Thương hiệu</a></li>
 
                     <li class="hprt-nav-item has-hprt-nav-dropdown">
                         <a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>" class="hprt-nav-link <?php echo is_page('ho-tro-tai-ve') ? 'active' : ''; ?>">Tải về</a>
@@ -318,6 +318,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
             <ul class="hprt-nav-accordion">
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/')); ?>" class="hprt-nav-drawer-link">Trang chủ</a></li>
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="hprt-nav-drawer-link">Tất cả sản phẩm</a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/thuong-hieu/')); ?>" class="hprt-nav-drawer-link">Thương hiệu</a></li>
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/giai-phap/')); ?>" class="hprt-nav-drawer-link">Giải pháp</a></li>
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>" class="hprt-nav-drawer-link">Tải về &amp; Driver</a></li>
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>" class="hprt-nav-drawer-link">Tin tức &amp; Dự án</a></li>

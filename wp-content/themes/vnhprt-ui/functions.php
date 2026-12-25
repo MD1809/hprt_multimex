@@ -28,7 +28,8 @@ add_action('wp_enqueue_scripts', function (): void {
     wp_enqueue_style('hprt-newh-style', $v . '/newh/style.css', ['hprt-main'], HPRT_THEME_VERSION);
     wp_enqueue_style('hprt-select2', $v . '/styles/select2.css', ['hprt-newh-style'], HPRT_THEME_VERSION);
     wp_enqueue_style('hprt-xp', $v . '/newhprt/styles/xp.css', ['hprt-select2'], HPRT_THEME_VERSION);
-    wp_enqueue_style('hprt-vn-exact', HPRT_THEME_URI . '/assets/css/vn-exact.css', ['hprt-xp'], HPRT_THEME_VERSION);
+    $css_ver = file_exists(HPRT_THEME_DIR . '/assets/css/vn-exact.css') ? (string) filemtime(HPRT_THEME_DIR . '/assets/css/vn-exact.css') : HPRT_THEME_VERSION;
+    wp_enqueue_style('hprt-vn-exact', HPRT_THEME_URI . '/assets/css/vn-exact.css', ['hprt-xp'], $css_ver);
 
     wp_enqueue_script('hprt-jq', $v . '/newhprt/js/jquery.min.js', [], HPRT_THEME_VERSION, false);
     wp_enqueue_script('hprt-swiper-js', $v . '/newhprt/js/swiper.min.js', ['hprt-jq'], HPRT_THEME_VERSION, true);
@@ -38,7 +39,8 @@ add_action('wp_enqueue_scripts', function (): void {
     wp_enqueue_script('hprt-main-js', $v . '/newhprt/js/main.js', ['hprt-jq', 'hprt-velocity'], HPRT_THEME_VERSION, true);
     wp_enqueue_script('hprt-newh-script', $v . '/newh/script.js', ['hprt-jq'], HPRT_THEME_VERSION, true);
     wp_enqueue_script('hprt-select2-js', $v . '/js/select2.js', ['hprt-jq'], HPRT_THEME_VERSION, true);
-    wp_enqueue_script('hprt-vn-exact-js', HPRT_THEME_URI . '/assets/js/vn-exact.js', ['hprt-main-js', 'hprt-swiper-js', 'hprt-countto'], HPRT_THEME_VERSION, true);
+    $js_ver = file_exists(HPRT_THEME_DIR . '/assets/js/vn-exact.js') ? (string) filemtime(HPRT_THEME_DIR . '/assets/js/vn-exact.js') : HPRT_THEME_VERSION;
+    wp_enqueue_script('hprt-vn-exact-js', HPRT_THEME_URI . '/assets/js/vn-exact.js', ['hprt-main-js', 'hprt-swiper-js', 'hprt-countto'], $js_ver, true);
 
     wp_localize_script('hprt-vn-exact-js', 'hprtVnConfig', [
         'ajaxUrl' => admin_url('admin-ajax.php'),

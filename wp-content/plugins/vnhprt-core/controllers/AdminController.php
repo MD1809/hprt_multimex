@@ -118,6 +118,7 @@ add_filter('menu_order', function (array $menu_order): array {
         'edit-tags.php?taxonomy=hprt_category&post_type=hprt_product',
         'edit.php?post_type=hprt_product',
         'edit-tags.php?taxonomy=hprt_industry&post_type=hprt_product',
+        'edit.php?post_type=hprt_brand',
         'edit.php',
         'upload.php',
         'edit.php?post_type=hprt_solution',
@@ -260,13 +261,13 @@ add_action('admin_head', 'hprt_vn_render_admin_favicon', 5);
 add_action('login_head', 'hprt_vn_render_admin_favicon', 5);
 
 add_filter('use_block_editor_for_post_type', function (bool $use_block_editor, string $post_type): bool {
-    if (in_array($post_type, ['hprt_product', 'hprt_solution', 'hprt_policy', 'post'], true)) {
+    if (in_array($post_type, ['hprt_product', 'hprt_solution', 'hprt_policy', 'hprt_brand', 'post'], true)) {
         return false;
     }
     return $use_block_editor;
 }, 10, 2);
 
-foreach (['hprt_product', 'hprt_solution', 'hprt_policy', 'post', 'hprt_inquiry'] as $pt_layout) {
+foreach (['hprt_product', 'hprt_solution', 'hprt_policy', 'hprt_brand', 'post', 'hprt_inquiry'] as $pt_layout) {
     add_filter("get_user_option_screen_layout_{$pt_layout}", fn(): int => 1);
     add_filter("get_user_option_closedpostboxes_{$pt_layout}", fn(): array => []);
     add_filter("get_user_option_metaboxhidden_{$pt_layout}", fn(): array => []);
@@ -277,6 +278,7 @@ add_filter('enter_title_here', function (string $title, WP_Post $post): string {
         'hprt_product'  => 'Tên sản phẩm',
         'hprt_solution' => 'Tên giải pháp',
         'hprt_policy'   => 'Tiêu đề chính sách',
+        'hprt_brand'    => 'Tên thương hiệu (vd: HPRT, Hanin, iDPRT...)',
         'post'          => 'Tiêu đề tin tức',
         'hprt_inquiry'  => 'Tiêu đề yêu cầu / Tên khách hàng',
         default         => $title,
@@ -288,6 +290,7 @@ add_action('edit_form_top', function (WP_Post $post): void {
         'hprt_product'  => ['url' => admin_url('edit.php?post_type=hprt_product'), 'label' => 'Quay lại danh sách sản phẩm'],
         'hprt_solution' => ['url' => admin_url('edit.php?post_type=hprt_solution'), 'label' => 'Quay lại danh sách giải pháp'],
         'hprt_policy'   => ['url' => admin_url('edit.php?post_type=hprt_policy'), 'label' => 'Quay lại danh sách chính sách'],
+        'hprt_brand'    => ['url' => admin_url('edit.php?post_type=hprt_brand'), 'label' => 'Quay lại danh sách thương hiệu'],
         'post'          => ['url' => admin_url('edit.php'), 'label' => 'Quay lại danh sách tin tức'],
         'hprt_inquiry'  => ['url' => admin_url('edit.php?post_type=hprt_inquiry'), 'label' => 'Quay lại danh sách yêu cầu'],
     ];
