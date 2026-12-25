@@ -11,11 +11,17 @@ $news_imgs = [
 ?>
 
 <div class="Home-banner-top">
+    <?php
+    $banners     = function_exists('hprt_vn_get_banners') ? hprt_vn_get_banners() : [];
+    $home_pc     = !empty($banners['home_pc']) ? $banners['home_pc'] : hprt_image_url('banners/pc-moved-to-haningroup.jpg');
+    $home_mobile = !empty($banners['home_mobile']) ? $banners['home_mobile'] : hprt_image_url('banners/m-moved-to-haningroup.jpg');
+    $home_link   = !empty($banners['home_link']) ? $banners['home_link'] : get_post_type_archive_link('hprt_product');
+    ?>
     <section class="home-banner-single">
-        <a class="banner-link" href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>">
+        <a class="banner-link" href="<?php echo esc_url($home_link); ?>">
             <picture>
-                <source media="(max-width: 767px)" srcset="<?php echo esc_url(hprt_image_url('banners/m-moved-to-haningroup.jpg')); ?>">
-                <img src="<?php echo esc_url(hprt_image_url('banners/pc-moved-to-haningroup.jpg')); ?>" alt="HPRT Việt Nam – Giải pháp in ấn thông minh & thiết bị mã vạch" fetchpriority="high">
+                <source media="(max-width: 767px)" srcset="<?php echo esc_url($home_mobile); ?>">
+                <img src="<?php echo esc_url($home_pc); ?>" alt="HPRT Việt Nam – Giải pháp in ấn thông minh & thiết bị mã vạch" fetchpriority="high">
             </picture>
         </a>
     </section>

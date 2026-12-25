@@ -172,3 +172,82 @@ jQuery(function ($) {
         });
     });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    var filterCard = document.getElementById('hprtProdFilterCard');
+    if (!filterCard) return;
+
+    var toggleBtn = document.getElementById('hprtPfToggle');
+    var resetBtn = document.getElementById('hprtPfReset');
+    var emptyBox = document.getElementById('hprtPfEmpty');
+    var emptyReset = document.getElementById('hprtPfEmptyReset');
+    var chips = filterCard.querySelectorAll('.hprt-pf-chip');
+    var cards = document.querySelectorAll('.hprt-prod-card');
+    var groups = document.querySelectorAll('.hprt-cat-group');
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+            filterCard.classList.toggle('is-collapsed');
+        });
+    }
+
+    function applyFilters() {
+        var activeModels = [];
+        var activeInds = [];
+        var activeSpecs = [];
+
+        chips.forEach(function (c) {
+            if (!c.classList.contains('is-active')) return;
+            var t = c.dataset.filterType;
+            var v = c.dataset.filterVal;
+            if (t === 'model') activeModels.push(v);
+            else if (t === 'industry') activeInds.push(v);
+            else if (t === 'spec') activeSpecs.push(v);
+        });
+
+        var hasFilter = activeModels.length > 0 || activeInds.length > 0 || activeSpecs.length > 0;
+        if (resetBtn) resetBtn.style.display = hasFilter ? 'inline-block' : 'none';
+
+        var totalVisible = 0;
+        cards.forEach(function (card) {
+            var m = card.dataset.model || '';
+            var inds = (card.dataset.industries || '').split(',').filter(Boolean);
+            var specs = card.dataset.specs || '';
+
+            var okModel = activeModels.length === 0 || activeModels.indexOf(m) !== -1;
+            var okInd = activeInds.length === 0 || activeInds.some(function (i) { return inds.indexOf(i) !== -1; });
+            var okSpec = activeSpecs.length === 0 || activeSpecs.every(function (s) { return specs.indexOf(s) !== -1; });
+
+            var show = okModel && okInd && okSpec;
+            card.style.display = show ? '' : 'none';
+            if (show) totalVisible++;
+        });
+
+        groups.forEach(function (grp) {
+            var visibleInGrp = 0;
+            grp.querySelectorAll('.hprt-prod-card').forEach(function (c) {
+                if (c.style.display !== 'none') visibleInGrp++;
+            });
+            grp.style.display = visibleInGrp > 0 ? '' : 'none';
+        });
+
+        if (emptyBox) {
+            emptyBox.style.display = totalVisible === 0 ? 'block' : 'none';
+        }
+    }
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            chip.classList.toggle('is-active');
+            applyFilters();
+        });
+    });
+
+    function clearAll() {
+        chips.forEach(function (c) { c.classList.remove('is-active'); });
+        applyFilters();
+    }
+
+    if (resetBtn) resetBtn.addEventListener('click', clearAll);
+    if (emptyReset) emptyReset.addEventListener('click', clearAll);
+});

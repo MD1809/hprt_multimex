@@ -14,11 +14,17 @@ $brands = get_posts([
 ]);
 ?>
 
+<?php
+$banners      = function_exists('hprt_vn_get_banners') ? hprt_vn_get_banners() : [];
+$brands_img   = !empty($banners['brands_img']) ? $banners['brands_img'] : hprt_image_url('brands/brand.jpg');
+$brands_title = !empty($banners['brands_title']) ? $banners['brands_title'] : 'THƯƠNG HIỆU';
+$brands_desc  = !empty($banners['brands_desc']) ? $banners['brands_desc'] : 'Hệ sinh thái thương hiệu HPRT tại Việt Nam';
+?>
 <section class="container-fluid hprt-brands-hero">
-    <img src="<?php echo esc_url(hprt_image_url('brands/brand.jpg')); ?>" alt="Thương hiệu HPRT" class="hprt-brands-hero-bg">
+    <img src="<?php echo esc_url($brands_img); ?>" alt="<?php echo esc_attr($brands_title); ?>" class="hprt-brands-hero-bg">
     <div class="hprt-brands-hero-overlay">
-        <h1>THƯƠNG HIỆU</h1>
-        <p>Hệ sinh thái thương hiệu HPRT tại Việt Nam</p>
+        <h1><?php echo esc_html($brands_title); ?></h1>
+        <p><?php echo esc_html($brands_desc); ?></p>
     </div>
 </section>
 

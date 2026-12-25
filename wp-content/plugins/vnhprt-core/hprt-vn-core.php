@@ -21,6 +21,7 @@ require_once HPRT_VN_CORE_PATH . 'models/ProductMeta.php';
 
 require_once HPRT_VN_CORE_PATH . 'controllers/QuoteController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/DashboardController.php';
+require_once HPRT_VN_CORE_PATH . 'controllers/BannerController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/AdminController.php';
 
 register_activation_hook(__FILE__, function () {

@@ -252,4 +252,70 @@ document.addEventListener('DOMContentLoaded', function () {
             postBodyContent.insertAdjacentElement('afterbegin', descTitle);
         }
     }
+
+    var bannerPickBtns = document.querySelectorAll('.hprt-banner-pick');
+    if (bannerPickBtns.length && window.wp && wp.media) {
+        var setUploaderState = function (targetId, url) {
+            var input = document.getElementById(targetId);
+            var wrap = document.querySelector('.hprt-banner-uploader[data-uploader-id="' + targetId + '"]');
+            if (!input || !wrap) return;
+            input.value = url;
+            var dropzone = wrap.querySelector('.hprt-banner-dropzone');
+            var preview = wrap.querySelector('.hprt-banner-preview');
+            var placeholder = wrap.querySelector('.hprt-banner-placeholder');
+            var actions = wrap.querySelector('.hprt-banner-actions');
+            if (url) {
+                if (dropzone) dropzone.classList.add('has-image');
+                if (preview) { preview.src = url; preview.style.display = 'block'; }
+                if (placeholder) placeholder.style.display = 'none';
+                if (actions) actions.style.display = 'flex';
+            } else {
+                if (dropzone) dropzone.classList.remove('has-image');
+                if (preview) { preview.src = ''; preview.style.display = 'none'; }
+                if (placeholder) placeholder.style.display = 'flex';
+                if (actions) actions.style.display = 'none';
+            }
+        };
+
+        bannerPickBtns.forEach(function (btn) {
+            var openMedia = function (e) {
+                e.preventDefault();
+                var targetId = btn.dataset.target;
+                if (!targetId) return;
+                var frame = wp.media({
+                    title: 'Tải lên hoặc chọn ảnh Banner',
+                    button: { text: 'Sử dụng ảnh này' },
+                    multiple: false
+                });
+                frame.on('select', function () {
+                    var att = frame.state().get('selection').first().toJSON();
+                    setUploaderState(targetId, att.url || '');
+                });
+                frame.open();
+            };
+            btn.addEventListener('click', openMedia);
+            if (btn.classList.contains('hprt-banner-dropzone')) {
+                btn.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') openMedia(e);
+                });
+            }
+        });
+
+        document.querySelectorAll('.hprt-banner-clear').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setUploaderState(btn.dataset.target, '');
+            });
+        });
+
+        var addTagForm = document.getElementById('addtag');
+        if (addTagForm) {
+            addTagForm.addEventListener('submit', function () {
+                setTimeout(function () {
+                    addTagForm.querySelectorAll('.hprt-banner-uploader').forEach(function (wrap) {
+                        setUploaderState(wrap.dataset.uploaderId, '');
+                    });
+                }, 400);
+            });
+        }
+    }
 });
