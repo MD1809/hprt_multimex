@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "may-in-hoa-don-pos",
+    "hprt_slug": "POS-PRINTERS",
+    "name_en": "POS Receipt Printers",
+    "name_vn": "Máy in hóa đơn POS",
+    "description_vn": "Dòng máy in hóa đơn nhiệt tốc độ cao 58mm/80mm cho quầy thu ngân, nhà hàng, siêu thị, chuỗi bán lẻ và bếp.",
+    "order": 1
+  },
+  {
+    "slug": "may-in-ma-vach-tem-nhan",
+    "hprt_slug": "Label-Printers",
+    "name_en": "Barcode / Label Printers",
+    "name_vn": "Máy in mã vạch & Tem nhãn",
+    "description_vn": "Máy in tem nhãn mã vạch để bàn và công nghiệp hỗ trợ in nhiệt trực tiếp / truyền nhiệt gián tiếp, độ phân giải 203/300/600 dpi.",
+    "order": 2
+  },
+  {
+    "slug": "may-in-di-dong",
+    "hprt_slug": "Mobile-Printers",
+    "name_en": "Mobile Printers",
+    "name_vn": "Máy in di động",
+    "description_vn": "Máy in hóa đơn và tem nhãn cầm tay nhỏ gọn kết nối Bluetooth/Wi-Fi, pin dung lượng cao cho giao nhận, kho bãi và bán hàng lưu động.",
+    "order": 3
+  },
+  {
+    "slug": "may-quet-ma-vach",
+    "hprt_slug": "Scanners",
+    "name_en": "Barcode Scanners",
+    "name_vn": "Máy quét mã vạch",
+    "description_vn": "Máy quét mã vạch 1D/2D cầm tay, để bàn và không dây tốc độ cao cho bán lẻ, kho vận, y tế và dây chuyền sản xuất.",
+    "order": 4
+  },
+  {
+    "slug": "thiet-bi-kiem-kho-pda",
+    "hprt_slug": "PDA",
+    "name_en": "PDA & RFID Terminals",
+    "name_vn": "Thiết bị kiểm kho PDA & RFID",
+    "description_vn": "Thiết bị kiểm kho di động Android tích hợp đầu đọc mã vạch 1D/2D và RFID UHF chuyên dụng cho quản lý kho thông minh.",
+    "order": 5
+  },
+  {
+    "slug": "may-in-truyen-nhiet-tto",
+    "hprt_slug": "TTO-Printers",
+    "name_en": "Thermal Transfer Overprinters (TTO)",
+    "name_vn": "Máy in truyền nhiệt TTO công nghiệp",
+    "description_vn": "Giải pháp in date, mã QR, số lô trực tiếp trên bao bì mềm tốc độ cao cho dây chuyền thực phẩm, dược phẩm và đóng gói.",
+    "order": 6
+  },
+  {
+    "slug": "may-in-det-ky-thuat-so",
+    "hprt_slug": "Digital-Textile-Printers",
+    "name_en": "Digital Textile Printers",
+    "name_vn": "Máy in vải kỹ thuật số",
+    "description_vn": "Hệ thống máy in phun kỹ thuật số công nghiệp DTF/DTG và in chuyển nhiệt khổ lớn cho ngành dệt may.",
+    "order": 7
+  },
+  {
+    "slug": "may-in-3d-cong-nghiep",
+    "hprt_slug": "3D-PRINTERS",
+    "name_en": "Industrial / Commercial 3D Printers",
+    "name_vn": "Máy in 3D công nghiệp",
+    "description_vn": "Giải pháp in 3D kim loại (SLM) và nhựa công nghiệp (SLA/FDM) phục vụ tạo mẫu nhanh và sản xuất chính xác.",
+    "order": 8
+  },
+  {
+    "slug": "can-dien-tu-thuong-mai",
+    "hprt_slug": "Commercial-Scale",
+    "name_en": "Commercial Scales & Packaging",
+    "name_vn": "Cân điện tử & Đóng gói",
+    "description_vn": "Cân in tem nhãn AI, cân tính tiền siêu thị và máy bọc màng thực phẩm cho chuỗi bán lẻ hiện đại.",
+    "order": 9
+  },
+  {
+    "slug": "thiet-bi-in-tieu-dung",
+    "hprt_slug": "Consumer-Electronics",
+    "name_en": "Consumer & Portable Printers",
+    "name_vn": "Máy in ảnh & Thiết bị cá nhân",
+    "description_vn": "Máy in ảnh mini, máy in tài liệu A4 di động, máy in nhãn bỏ túi và máy in đơn hàng thương mại điện tử.",
+    "order": 10
+  }
+]

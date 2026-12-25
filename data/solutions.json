@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "catering-industry",
+    "page_url": "Catering-Industry",
+    "title_en": "Catering Industry",
+    "title_vn": "Giải pháp Nhà hàng, F&B & Chuỗi Đồ uống",
+    "summary_vn": "Tối ưu quy trình in hóa đơn order bếp, tem dán ly trà sữa, hóa đơn thanh toán nhanh chóng, chống nước dầu mỡ.",
+    "source_url": "https://www.hprt.com/Solutions/Catering-Industry.html"
+  },
+  {
+    "slug": "retail-industry",
+    "page_url": "Retail-Industry",
+    "title_en": "Retail Industry",
+    "title_vn": "Giải pháp Bán lẻ & Siêu thị",
+    "summary_vn": "Máy in hóa đơn POS tốc độ cao, cân in tem AI và máy quét mã vạch 2D giúp tăng tốc thanh toán và quản lý tồn kho.",
+    "source_url": "https://www.hprt.com/Solutions/Retail-Industry.html"
+  },
+  {
+    "slug": "logistics-industry",
+    "page_url": "Logistics-Industry",
+    "title_en": "Logistics Industry",
+    "title_vn": "Giải pháp Kho vận, Chuyển phát & E-Commerce",
+    "summary_vn": "In đơn vận chuyển tốc độ cao, máy in tem nhãn công nghiệp và PDA kiểm kho chuẩn xác cho chuỗi cung ứng.",
+    "source_url": "https://www.hprt.com/Solutions/Logistics-Industry.html"
+  },
+  {
+    "slug": "healthcare-industry",
+    "page_url": "Healthcare-Industry",
+    "title_en": "Healthcare Industry",
+    "title_vn": "Giải pháp Y tế, Bệnh viện & Dược phẩm",
+    "summary_vn": "In vòng đeo tay bệnh nhân, tem nhãn ống nghiệm, đơn thuốc và mã vạch dược phẩm độ phân giải cao.",
+    "source_url": "https://www.hprt.com/Solutions/Healthcare-Industry.html"
+  }
+]

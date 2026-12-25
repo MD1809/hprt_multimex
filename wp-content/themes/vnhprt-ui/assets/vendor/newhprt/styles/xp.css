@@ -1,0 +1,48 @@
+#online_qq_layer{z-index:999;position:fixed;right:5px;bottom:140px;}
+#online_qq_layer #online_qq_tab a{-moz-transition: all 0.3s;-o-transition: all 0.3s;-webkit-transition: all 0.3s;transition: all 0.3s;-moz-border-radius:0px 0px 0 0;-webkit-border-radius:0px 0px 0 0;border-radius:0px 0px 0 0;}
+#online_qq_layer #online_qq_tab a:hover{text-decoration:none;}
+#floatShow{display:inline-block; background:#f36f2f;width:auto;float:right;height:42px;-moz-border-radius:0px 0px 0 0;-webkit-border-radius:0px 0px 0 0;border-radius:0px 0px 0 0;text-align:center;overflow: hidden;border-bottom:none;}
+#floatShow i{width: 24px;height: auto;display: inline-block;vertical-align: middle;text-align: center;padding: 13px 0 0 0;margin:0 0px 0 15px;float: left;}
+#floatShow i img{width:100%;height: auto;display: inline-block;}
+#floatShow p{color:#fff;font-size:16px;line-height:42px;display:inline-block; vertical-align:middle;padding-right:15px;text-transform:capitalize;text-transform: capitalize;margin:0px 0 0 10px;float: right;vertical-align: middle;}
+#floatHide{display:none;background:#f36f2f;width:100%;text-align:left;height:43px;text-transform:capitalize;padding-left:10px;border-bottom:none;border-bottom:none;-moz-border-radius:0px 0px 0 0;-webkit-border-radius:0px 0px 0 0;border-radius:0px 0px 0 0;max-width: 300px}
+#floatHide p{color:#fff;font-size:16px;line-height:38px;display:inline-block; vertical-align:middle;text-transform:capitalize; margin:4px 0 0 0;}
+#floatHide i{font-size:16px;color:#fff;line-height:42px;float:right;margin:-2px 10px 0 0 ;}
+#onlineService{display:inline;width:100%;overflow: hidden;display:none;background:#fff;border-top:none;max-width: 300px}
+.online_form{position:relative;height:auto;/*overflow-y:scroll;*/border:2px solid #e5e5e5;padding:0}
+.online_form p{font-size:14px;line-height:22px;padding-bottom:20px;text-align:left;color: #888;}
+/*.online_form ul{padding:20px 20px 0 20px;list-style:none;position:relative;}*/
+.online_form ul{padding:10px;list-style:none;position:relative;}
+.online_form ul li{margin-bottom:10px;position:relative;z-index:2;}
+.online_form ul li label{display:inline-block;color:#1a1a1a;margin:5px 20px 5px 5px;font-weight:normal;font-size:14px;}
+.online_form ul .meInput{height:40px;border:1px solid #e5e5e5;width:100%;padding:0 15px;line-height:40px;font-size:14px;color: #111;-moz-border-radius:0px;-webkit-border-radius:0px;border-radius:0px;background: #fff;outline: none;}
+.online_form ul li .meInput:focus{border: 1px solid #f36f2f;}
+.online_form ul .meText{width:100%;padding:5px 10px;border:1px solid #e5e5e5;max-width:100%;height:80px;max-height:100px;font-size:14px;-moz-border-radius:0px;-webkit-border-radius:0px;border-radius:0px;color:#111;background: #fff;line-height: 25px}
+.online_form ul li .meText:focus{border: 1px solid #f36f2f;outline: none;}
+#onlineService {}
+#onlineService .m-more {text-align: left;padding:0 20px;width: 100%}
+.m-more{text-align:left;margin: 0px 0 0 0;width: auto;position: relative;width:auto;}
+.m-more *{transition:all 0.5s ease 0s;display: inline-block;width: 100%;}
+.m-more input{font-size: 14px;line-height:40px;color:#fff;padding: 0px 36px 0;width: auto;position: relative;-moz-border-radius:0px;-webkit-border-radius:0px;border-radius:0px;background: #f36f2f;width: auto;border-color: transparent}
+.m-more input:hover{background: #222;color:#fff;}
+/*.m-more .submit_res{color: #f36f2f;margin-top: 20px;font-size: 14px; font-weight: bold;}*/
+.xp_line img{width: 20px;}
+.meText::-webkit-input-placeholder {color:#333; font-size: 14px;}
+.meText:-moz-placeholder {color:#333;font-size: 14px;}
+.meText::-moz-placeholder {color:#333;font-size: 14px;}
+.meText:-ms-input-placeholder {color:#333;font-size: 14px;}
+.meInput::-webkit-input-placeholder {color:#333;font-size: 14px;}
+.meInput:-moz-placeholder {color:#333;font-size: 14px;}
+.meInput::-moz-placeholder {color:#333;font-size: 14px;}
+.meInput:-ms-input-placeholder {color:#333;font-size: 14px;}
+@media(max-width:768px){
+    #floatShow{width: 50px}
+    #online_qq_layer{/*width: 100%;*/right:5px; bottom:20px;}
+    #online_qq_layer #email{ display: none;}
+    #floatShow i{float: none;margin:10px 10px 0 10px;padding: 0;vertical-align: middle;}
+    #floatShow p{float: none;margin:0;padding: 0;vertical-align: middle;display: none;}
+    #online_qq_layer textarea{min-height: 30px}
+    .online_form{padding: 0}
+    #email_form1 ul p{display: none;}
+    .online_form ul .meText{height:60px;max-height:80px;}
+}
