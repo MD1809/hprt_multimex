@@ -301,6 +301,15 @@ add_action('edit_form_top', function (WP_Post $post): void {
     echo '<div class="hprt-back-bar"><a href="' . esc_url($b['url']) . '" class="hprt-back-link">&larr; ' . esc_html($b['label']) . '</a></div>';
 });
 
+remove_action('admin_color_scheme_picker', 'admin_color_scheme_picker');
+
+add_action('admin_notices', function (): void {
+    global $pagenow;
+    if (in_array($pagenow, ['user-new.php', 'user-edit.php', 'profile.php'], true)) {
+        echo '<div class="hprt-back-bar"><a href="' . esc_url(admin_url('users.php')) . '" class="hprt-back-link">&larr; Quay lại danh sách thành viên</a></div>';
+    }
+});
+
 add_action('enqueue_block_editor_assets', function (): void {
     wp_dequeue_script('elementor-ai-gutenberg');
     wp_deregister_script('elementor-ai-gutenberg');

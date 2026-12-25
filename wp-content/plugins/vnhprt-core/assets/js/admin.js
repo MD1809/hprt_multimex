@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'first_name': 'Nhập họ...',
         'last_name': 'Nhập tên...',
         'url': 'https://...',
+        'pass1': 'Nhập mật khẩu...',
         'blogname': 'Ví dụ: HPRT Việt Nam',
         'blogdescription': 'Mô tả ngắn về website...'
     };
@@ -181,6 +182,34 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    if (document.body.classList.contains('user-new-php') ||
+        document.body.classList.contains('user-edit-php') ||
+        document.body.classList.contains('profile-php')) {
+        var userBackBar = document.querySelector('.hprt-back-bar');
+        var userHeading = document.querySelector('.wrap h1');
+        if (userBackBar && userHeading) {
+            userHeading.insertAdjacentElement('beforebegin', userBackBar);
+        }
+        var profileForm = document.getElementById('your-profile');
+        if (profileForm) {
+            profileForm.querySelectorAll(':scope > h2').forEach(function (h2) {
+                var next = h2.nextElementSibling;
+                if (next && next.tagName === 'TABLE' && next.classList.contains('form-table')) {
+                    var card = document.createElement('div');
+                    card.className = 'hprt-user-card';
+                    var isPersonalOrAbout = next.classList.contains('user-rich-editing-wrap') ||
+                        !!next.querySelector('.user-rich-editing-wrap, .user-syntax-highlighting-wrap, .user-description-wrap, .user-profile-picture');
+                    if (isPersonalOrAbout) {
+                        card.classList.add('is-hidden-section');
+                    }
+                    h2.parentNode.insertBefore(card, h2);
+                    card.appendChild(h2);
+                    card.appendChild(next);
+                }
+            });
+        }
+    }
+
     var isCleanPostForm = document.body.classList.contains('post-type-hprt_product') ||
                           document.body.classList.contains('post-type-hprt_solution') ||
                           document.body.classList.contains('post-type-hprt_policy') ||
@@ -253,29 +282,30 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    var setUploaderState = function (targetId, url) {
+        var input = document.getElementById(targetId);
+        var wrap = document.querySelector('.hprt-banner-uploader[data-uploader-id="' + targetId + '"]');
+        if (!input || !wrap) return;
+        input.value = url;
+        var dropzone = wrap.querySelector('.hprt-banner-dropzone');
+        var preview = wrap.querySelector('.hprt-banner-preview');
+        var placeholder = wrap.querySelector('.hprt-banner-placeholder');
+        var actions = wrap.querySelector('.hprt-banner-actions');
+        if (url) {
+            if (dropzone) dropzone.classList.add('has-image');
+            if (preview) { preview.src = url; preview.style.display = 'block'; }
+            if (placeholder) placeholder.style.display = 'none';
+            if (actions) actions.style.display = 'flex';
+        } else {
+            if (dropzone) dropzone.classList.remove('has-image');
+            if (preview) { preview.src = ''; preview.style.display = 'none'; }
+            if (placeholder) placeholder.style.display = 'flex';
+            if (actions) actions.style.display = 'none';
+        }
+    };
+
     var bannerPickBtns = document.querySelectorAll('.hprt-banner-pick');
     if (bannerPickBtns.length && window.wp && wp.media) {
-        var setUploaderState = function (targetId, url) {
-            var input = document.getElementById(targetId);
-            var wrap = document.querySelector('.hprt-banner-uploader[data-uploader-id="' + targetId + '"]');
-            if (!input || !wrap) return;
-            input.value = url;
-            var dropzone = wrap.querySelector('.hprt-banner-dropzone');
-            var preview = wrap.querySelector('.hprt-banner-preview');
-            var placeholder = wrap.querySelector('.hprt-banner-placeholder');
-            var actions = wrap.querySelector('.hprt-banner-actions');
-            if (url) {
-                if (dropzone) dropzone.classList.add('has-image');
-                if (preview) { preview.src = url; preview.style.display = 'block'; }
-                if (placeholder) placeholder.style.display = 'none';
-                if (actions) actions.style.display = 'flex';
-            } else {
-                if (dropzone) dropzone.classList.remove('has-image');
-                if (preview) { preview.src = ''; preview.style.display = 'none'; }
-                if (placeholder) placeholder.style.display = 'flex';
-                if (actions) actions.style.display = 'none';
-            }
-        };
 
         bannerPickBtns.forEach(function (btn) {
             var openMedia = function (e) {
@@ -317,5 +347,171 @@ document.addEventListener('DOMContentLoaded', function () {
                 }, 400);
             });
         }
+    }
+
+    var syncActionColumns = function () {
+        document.querySelectorAll('table.wp-list-table').forEach(function (table) {
+            var tbody = table.querySelector('tbody');
+            if (!tbody || !tbody.querySelector('.row-actions')) return;
+
+            ['thead', 'tfoot'].forEach(function (secName) {
+                var headerRow = table.querySelector(secName + ' > tr');
+                if (headerRow && !headerRow.querySelector('.column-hprt_actions')) {
+                    var th = document.createElement('th');
+                    th.scope = 'col';
+                    th.className = 'manage-column column-hprt_actions';
+                    th.textContent = 'Thao tác';
+                    headerRow.appendChild(th);
+                }
+            });
+
+            tbody.querySelectorAll(':scope > tr').forEach(function (row) {
+                if (row.classList.contains('inline-edit-row')) return;
+                if (row.classList.contains('no-items')) {
+                    var emptyTd = row.querySelector('td.colspanchange');
+                    if (emptyTd && !emptyTd.dataset.hprtColspanDone) {
+                        emptyTd.colSpan = (emptyTd.colSpan || 1) + 1;
+                        emptyTd.dataset.hprtColspanDone = '1';
+                    }
+                    return;
+                }
+                var actionCell = row.querySelector(':scope > td.column-hprt_actions');
+                if (!actionCell) {
+                    actionCell = document.createElement('td');
+                    actionCell.className = 'hprt_actions column-hprt_actions';
+                    actionCell.dataset.colname = 'Thao tác';
+                    row.appendChild(actionCell);
+                }
+                var rowActions = row.querySelector('.row-actions');
+                if (rowActions && rowActions.parentElement !== actionCell) {
+                    actionCell.appendChild(rowActions);
+                }
+            });
+        });
+    };
+
+    syncActionColumns();
+    var theList = document.getElementById('the-list');
+    if (theList && window.MutationObserver) {
+        var listObserver = new MutationObserver(function () {
+            syncActionColumns();
+        });
+        listObserver.observe(theList, { childList: true });
+    }
+
+    var taxViews = document.querySelector('.hprt-tax-views');
+    var taxFilter = document.querySelector('#col-right #posts-filter');
+    if (taxViews && taxFilter) {
+        taxFilter.insertAdjacentElement('beforebegin', taxViews);
+    }
+
+    var editTermModal = document.getElementById('hprt-edit-term-modal');
+    var editTermForm = document.getElementById('hprt-edit-term-form');
+    if (editTermModal && editTermForm) {
+        var editTermMsg = document.getElementById('hprt-edit-term-msg');
+        var editTermSave = document.getElementById('hprt-edit-term-save');
+        var closeEditModal = function () {
+            editTermModal.classList.remove('is-open');
+            editTermModal.setAttribute('aria-hidden', 'true');
+            if (editTermMsg) editTermMsg.textContent = '';
+        };
+
+        document.getElementById('hprt-edit-term-close').addEventListener('click', closeEditModal);
+        document.getElementById('hprt-edit-term-cancel').addEventListener('click', closeEditModal);
+        editTermModal.addEventListener('click', function (e) {
+            if (e.target === editTermModal) closeEditModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && editTermModal.classList.contains('is-open')) {
+                closeEditModal();
+            }
+        });
+
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest('#the-list .row-actions .edit a, #the-list a.row-title');
+            if (!link) return;
+            e.preventDefault();
+
+            var termId = new URL(link.href, window.location.origin).searchParams.get('tag_ID');
+            if (!termId) return;
+
+            editTermModal.classList.add('is-open');
+            editTermModal.setAttribute('aria-hidden', 'false');
+            if (editTermMsg) {
+                editTermMsg.textContent = 'Đang tải dữ liệu...';
+                editTermMsg.className = 'hprt-edit-term-msg';
+            }
+            if (editTermSave) editTermSave.disabled = true;
+
+            var qs = new URLSearchParams({
+                action: 'hprt_get_term',
+                nonce: editTermForm.dataset.nonce,
+                taxonomy: editTermForm.dataset.taxonomy,
+                term_id: termId
+            });
+
+            fetch(editTermForm.dataset.ajaxUrl + '?' + qs.toString(), { credentials: 'same-origin' })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (!res || !res.success || !res.data) {
+                        throw new Error((res && res.data && res.data.message) || 'Không tải được dữ liệu.');
+                    }
+                    var d = res.data;
+                    document.getElementById('hprt-edit-term-id').value = d.term_id;
+                    document.getElementById('hprt-edit-term-name').value = d.name || '';
+                    document.getElementById('hprt-edit-term-slug').value = d.slug || '';
+                    document.getElementById('hprt-edit-term-desc').value = d.description || '';
+                    var parentSel = document.getElementById('hprt-edit-term-parent');
+                    if (parentSel) {
+                        Array.from(parentSel.options).forEach(function (opt) {
+                            opt.disabled = (String(opt.value) === String(d.term_id));
+                        });
+                        parentSel.value = String(d.parent || 0);
+                    }
+                    setUploaderState('hprt_edit_cat_banner_image', d.banner_image || '');
+                    if (editTermMsg) editTermMsg.textContent = '';
+                    if (editTermSave) editTermSave.disabled = false;
+                })
+                .catch(function (err) {
+                    if (editTermMsg) {
+                        editTermMsg.textContent = err.message || 'Có lỗi xảy ra.';
+                        editTermMsg.className = 'hprt-edit-term-msg is-error';
+                    }
+                });
+        });
+
+        editTermForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (editTermSave) editTermSave.disabled = true;
+            if (editTermMsg) {
+                editTermMsg.textContent = 'Đang lưu...';
+                editTermMsg.className = 'hprt-edit-term-msg';
+            }
+
+            var fd = new FormData(editTermForm);
+            fd.append('action', 'hprt_update_term');
+            fd.append('nonce', editTermForm.dataset.nonce);
+            fd.append('taxonomy', editTermForm.dataset.taxonomy);
+
+            fetch(editTermForm.dataset.ajaxUrl, {
+                method: 'POST',
+                body: fd,
+                credentials: 'same-origin'
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (!res || !res.success) {
+                        throw new Error((res && res.data && res.data.message) || 'Lưu thất bại.');
+                    }
+                    window.location.reload();
+                })
+                .catch(function (err) {
+                    if (editTermSave) editTermSave.disabled = false;
+                    if (editTermMsg) {
+                        editTermMsg.textContent = err.message || 'Có lỗi xảy ra.';
+                        editTermMsg.className = 'hprt-edit-term-msg is-error';
+                    }
+                });
+        });
     }
 });

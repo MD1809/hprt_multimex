@@ -1477,3 +1477,344 @@ body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand,
         grid-template-columns: 1fr;
     }
 }
+
+table.wp-list-table th.column-hprt_actions,
+table.wp-list-table td.column-hprt_actions {
+    width: 220px;
+    vertical-align: middle !important;
+}
+table.wp-list-table td.column-hprt_actions .row-actions {
+    position: static !important;
+    left: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 0 !important;
+    font-size: 0 !important;
+}
+table.wp-list-table td.column-hprt_actions .row-actions > span {
+    font-size: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    order: 3;
+}
+table.wp-list-table td.column-hprt_actions .row-actions > span.view {
+    order: 1;
+}
+table.wp-list-table td.column-hprt_actions .row-actions > span.edit {
+    order: 2;
+}
+table.wp-list-table td.column-hprt_actions .row-actions > span.delete,
+table.wp-list-table td.column-hprt_actions .row-actions > span.trash {
+    order: 4;
+}
+body.wp-admin .row-actions .inline,
+body.wp-admin .row-actions .view {
+    display: none !important;
+}
+table.wp-list-table td.column-hprt_actions .row-actions a,
+table.wp-list-table td.column-hprt_actions .row-actions button.button-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    color: #1f2937 !important;
+    font-size: 12px !important;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none !important;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+table.wp-list-table td.column-hprt_actions .row-actions a:hover,
+table.wp-list-table td.column-hprt_actions .row-actions button.button-link:hover {
+    background: #fff7ed;
+    border-color: #fdba74;
+    color: #ea580c !important;
+}
+table.wp-list-table td.column-hprt_actions .row-actions .trash a,
+table.wp-list-table td.column-hprt_actions .row-actions .delete a,
+table.wp-list-table td.column-hprt_actions .row-actions a.submitdelete {
+    color: #dc2626 !important;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+table.wp-list-table td.column-hprt_actions .row-actions .trash a:hover,
+table.wp-list-table td.column-hprt_actions .row-actions .delete a:hover,
+table.wp-list-table td.column-hprt_actions .row-actions a.submitdelete:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c !important;
+}
+table.wp-list-table td.column-hprt_actions .row-actions .untrash a {
+    color: #047857 !important;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+table.wp-list-table td.column-hprt_actions .row-actions .untrash a:hover {
+    background: #d1fae5;
+    border-color: #6ee7b7;
+    color: #065f46 !important;
+}
+.hprt-tax-views {
+    margin: 8px 0 14px !important;
+}
+body.wp-admin ul.subsubsub {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    float: none !important;
+    width: 100%;
+    margin: 10px 0 14px !important;
+    padding: 0 !important;
+    border-bottom: 1px solid #e5e7eb;
+}
+body.wp-admin #wpbody-content ul.subsubsub > li {
+    font-size: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex;
+}
+body.wp-admin ul.subsubsub > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #6b7280 !important;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    text-decoration: none !important;
+    transition: color 0.15s, border-color 0.15s;
+}
+body.wp-admin ul.subsubsub > li > a:hover {
+    color: #111827 !important;
+}
+body.wp-admin ul.subsubsub > li > a.current {
+    color: #ff6600 !important;
+    font-weight: 600 !important;
+    border-bottom-color: #ff6600;
+}
+body.wp-admin ul.subsubsub > li > a .count {
+    font-size: 11px !important;
+    font-weight: 600;
+    color: #6b7280 !important;
+    background: #f3f4f6;
+    padding: 1px 7px;
+    border-radius: 999px;
+}
+body.wp-admin ul.subsubsub > li > a.current .count {
+    color: #ea580c !important;
+    background: #fff7ed;
+}
+table.wp-list-table th.column-hprt_cat_img,
+table.wp-list-table td.column-hprt_cat_img,
+table.wp-list-table th.column-hprt_thumb,
+table.wp-list-table td.column-hprt_thumb {
+    width: 72px;
+    text-align: center;
+    vertical-align: middle !important;
+}
+.hprt-table-thumb {
+    width: 52px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    display: inline-block;
+    vertical-align: middle;
+}
+.hprt-table-thumb-empty {
+    color: #9ca3af;
+}
+
+.hprt-term-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(17, 24, 39, 0.52);
+    backdrop-filter: blur(2px);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+}
+.hprt-term-modal.is-open {
+    display: flex;
+}
+.hprt-term-modal-dialog {
+    background: #ffffff;
+    border-radius: 14px;
+    max-width: 520px;
+    width: 100%;
+    padding: 24px 28px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.hprt-term-modal-dialog.is-wide {
+    max-width: 800px;
+}
+.hprt-term-modal-dialog h2 {
+    margin: 0 0 18px 0;
+    padding-right: 36px;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+.hprt-edit-term-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    column-gap: 24px;
+    align-items: start;
+}
+.hprt-term-modal-dialog .form-field {
+    margin: 0 0 12px 0;
+}
+.hprt-term-modal-dialog .form-field > label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+.hprt-term-modal-dialog .form-field input[type="text"],
+.hprt-term-modal-dialog .form-field select,
+.hprt-term-modal-dialog .form-field textarea {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    box-sizing: border-box;
+}
+.hprt-edit-term-grid .hprt-banner-dropzone {
+    min-height: 220px;
+}
+.hprt-edit-term-submit {
+    margin: 12px 0 0 0 !important;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.hprt-edit-term-msg {
+    margin-right: auto;
+    font-size: 13px;
+    color: #4b5563;
+}
+.hprt-edit-term-msg.is-error {
+    color: #dc2626;
+    font-weight: 500;
+}
+@media (max-width: 680px) {
+    .hprt-edit-term-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+body:is(.user-new-php, .user-edit-php, .profile-php) .wrap {
+    max-width: 980px;
+}
+body.user-new-php .wrap > p:first-of-type {
+    display: none !important;
+}
+body.user-new-php #createuser,
+body:is(.user-edit-php, .profile-php) .hprt-user-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 16px 0 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+body:is(.user-edit-php, .profile-php) .hprt-user-card > h2 {
+    margin: 0 0 18px 0 !important;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table {
+    margin: 0 !important;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table > tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    align-items: start;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table > tbody > tr {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table > tbody > tr > th,
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table > tbody > tr > td {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table > tbody > tr > th label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table input[type="text"],
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table input[type="email"],
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table input[type="url"],
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table input[type="password"],
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table select,
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 8px !important;
+    border: 1px solid #d1d5db !important;
+    padding: 8px 12px !important;
+    box-sizing: border-box;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table tr.user-pass1-wrap,
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table tr.user-pass2-wrap,
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table tr.pw-weak,
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table tr.user-description-wrap,
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table tr.user-profile-picture,
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table tr.user-sessions-wrap,
+body:is(.user-new-php, .user-edit-php, .profile-php) .form-table tr.user-generate-reset-link-wrap {
+    grid-column: 1 / -1;
+}
+body:is(.user-edit-php, .profile-php) .form-table tr.user-nickname-wrap,
+body:is(.user-edit-php, .profile-php) .form-table tr.user-url-wrap,
+body:is(.user-edit-php, .profile-php) .form-table tr.user-sessions-wrap,
+body:is(.user-edit-php, .profile-php) #application-passwords-section,
+body:is(.user-edit-php, .profile-php) .hprt-user-card.is-hidden-section {
+    display: none !important;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) .wp-pwd .wp-hide-pw {
+    top: 4px !important;
+    right: 6px !important;
+}
+body:is(.user-new-php, .user-edit-php, .profile-php) p.submit {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+@media (max-width: 782px) {
+    body:is(.user-new-php, .user-edit-php, .profile-php) .form-table > tbody {
+        grid-template-columns: 1fr;
+    }
+}

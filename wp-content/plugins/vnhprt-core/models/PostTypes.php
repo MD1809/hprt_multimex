@@ -144,6 +144,9 @@ add_filter('manage_hprt_product_posts_columns', function (array $cols): array {
     $new = [];
     foreach ($cols as $k => $v) {
         $new[$k] = $v;
+        if ($k === 'cb') {
+            $new['hprt_thumb'] = 'Hình ảnh';
+        }
         if ($k === 'title') {
             $new['hprt_model'] = 'Mã Model';
             $new['hprt_badge'] = 'Nhãn';
@@ -153,7 +156,10 @@ add_filter('manage_hprt_product_posts_columns', function (array $cols): array {
 });
 
 add_action('manage_hprt_product_posts_custom_column', function (string $col, int $post_id): void {
-    if ($col === 'hprt_model') {
+    if ($col === 'hprt_thumb') {
+        $url = get_the_post_thumbnail_url($post_id, 'thumbnail');
+        echo $url ? '<img src="' . esc_url($url) . '" class="hprt-table-thumb" alt="">' : '<span class="hprt-table-thumb-empty">—</span>';
+    } elseif ($col === 'hprt_model') {
         echo '<strong>' . esc_html(get_post_meta($post_id, '_hprt_model_code', true) ?: '—') . '</strong>';
     } elseif ($col === 'hprt_badge') {
         $badge = get_post_meta($post_id, '_hprt_badge', true);
@@ -192,6 +198,7 @@ add_action('manage_hprt_inquiry_posts_custom_column', function (string $col, int
 add_filter('manage_hprt_brand_posts_columns', function (array $cols): array {
     return [
         'cb'           => $cols['cb'],
+        'hprt_thumb'   => 'Hình ảnh',
         'title'        => 'Tên thương hiệu',
         'brand_tag'    => 'Mô tả ngắn',
         'brand_url'    => 'Đường dẫn đích',
@@ -201,7 +208,10 @@ add_filter('manage_hprt_brand_posts_columns', function (array $cols): array {
 });
 
 add_action('manage_hprt_brand_posts_custom_column', function (string $col, int $post_id): void {
-    if ($col === 'brand_tag') {
+    if ($col === 'hprt_thumb') {
+        $url = get_the_post_thumbnail_url($post_id, 'thumbnail');
+        echo $url ? '<img src="' . esc_url($url) . '" class="hprt-table-thumb" alt="">' : '<span class="hprt-table-thumb-empty">—</span>';
+    } elseif ($col === 'brand_tag') {
         echo esc_html(get_post_meta($post_id, '_hprt_brand_tagline', true) ?: '—');
     } elseif ($col === 'brand_url') {
         $u = get_post_meta($post_id, '_hprt_brand_url', true);

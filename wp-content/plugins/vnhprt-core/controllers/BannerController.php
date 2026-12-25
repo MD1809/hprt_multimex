@@ -172,3 +172,167 @@ $hprt_save_cat_banner = function (int $term_id): void {
 
 add_action('created_hprt_category', $hprt_save_cat_banner);
 add_action('edited_hprt_category', $hprt_save_cat_banner);
+
+add_filter('manage_edit-hprt_category_columns', function (array $cols): array {
+    $new = [];
+    foreach ($cols as $k => $v) {
+        $new[$k] = $v;
+        if ($k === 'cb') {
+            $new['hprt_cat_img'] = 'Hình ảnh';
+        }
+    }
+    return $new;
+});
+
+add_filter('manage_hprt_category_custom_column', function (string $content, string $col, int $term_id): string {
+    if ($col !== 'hprt_cat_img') {
+        return $content;
+    }
+    $term = get_term($term_id, 'hprt_category');
+    if (!$term || is_wp_error($term)) {
+        return '—';
+    }
+    $img = hprt_vn_get_category_banner($term);
+    if ($img === '') {
+        return '<span class="hprt-table-thumb-empty">-</span>';
+    }
+    return '<img src="' . esc_url($img) . '" class="hprt-table-thumb" alt="">';
+}, 10, 3);
+
+add_action('wp_ajax_hprt_get_term', function (): void {
+    check_ajax_referer('hprt_vn_term_modal', 'nonce');
+    if (!current_user_can('edit_posts')) {
+        wp_send_json_error(['message' => 'Không có quyền thực hiện.'], 403);
+    }
+
+    $term_id  = absint($_GET['term_id'] ?? 0);
+    $taxonomy = sanitize_key((string) ($_GET['taxonomy'] ?? ''));
+    if (!$term_id || !in_array($taxonomy, ['hprt_category', 'hprt_industry'], true)) {
+        wp_send_json_error(['message' => 'Dữ liệu không hợp lệ.'], 400);
+    }
+
+    $term = get_term($term_id, $taxonomy);
+    if (!$term || is_wp_error($term)) {
+        wp_send_json_error(['message' => 'Không tìm thấy mục này.'], 404);
+    }
+
+    wp_send_json_success([
+        'term_id'      => $term->term_id,
+        'name'         => html_entity_decode($term->name, ENT_QUOTES, 'UTF-8'),
+        'slug'         => $term->slug,
+        'parent'       => (int) $term->parent,
+        'description'  => $term->description,
+        'banner_image' => $taxonomy === 'hprt_category' ? hprt_vn_get_category_banner($term) : '',
+    ]);
+});
+
+add_action('wp_ajax_hprt_update_term', function (): void {
+    check_ajax_referer('hprt_vn_term_modal', 'nonce');
+    if (!current_user_can('edit_posts')) {
+        wp_send_json_error(['message' => 'Không có quyền thực hiện.'], 403);
+    }
+
+    $term_id  = absint($_POST['term_id'] ?? 0);
+    $taxonomy = sanitize_key((string) ($_POST['taxonomy'] ?? ''));
+    $name     = sanitize_text_field((string) ($_POST['name'] ?? ''));
+    if (!$term_id || $name === '' || !in_array($taxonomy, ['hprt_category', 'hprt_industry'], true)) {
+        wp_send_json_error(['message' => 'Vui lòng nhập đầy đủ tên hợp lệ.'], 400);
+    }
+
+    $args = [
+        'name'        => $name,
+        'slug'        => sanitize_title((string) ($_POST['slug'] ?? '')),
+        'description' => sanitize_textarea_field((string) ($_POST['description'] ?? '')),
+    ];
+    if ($taxonomy === 'hprt_category') {
+        $parent = absint($_POST['parent'] ?? 0);
+        $args['parent'] = $parent === $term_id ? 0 : $parent;
+    }
+
+    $updated = wp_update_term($term_id, $taxonomy, $args);
+    if (is_wp_error($updated)) {
+        wp_send_json_error(['message' => $updated->get_error_message()], 400);
+    }
+
+    if ($taxonomy === 'hprt_category') {
+        $banner_url = esc_url_raw((string) ($_POST['hprt_cat_banner_image'] ?? ''));
+        if ($banner_url !== '') {
+            update_term_meta($term_id, 'hprt_cat_banner_image', $banner_url);
+        } else {
+            delete_term_meta($term_id, 'hprt_cat_banner_image');
+        }
+    }
+
+    wp_send_json_success(['term_id' => $term_id]);
+});
+
+add_action('admin_footer', function (): void {
+    global $pagenow;
+    if ($pagenow !== 'edit-tags.php') {
+        return;
+    }
+    $taxonomy = sanitize_key((string) ($_GET['taxonomy'] ?? ''));
+    if (!in_array($taxonomy, ['hprt_category', 'hprt_industry'], true)) {
+        return;
+    }
+    $is_cat = $taxonomy === 'hprt_category';
+    $title  = $is_cat ? 'Chỉnh sửa danh mục sản phẩm' : 'Chỉnh sửa ngành ứng dụng';
+    ?>
+    <div id="hprt-edit-term-modal" class="hprt-term-modal" aria-hidden="true">
+        <div class="hprt-term-modal-dialog <?php echo $is_cat ? 'is-wide' : ''; ?>">
+            <button type="button" class="hprt-modal-close" id="hprt-edit-term-close" aria-label="Đóng">&times;</button>
+            <h2><?php echo esc_html($title); ?></h2>
+            <form id="hprt-edit-term-form"
+                  data-ajax-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>"
+                  data-nonce="<?php echo esc_attr(wp_create_nonce('hprt_vn_term_modal')); ?>"
+                  data-taxonomy="<?php echo esc_attr($taxonomy); ?>">
+                <input type="hidden" id="hprt-edit-term-id" name="term_id" value="">
+                <div class="<?php echo $is_cat ? 'hprt-edit-term-grid' : ''; ?>">
+                    <div class="hprt-edit-term-fields">
+                        <div class="form-field">
+                            <label for="hprt-edit-term-name">Tên</label>
+                            <input type="text" id="hprt-edit-term-name" name="name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="hprt-edit-term-slug">Đường dẫn</label>
+                            <input type="text" id="hprt-edit-term-slug" name="slug">
+                        </div>
+                        <?php if ($is_cat) : ?>
+                            <div class="form-field">
+                                <label for="hprt-edit-term-parent">Danh mục cha</label>
+                                <?php
+                                wp_dropdown_categories([
+                                    'taxonomy'         => 'hprt_category',
+                                    'hide_empty'       => 0,
+                                    'name'             => 'parent',
+                                    'id'               => 'hprt-edit-term-parent',
+                                    'orderby'          => 'name',
+                                    'hierarchical'     => 1,
+                                    'show_option_none' => 'Trống',
+                                    'option_none_value'=> '0',
+                                ]);
+                                ?>
+                            </div>
+                        <?php endif; ?>
+                        <div class="form-field">
+                            <label for="hprt-edit-term-desc">Mô tả</label>
+                            <textarea id="hprt-edit-term-desc" name="description" rows="4"></textarea>
+                        </div>
+                    </div>
+                    <?php if ($is_cat) : ?>
+                        <div class="form-field hprt-cat-banner-field">
+                            <label for="hprt_edit_cat_banner_image">Ảnh Banner danh mục</label>
+                            <?php hprt_vn_render_banner_uploader('hprt_edit_cat_banner_image', 'hprt_cat_banner_image', '', 'Để trống sẽ dùng lưới 4 ảnh sản phẩm mặc định'); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+                <p class="submit hprt-edit-term-submit">
+                    <span class="hprt-edit-term-msg" id="hprt-edit-term-msg"></span>
+                    <button type="button" class="button" id="hprt-edit-term-cancel">Hủy</button>
+                    <button type="submit" class="button button-primary" id="hprt-edit-term-save">Cập nhật</button>
+                </p>
+            </form>
+        </div>
+    </div>
+    <?php
+});
