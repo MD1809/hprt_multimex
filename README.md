@@ -1,46 +1,76 @@
-# VNHPRT – Website HPRT Việt Nam (`hprt.com.vn`)
+# VNHPRT — Website HPRT Việt Nam (Multimex)
 
-Website giới thiệu sản phẩm, giải pháp và tiếp nhận báo giá cho **HPRT Việt Nam** (phân phối bởi **Multimex Việt Nam**), chạy trên **Docker** + **WordPress** + **MariaDB**.
+Dự án WordPress chạy trên Docker với giao diện (`vnhprt-ui`) và plugin nghiệp vụ (`vnhprt-core`) tách biệt theo chuẩn WordPress, đi kèm sẵn cơ sở dữ liệu mẫu (`docker/db/init.sql`) và thư viện ảnh (`wp-content/uploads/`).
 
-## 1. Yêu cầu trước khi chạy
-- Đã cài đặt và mở sẵn **Docker Desktop** (hỗ trợ `docker compose`).
-- Windows PowerShell.
+---
 
-## 2. Cài đặt & Khởi chạy lần đầu
-Mở PowerShell tại thư mục gốc của dự án (`vnhprt`) và chạy:
+## 1. Cài đặt và chạy nhanh
 
-```powershell
-cd vnhprt
-.\scripts\bootstrap-wp.ps1
+### Yêu cầu
+- Đã cài đặt **Docker Desktop** (hoặc Docker + Docker Compose).
+
+### Các bước chạy
+1. Clone repository về máy:
+   ```bash
+   git clone https://github.com/MD1809/hprt_multimex.git
+   cd hprt_multimex
+   ```
+2. *(Tùy chọn)* Tạo file `.env` từ `.env.example` nếu muốn đổi cổng hoặc thông tin DB:
+   ```bash
+   cp .env.example .env
+   ```
+3. Khởi động hệ thống bằng 1 lệnh:
+   ```bash
+   docker compose up -d
+   ```
+   - Lần đầu khởi động, MariaDB sẽ **tự động nạp toàn bộ dữ liệu** từ `docker/db/init.sql` (sản phẩm, danh mục, thương hiệu, tin tức, giải pháp, chính sách, banner và tài khoản quản trị).
+4. Truy cập:
+   - **Trang người dùng:** `http://localhost:8088`
+   - **Trang quản trị:** `http://localhost:8088/wp-admin`
+
+---
+
+## 2. Cấu trúc dự án
+
+```text
+vnhprt/
+├── docker-compose.yml               # Cấu hình MariaDB, WordPress, WP-CLI
+├── docker/
+│   ├── uploads.ini                  # Giới hạn dung lượng upload PHP
+│   └── db/init.sql                  # Database dump tự động nạp khi khởi tạo
+└── wp-content/
+    ├── uploads/                     # Toàn bộ ảnh sản phẩm, thương hiệu, banner
+    ├── themes/vnhprt-ui/            # Giao diện người dùng (Frontend)
+    │   ├── front-page.php ...       # Template chuẩn WordPress (trỏ sang pages/)
+    │   ├── pages/                   # Giao diện từng trang (home, products-list, ...)
+    │   └── assets/                  # CSS, JS, logo và ảnh tĩnh giao diện
+    └── plugins/vnhprt-core/         # Plugin nghiệp vụ & Quản trị (Admin)
+        ├── vnhprt-core.php          # File khởi tạo plugin
+        ├── models/                  # Đăng ký Post Types, Taxonomies, Meta
+        ├── controllers/
+        │   ├── admin/               # Mỗi trang Admin có 1 controller riêng
+        │   │   ├── AdminLayoutController.php     # Khung Admin, menu, login dùng chung
+        │   │   ├── DashboardPageController.php   # Trang Tổng quan
+        │   │   ├── BannersPageController.php     # Trang cấu hình Banner
+        │   │   ├── CategoriesPageController.php  # Trang Danh mục & Ngành ứng dụng
+        │   │   ├── ProductsPageController.php    # Trang Sản phẩm
+        │   │   ├── BrandsPageController.php      # Trang Thương hiệu
+        │   │   ├── NewsPageController.php        # Trang Tin tức
+        │   │   ├── SolutionsPageController.php   # Trang Giải pháp
+        │   │   ├── PoliciesPageController.php    # Trang Chính sách
+        │   │   ├── InquiriesPageController.php   # Trang Yêu cầu báo giá
+        │   │   └── UsersPageController.php       # Trang Thành viên
+        │   └── public/
+        │       └── QuoteFormController.php       # Xử lý form báo giá từ frontend
+        ├── views/                   # Giao diện các màn hình Admin tùy biến
+        └── assets/                  # CSS, JS dùng cho Admin & trang đăng nhập
 ```
 
-*(Nếu PowerShell báo chặn script, chạy lệnh: `powershell -ExecutionPolicy Bypass -File .\scripts\bootstrap-wp.ps1`)*
+---
 
-Script sẽ tự động:
-1. Khởi tạo container **MariaDB 10.11** và **WordPress (PHP 8.2 + Apache)**.
-2. Cài đặt WordPress tiếng Việt, kích hoạt plugin `vnhprt-core` và theme `vnhprt-ui`.
-3. Nạp sẵn toàn bộ danh mục, sản phẩm, giải pháp, hình ảnh và trang mẫu.
+## 3. Sao lưu lại Database khi cần
 
-## 3. Truy cập hệ thống
-* **Website người dùng:** `http://localhost:8088/`
-* **Trang quản trị (Admin):** `http://localhost:8088/wp-admin/`
-* **Tài khoản Admin mặc định:** `admin` / `Multimex@2026` *(đổi mật khẩu trước khi đưa lên production)*.
-
-*(Có thể copy `.env.example` thành `.env` nếu muốn đổi cổng `WP_PORT` hoặc thông tin database).*
-
-## 4. Bật / Tắt ở những lần sau
-Sau khi đã cài đặt xong lần đầu, những lần sau chỉ cần dùng:
-
-```powershell
-# Bật dự án
-docker compose up -d db wordpress
-
-# Tắt dự án (giữ nguyên dữ liệu)
-docker compose stop
+Khi có dữ liệu mới trong Admin và muốn cập nhật lại file `docker/db/init.sql` cho máy khác:
+```bash
+docker exec hprt_vn_db mariadb-dump -uhprt_user -phprt_secret_2026 --default-character-set=utf8mb4 --single-transaction --routines --triggers hprt_vn > docker/db/init.sql
 ```
-
-## 5. Cấu trúc chính
-* `wp-content/plugins/vnhprt-core/`: Backend & Giao diện trang quản trị (`models/`, `controllers/`, `views/`, `assets/`).
-* `wp-content/themes/vnhprt-ui/`: Giao diện website người dùng (`pages/`, `assets/`, `header.php`, `footer.php`).
-* `scripts/` & `data/`: Script khởi tạo và dữ liệu mẫu ban đầu.
-* `docker-compose.yml`: Cấu hình Docker Stack.

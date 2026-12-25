@@ -13,6 +13,7 @@ services:
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
       - db_data:/var/lib/mysql
+      - ./docker/db:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
@@ -44,8 +45,6 @@ services:
       - ./wp-content/themes/vnhprt-ui:/var/www/html/wp-content/themes/vnhprt-ui
       - ./wp-content/plugins/vnhprt-core:/var/www/html/wp-content/plugins/vnhprt-core
       - ./wp-content/uploads:/var/www/html/wp-content/uploads
-      - ./data:/var/www/html/hprt-data:ro
-      - ./scripts:/var/www/html/hprt-scripts:ro
 
   wpcli:
     image: wordpress:cli-php8.2
@@ -65,8 +64,6 @@ services:
       - ./wp-content/themes/vnhprt-ui:/var/www/html/wp-content/themes/vnhprt-ui
       - ./wp-content/plugins/vnhprt-core:/var/www/html/wp-content/plugins/vnhprt-core
       - ./wp-content/uploads:/var/www/html/wp-content/uploads
-      - ./data:/var/www/html/hprt-data:ro
-      - ./scripts:/var/www/html/hprt-scripts:ro
 
 volumes:
   db_data:

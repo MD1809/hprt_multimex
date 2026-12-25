@@ -17,8 +17,7 @@ desktop.ini
 __pycache__/
 *.py[cod]
 
-# WordPress runtime directories (keep custom theme/plugin & data/images/)
-wp-content/uploads/
+# WordPress runtime temporary directories
 wp-content/upgrade/
 wp-content/cache/
 wp-content/wflogs/
