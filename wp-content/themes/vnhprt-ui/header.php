@@ -328,4 +328,4 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
         </div>
     </div>
 </div>
-<div class="hprt-nav-drawer-backdrop"></div>
+<div class="hprt-nav-overlay"></div>

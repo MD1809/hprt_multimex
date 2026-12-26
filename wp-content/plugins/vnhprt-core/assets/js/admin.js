@@ -1,4 +1,39 @@
 document.addEventListener('DOMContentLoaded', function () {
+    var adminMenuToggle = document.getElementById('hprt-admin-menu-toggle');
+    var adminMenuBackdrop = document.getElementById('hprt-admin-menu-backdrop');
+    if (adminMenuToggle) {
+        var setAdminMenuOpen = function (open) {
+            document.body.classList.toggle('hprt-admin-menu-open', open);
+            adminMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        adminMenuToggle.addEventListener('click', function () {
+            setAdminMenuOpen(!document.body.classList.contains('hprt-admin-menu-open'));
+        });
+        if (adminMenuBackdrop) {
+            adminMenuBackdrop.addEventListener('click', function () {
+                setAdminMenuOpen(false);
+            });
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.body.classList.contains('hprt-admin-menu-open')) {
+                setAdminMenuOpen(false);
+            }
+        });
+        var adminMenu = document.getElementById('adminmenu');
+        if (adminMenu) {
+            adminMenu.addEventListener('click', function (e) {
+                var link = e.target.closest('a.menu-top, .hprt-brand-link');
+                if (!link || !link.getAttribute('href') || link.getAttribute('href') === '#') return;
+                if (window.innerWidth <= 960) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setAdminMenuOpen(false);
+                    window.location.href = link.href;
+                }
+            }, true);
+        }
+    }
+
     var placeholders = {
         'tag-name': 'Ví dụ: Máy in hóa đơn POS',
         'tag-slug': 'Tự động tạo nếu để trống (vd: may-in-hoa-don)',

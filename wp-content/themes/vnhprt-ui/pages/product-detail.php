@@ -174,7 +174,7 @@ while (have_posts()) : the_post();
                         </div>
                         <?php foreach ($meta['downloads'] as $dl) : ?>
                             <div class="col-8 item">
-                                <a href="<?php echo esc_url($dl['url'] ?? '#'); ?>" target="_blank" rel="noopener" class="link">
+                                <a href="<?php echo esc_url($dl['url'] ?? '#'); ?>" target="_blank" rel="noopener" class="link hprt-track-dl" data-post-id="<?php echo esc_attr((string) get_the_ID()); ?>" data-dl-type="<?php echo esc_attr($dl['type'] ?? 'Tải xuống'); ?>">
                                     <img style="height:auto;" src="<?php echo esc_url(hprt_image_url('icons/download.png')); ?>" alt="<?php echo esc_attr($dl['type'] ?? 'File'); ?>">
                                     <?php echo esc_html($dl['type'] ?? 'Tải xuống'); ?>
                                 </a>

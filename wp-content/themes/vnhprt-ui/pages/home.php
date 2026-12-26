@@ -1,8 +1,21 @@
 <?php
 
 get_header();
-$news_posts = get_posts(['post_type' => 'post', 'posts_per_page' => 3, 'orderby' => 'ID', 'order' => 'ASC']);
-$featured_prods = get_posts(['post_type' => 'hprt_product', 'posts_per_page' => 10]);
+$news_posts = get_posts([
+    'post_type'      => 'post',
+    'post_status'    => 'publish',
+    'posts_per_page' => 3,
+    'orderby'        => 'date',
+    'order'          => 'DESC',
+]);
+$featured_articles = get_posts([
+    'post_type'      => ['post', 'hprt_solution'],
+    'post_status'    => 'publish',
+    'posts_per_page' => 10,
+    'post__not_in'   => [1],
+    'orderby'        => 'date',
+    'order'          => 'DESC',
+]);
 $news_imgs = [
     hprt_image_url('news/news-1.png'),
     hprt_image_url('news/news-2.jpg'),
@@ -51,15 +64,15 @@ $news_imgs = [
             <?php endforeach; ?>
         </div>
 
-        <div class="row list2 d-none d-sm-flex">
-            <div class="row list2 d-none d-sm-flex" style="width:100%;">
-                <div class="col-24 col-sm-24 box">
-                    <div class="g-titleLine">Sản phẩm &amp; Giải pháp nổi bật<a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="more">Thêm+</a></div>
-                    <?php foreach ($featured_prods as $fp) : ?>
-                        <div class="con col-sm-11" style="float: left;">
-                            <a href="<?php echo esc_url(get_permalink($fp->ID)); ?>">
-                                <h4 style="font-size: 15px; color: #666; height: 2rem;" title="<?php echo esc_attr($fp->post_title); ?>">
-                                    <?php echo esc_html($fp->post_title); ?>
+        <div class="row list2 d-none d-sm-flex" style="width:100%;">
+            <div class="col-24 col-sm-24 box">
+                <div class="g-titleLine">Tin tức &amp; Giải pháp<a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>" class="more">THÊM+</a></div>
+                <div class="hprt-home-articles-grid">
+                    <?php foreach ($featured_articles as $fa) : ?>
+                        <div class="con">
+                            <a href="<?php echo esc_url(get_permalink($fa->ID)); ?>">
+                                <h4 title="<?php echo esc_attr($fa->post_title); ?>">
+                                    <?php echo esc_html($fa->post_title); ?>
                                 </h4>
                             </a>
                         </div>

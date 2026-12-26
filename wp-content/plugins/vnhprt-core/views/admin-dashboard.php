@@ -137,6 +137,7 @@ $branch_palette = [
     <?php if (empty($inquiries)) : ?>
         <div class="hprt-empty-state">Chưa có yêu cầu báo giá nào từ khách hàng.</div>
     <?php else : ?>
+        <div class="hprt-table-scroll">
         <table class="hprt-clean-table">
             <thead>
                 <tr>
@@ -166,6 +167,7 @@ $branch_palette = [
                 <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
     <?php endif; ?>
 </div>
 
@@ -174,7 +176,7 @@ $branch_palette = [
         <div class="hprt-panel-head">
             <div>
                 <h3>Tài liệu &amp; Driver sản phẩm</h3>
-                <p>5 tài nguyên tải về tiêu biểu trên hệ thống.</p>
+                <p>Top 5 tài nguyên có nhiều lượt tải nhất.</p>
             </div>
             <a href="<?php echo esc_url(admin_url('edit.php?post_type=hprt_product')); ?>" class="hprt-panel-link">Chi tiết &rarr;</a>
         </div>
@@ -188,7 +190,7 @@ $branch_palette = [
                             <strong><?php echo esc_html($doc['label']); ?></strong>
                             <span><?php echo esc_html($doc['type']); ?> &bull; <?php echo esc_html($doc['product']); ?></span>
                         </div>
-                        <span class="hprt-doc-tag"><?php echo esc_html($doc['type']); ?></span>
+                        <span class="hprt-doc-tag"><?php echo esc_html((string) ($doc['count'] ?? 0)); ?> lượt tải</span>
                     </a>
                 <?php endforeach; ?>
             </div>

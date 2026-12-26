@@ -52,7 +52,7 @@ $prods = get_posts([
                                 <td style="padding:12px 14px;color:#666;"><?php echo esc_html($cat_name); ?></td>
                                 <td style="padding:12px 14px;">
                                     <?php foreach ($m['downloads'] as $dl) : ?>
-                                        <a href="<?php echo esc_url($dl['url'] ?? '#'); ?>" target="_blank" rel="noopener" style="display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;background:#fff0e6;color:#f36f2f;border-radius:3px;font-size:12px;font-weight:600;">
+                                        <a href="<?php echo esc_url($dl['url'] ?? '#'); ?>" target="_blank" rel="noopener" class="hprt-track-dl" data-post-id="<?php echo esc_attr((string) $p->ID); ?>" data-dl-type="<?php echo esc_attr($dl['type'] ?? 'Tải về'); ?>" style="display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;background:#fff0e6;color:#f36f2f;border-radius:3px;font-size:12px;font-weight:600;">
                                             <?php echo esc_html($dl['type'] ?? 'Tải về'); ?>
                                         </a>
                                     <?php endforeach; ?>

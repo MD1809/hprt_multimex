@@ -22,6 +22,14 @@ function hprt_vn_handle_quote_submission(): void {
         wp_send_json_error(['message' => 'Vui lòng nhập họ tên và số điện thoại hoặc email liên hệ.'], 400);
     }
 
+    if ($phone !== '' && !preg_match('/^[0-9+\-\s().]{8,15}$/', $phone)) {
+        wp_send_json_error(['message' => 'Số điện thoại không hợp lệ. Vui lòng nhập 8–15 chữ số.'], 400);
+    }
+
+    if ($email !== '' && !is_email($email)) {
+        wp_send_json_error(['message' => 'Địa chỉ email không hợp lệ.'], 400);
+    }
+
     $title = sprintf('[%s] %s - %s', $branch, $name, $product ?: $topic);
     $body  = "Họ tên: {$name}\nCông ty: {$company}\nĐiện thoại: {$phone}\nEmail: {$email}\nChủ đề: {$topic}\nSản phẩm quan tâm: {$product}\nChi nhánh tiếp nhận: {$branch}\n\nNội dung chi tiết:\n{$message}";
 
@@ -49,6 +57,51 @@ function hprt_vn_handle_quote_submission(): void {
         'message' => 'Cảm ơn Quý khách! Yêu cầu tư vấn & báo giá đã được gửi tới Multimex Việt Nam (' . esc_html($branch) . '). Chuyên viên kinh doanh sẽ phản hồi trong thời gian sớm nhất.',
         'id'      => $inquiry_id,
     ]);
+}
+
+add_action('wp_ajax_hprt_subscribe_newsletter', 'hprt_vn_handle_newsletter_subscription');
+add_action('wp_ajax_nopriv_hprt_subscribe_newsletter', 'hprt_vn_handle_newsletter_subscription');
+
+function hprt_vn_handle_newsletter_subscription(): void {
+    check_ajax_referer('hprt_vn_quote_nonce', 'nonce');
+
+    $email = sanitize_email((string) ($_POST['email'] ?? ''));
+    if ($email === '' || !is_email($email)) {
+        wp_send_json_error(['message' => 'Vui lòng nhập địa chỉ email hợp lệ.'], 400);
+    }
+
+    $existing = get_posts([
+        'post_type'      => 'hprt_inquiry',
+        'post_status'    => 'publish',
+        'posts_per_page' => 1,
+        'meta_query'     => [
+            ['key' => '_hprt_inq_email', 'value' => $email],
+            ['key' => '_hprt_inq_product', 'value' => 'Đăng ký nhận tin'],
+        ],
+    ]);
+    if (!empty($existing)) {
+        wp_send_json_success(['message' => 'Email này đã đăng ký nhận tin từ HPRT Việt Nam trước đó!']);
+    }
+
+    $sub_id = wp_insert_post([
+        'post_type'    => 'hprt_inquiry',
+        'post_title'   => '[Đăng ký nhận tin] ' . $email,
+        'post_content' => "Email đăng ký nhận tin: {$email}",
+        'post_status'  => 'publish',
+    ]);
+
+    if (is_wp_error($sub_id)) {
+        wp_send_json_error(['message' => 'Không thể đăng ký lúc này. Vui lòng thử lại sau.'], 500);
+    }
+
+    update_post_meta($sub_id, '_hprt_inq_email', $email);
+    update_post_meta($sub_id, '_hprt_inq_product', 'Đăng ký nhận tin');
+    update_post_meta($sub_id, '_hprt_inq_branch', 'Hệ thống');
+
+    $info = hprt_vn_company_info();
+    @wp_mail($info['email'], '[HPRT Việt Nam] Đăng ký nhận tin mới: ' . $email, "Email: {$email}");
+
+    wp_send_json_success(['message' => 'Cảm ơn bạn đã đăng ký nhận tin từ HPRT Việt Nam!']);
 }
 
 add_shortcode('hprt_quote_form', function ($atts = []): string {

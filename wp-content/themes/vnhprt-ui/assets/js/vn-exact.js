@@ -33,7 +33,33 @@ jQuery(function ($) {
         });
     }
     checkScrollSections();
-    $(window).on('scroll', checkScrollSections);
+    $(window).on('scroll load', checkScrollSections);
+
+    if ('IntersectionObserver' in window) {
+        var secObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    var $sec = $(entry.target);
+                    revealSection($sec, 150);
+                    if ($sec.hasClass('uc-index-4')) {
+                        runCounters();
+                    }
+                    secObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05 });
+        $('.uc-index-3, .uc-index-4').each(function () {
+            secObserver.observe(this);
+        });
+    }
+
+    setTimeout(function () {
+        $('.uc-index-3, .uc-index-4').each(function () {
+            if (!$(this).data('revealed')) {
+                $(this).find('.animate').css('opacity', 1);
+            }
+        });
+    }, 1200);
 
     if ($('.uc-index-1 .swiper-container').length && typeof Swiper !== 'undefined') {
         new Swiper('.uc-index-1 .swiper-container', {
@@ -155,13 +181,50 @@ jQuery(function ($) {
 
     $(document).on('submit', 'footer .subscribe', function (e) {
         e.preventDefault();
+        var $form = $(this);
+        var $btn = $form.find('.sub_submit');
+        var $res = $('.sub_email_res');
         var email = $.trim($('#sub_email').val());
-        if (!email || email.indexOf('@') === -1) {
-            $('.sub_email_res').css('color', '#f36f2f').text('Vui lòng nhập email hợp lệ.');
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (!email || !emailRegex.test(email)) {
+            $res.css('color', '#f36f2f').text('Vui lòng nhập địa chỉ email hợp lệ.');
             return;
         }
-        $('.sub_email_res').css('color', '#4ade80').text('Cảm ơn bạn đã đăng ký nhận tin từ HPRT Việt Nam!');
-        $('#sub_email').val('');
+
+        var ajaxUrl = window.hprtVnConfig ? window.hprtVnConfig.ajaxUrl : '/wp-admin/admin-ajax.php';
+        var nonce = window.hprtVnConfig ? window.hprtVnConfig.nonce : '';
+
+        $btn.prop('disabled', true);
+        $res.css('color', '#ccc').text('Đang gửi...');
+
+        $.ajax({
+            url: ajaxUrl,
+            type: 'POST',
+            data: {
+                action: 'hprt_subscribe_newsletter',
+                nonce: nonce,
+                email: email
+            },
+            dataType: 'json',
+            success: function (res) {
+                if (res && res.success) {
+                    $res.css('color', '#4ade80').text(res.data && res.data.message ? res.data.message : 'Cảm ơn bạn đã đăng ký nhận tin từ HPRT Việt Nam!');
+                    $('#sub_email').val('');
+                } else {
+                    $res.css('color', '#f36f2f').text((res && res.data && res.data.message) ? res.data.message : 'Vui lòng nhập địa chỉ email hợp lệ.');
+                }
+            },
+            error: function (xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message)
+                    ? xhr.responseJSON.data.message
+                    : 'Không thể đăng ký lúc này. Vui lòng thử lại sau.';
+                $res.css('color', '#f36f2f').text(msg);
+            },
+            complete: function () {
+                $btn.prop('disabled', false);
+            }
+        });
     });
 
     $('#s_model').on('input', function () {
@@ -170,6 +233,24 @@ jQuery(function ($) {
             var hay = ($(this).data('search') || '').toString().toLowerCase();
             $(this).toggle(!q || hay.indexOf(q) !== -1);
         });
+    });
+
+    $(document).on('click', '.hprt-track-dl', function () {
+        var postId = $(this).data('post-id');
+        var dlType = $(this).data('dl-type');
+        var ajaxUrl = window.hprtVnConfig ? window.hprtVnConfig.ajaxUrl : '/wp-admin/admin-ajax.php';
+        if (!postId || !dlType) return;
+
+        var payload = new URLSearchParams({
+            action: 'hprt_track_download',
+            post_id: String(postId),
+            dl_type: String(dlType)
+        });
+        if (navigator.sendBeacon) {
+            navigator.sendBeacon(ajaxUrl, payload);
+        } else {
+            $.post(ajaxUrl, { action: 'hprt_track_download', post_id: postId, dl_type: dlType });
+        }
     });
 });
 

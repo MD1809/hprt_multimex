@@ -75,7 +75,7 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
             <div class="col-24 col-sm-4 item">
                 <div class="title" style="font-size: 19px;">Đăng ký nhận tin</div>
                 <form class="subscribe" method="post">
-                    <input type="text" name="sub_email" id="sub_email" class="sub_email" placeholder="Chèn email của bạn">
+                    <input type="email" name="sub_email" id="sub_email" class="sub_email" placeholder="Chèn email của bạn" required>
                     <input type="submit" value="Đăng ký" class="sub_submit">
                 </form>
                 <p class="sub_email_res"></p>
@@ -117,7 +117,7 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
                 <ul>
                     <li><p>Để lại thông tin, bộ phận kinh doanh Multimex Việt Nam sẽ liên hệ tư vấn &amp; báo giá.</p></li>
                     <li><input type="text" name="full_name" class="meInput" placeholder="Họ và tên *" required></li>
-                    <li><input type="text" name="phone" class="meInput" placeholder="Số điện thoại *" required></li>
+                    <li><input type="tel" name="phone" class="meInput" placeholder="Số điện thoại *" pattern="[0-9+\-\s\(\).]{8,15}" title="Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)" required></li>
                     <li><input type="email" name="email" class="meInput" placeholder="Email công việc"></li>
                     <li>
                         <select name="branch" class="meInput">

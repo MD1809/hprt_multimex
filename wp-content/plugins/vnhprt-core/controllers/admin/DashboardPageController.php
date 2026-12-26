@@ -135,6 +135,28 @@ function hprt_vn_render_spline_svg(array $points): string {
     return (string) ob_get_clean();
 }
 
+add_action('wp_ajax_hprt_track_download', 'hprt_vn_handle_track_download');
+add_action('wp_ajax_nopriv_hprt_track_download', 'hprt_vn_handle_track_download');
+
+function hprt_vn_handle_track_download(): void {
+    $post_id = absint($_POST['post_id'] ?? 0);
+    $dl_type = sanitize_text_field((string) ($_POST['dl_type'] ?? ''));
+    if ($post_id <= 0 || $dl_type === '') {
+        wp_send_json_error(['message' => 'Invalid download item'], 400);
+    }
+
+    $counts = get_option('hprt_vn_download_counts', []);
+    if (!is_array($counts)) {
+        $counts = [];
+    }
+
+    $key = $post_id . '|' . sanitize_title($dl_type);
+    $counts[$key] = (int) ($counts[$key] ?? 0) + 1;
+    update_option('hprt_vn_download_counts', $counts, false);
+
+    wp_send_json_success(['count' => $counts[$key]]);
+}
+
 function hprt_vn_render_overview_widget(): void {
     global $wpdb;
 
@@ -149,16 +171,22 @@ function hprt_vn_render_overview_widget(): void {
     ]);
 
     $dl_rows = $wpdb->get_results("SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_hprt_downloads_json' AND meta_value != '' AND meta_value != '[]'");
+    $dl_counts = get_option('hprt_vn_download_counts', []);
+    if (!is_array($dl_counts)) {
+        $dl_counts = [];
+    }
+
     $dl_total = 0;
     $dl_drivers = 0;
     $dl_docs = 0;
-    $featured_docs = [];
+    $all_docs = [];
     foreach ($dl_rows as $r) {
         $arr = json_decode((string) $r->meta_value, true);
         if (!is_array($arr)) {
             continue;
         }
-        $prod_title = get_the_title((int) $r->post_id);
+        $prod_id    = (int) $r->post_id;
+        $prod_title = get_the_title($prod_id);
         foreach ($arr as $d) {
             $dl_total++;
             $type = (string) ($d['type'] ?? 'Tài liệu');
@@ -167,16 +195,25 @@ function hprt_vn_render_overview_widget(): void {
             } else {
                 $dl_docs++;
             }
-            if (count($featured_docs) < 5 && !empty($d['label'])) {
-                $featured_docs[] = [
-                    'post_id' => (int) $r->post_id,
+            if (!empty($d['url']) || !empty($d['label'])) {
+                $doc_label = trim((string) ($d['label'] ?? $d['title'] ?? ''));
+                if ($doc_label === '') {
+                    $doc_label = $type . ($prod_title !== '' ? ' – ' . $prod_title : '');
+                }
+                $key = $prod_id . '|' . sanitize_title($type ?: 'Driver');
+                $all_docs[] = [
+                    'post_id' => $prod_id,
                     'product' => $prod_title,
-                    'label'   => (string) $d['label'],
+                    'label'   => $doc_label,
                     'type'    => $type ?: 'Driver',
+                    'count'   => (int) ($dl_counts[$key] ?? 0),
                 ];
             }
         }
     }
+
+    usort($all_docs, static fn(array $a, array $b): int => $b['count'] <=> $a['count']);
+    $featured_docs = array_slice($all_docs, 0, 5);
 
     $stats = [
         'inq_count'   => (int) (wp_count_posts('hprt_inquiry')->publish ?? 0),

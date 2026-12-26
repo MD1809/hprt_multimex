@@ -173,8 +173,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const menuCloseBtn = document.querySelector('.hprt-nav-close-menu');
 
     function openDrawer(drawer) {
+        if (!drawer) return;
         drawer.classList.add('active');
-        drawerOverlay.classList.add('active');
+        if (drawerOverlay) drawerOverlay.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
 
