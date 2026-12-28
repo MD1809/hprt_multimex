@@ -268,6 +268,15 @@ document.addEventListener('DOMContentLoaded', function () {
                            '<option value="Utility">Utility (Tiện ích)</option>' +
                            '<option value="Software">Software (Phần mềm)</option>' +
                            '</select></td>' +
+                           '<td><select name="hprt_dl_os[]">' +
+                           '<option value="-">— (Không rõ)</option>' +
+                           '<option value="Windows">Windows</option>' +
+                           '<option value="Mac">Mac</option>' +
+                           '<option value="Linux">Linux</option>' +
+                           '<option value="Android">Android</option>' +
+                           '<option value="iOS">iOS</option>' +
+                           '</select></td>' +
+                           '<td><input type="text" name="hprt_dl_versions[]" placeholder="vd: V1.0"></td>' +
                            '<td><input type="url" name="hprt_dl_urls[]" placeholder="https://..."></td>' +
                            '<td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>';
             dlBody.appendChild(tr);

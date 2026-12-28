@@ -125,20 +125,26 @@ add_action('save_post_hprt_product', function (int $post_id): void {
         }
     }
 
-    $dl_names = $_POST['hprt_dl_names'] ?? null;
-    $dl_types = $_POST['hprt_dl_types'] ?? null;
-    $dl_urls  = $_POST['hprt_dl_urls'] ?? null;
+    $dl_names    = $_POST['hprt_dl_names'] ?? null;
+    $dl_types    = $_POST['hprt_dl_types'] ?? null;
+    $dl_os       = $_POST['hprt_dl_os'] ?? null;
+    $dl_versions = $_POST['hprt_dl_versions'] ?? null;
+    $dl_urls     = $_POST['hprt_dl_urls'] ?? null;
     if (is_array($dl_names) && is_array($dl_urls)) {
         $dl_arr = [];
         foreach ($dl_names as $i => $raw_name) {
             $name = sanitize_text_field((string) $raw_name);
             $type = sanitize_text_field((string) ($dl_types[$i] ?? 'Driver'));
+            $os   = is_array($dl_os) ? sanitize_text_field((string) ($dl_os[$i] ?? '-')) : '-';
+            $ver  = is_array($dl_versions) ? sanitize_text_field((string) ($dl_versions[$i] ?? '')) : '';
             $url  = esc_url_raw((string) ($dl_urls[$i] ?? ''));
             if ($name !== '' || $url !== '') {
                 $dl_arr[] = [
-                    'name' => $name ?: 'Tài liệu HPRT',
-                    'type' => $type ?: 'Driver',
-                    'url'  => $url,
+                    'name'    => $name,
+                    'type'    => $type ?: 'Driver',
+                    'os'      => $os ?: '-',
+                    'version' => $ver,
+                    'url'     => $url,
                 ];
             }
         }

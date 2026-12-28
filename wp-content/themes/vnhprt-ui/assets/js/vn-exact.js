@@ -230,13 +230,76 @@ jQuery(function ($) {
         });
     });
 
-    $('#s_model').on('input', function () {
-        var q = $.trim($(this).val()).toLowerCase();
-        $('.hprt-dl-row').each(function () {
-            var hay = ($(this).data('search') || '').toString().toLowerCase();
-            $(this).toggle(!q || hay.indexOf(q) !== -1);
+    var $dlTable = $('#hprtDlTable');
+    if ($dlTable.length) {
+        var dlPerPage = 20;
+        var dlCurrentPage = 1;
+        var $allDlRows = $dlTable.find('tbody .hprt-dl-row');
+
+        function renderDownloadsTable(page) {
+            var fModel = String($('#dl_filter_model').val() || '');
+            var fType = String($('#dl_filter_type').val() || '');
+            var fOs = String($('#dl_filter_os').val() || '');
+
+            var matched = [];
+            $allDlRows.each(function () {
+                var $r = $(this);
+                var okM = !fModel || String($r.data('model') || '') === fModel;
+                var okT = !fType || String($r.data('type') || '') === fType;
+                var okO = !fOs || String($r.data('os') || '') === fOs;
+                if (okM && okT && okO) {
+                    matched.push(this);
+                } else {
+                    $r.hide();
+                }
+            });
+
+            var total = matched.length;
+            var totalPages = Math.max(1, Math.ceil(total / dlPerPage));
+            dlCurrentPage = Math.min(Math.max(1, page || 1), totalPages);
+            var start = (dlCurrentPage - 1) * dlPerPage;
+            var end = start + dlPerPage;
+
+            $(matched).each(function (idx) {
+                $(this).toggle(idx >= start && idx < end);
+            });
+
+            $('#hprtDlEmpty').toggle(total === 0);
+            $dlTable.toggle(total > 0);
+
+            var $pag = $('#hprtDlPagination').empty();
+            if (totalPages > 1) {
+                var addBtn = function (label, targetPage, isActive, isDisabled) {
+                    var $b = $('<button type="button" class="hprt-dl-page-btn"></button>').text(label);
+                    if (isActive) $b.addClass('is-active');
+                    if (isDisabled) $b.prop('disabled', true);
+                    else $b.on('click', function () {
+                        renderDownloadsTable(targetPage);
+                        $('html, body').animate({ scrollTop: $('.hprt-dl-page-wrap').offset().top - 80 }, 200);
+                    });
+                    $pag.append($b);
+                };
+                addBtn('«', dlCurrentPage - 1, false, dlCurrentPage === 1);
+                var pStart = Math.max(1, dlCurrentPage - 3);
+                var pEnd = Math.min(totalPages, pStart + 6);
+                pStart = Math.max(1, pEnd - 6);
+                for (var i = pStart; i <= pEnd; i++) {
+                    addBtn(String(i), i, i === dlCurrentPage, false);
+                }
+                addBtn('»', dlCurrentPage + 1, false, dlCurrentPage === totalPages);
+            }
+        }
+
+        $('#dl_filter_model, #dl_filter_type, #dl_filter_os').on('change', function () {
+            renderDownloadsTable(1);
         });
-    });
+        $('#hprtDlReset').on('click', function () {
+            $('#dl_filter_model, #dl_filter_type, #dl_filter_os').val('');
+            renderDownloadsTable(1);
+        });
+
+        renderDownloadsTable(1);
+    }
 
     $(document).on('click', '.hprt-track-dl', function () {
         var postId = $(this).data('post-id');

@@ -763,3 +763,292 @@ body:not(.home) .uc-productDetail-1-filter .crumbs {
     border-color: #d95a1b;
     color: #ffffff !important;
 }
+
+/* Trang Tải về (giống download.hprt.com) */
+.hprt-dl-page-wrap {
+    padding: 96px 0 60px;
+    background: #ffffff;
+    min-height: 60vh;
+}
+.hprt-dl-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.hprt-dl-select {
+    width: 100%;
+    height: 46px;
+    padding: 0 38px 0 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #f36f2f;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+.hprt-dl-select option {
+    background: #ffffff;
+    color: #1f2937;
+}
+.hprt-dl-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.hprt-dl-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+.hprt-dl-table thead th {
+    background: #bfbfbf;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    padding: 13px 16px;
+    border-right: 1px solid #ffffff;
+}
+.hprt-dl-table thead th:last-child {
+    border-right: none;
+}
+.hprt-dl-table tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+    transition: background-color 0.15s ease;
+}
+.hprt-dl-table tbody tr:hover {
+    background-color: #fafafa;
+}
+.hprt-dl-table tbody td {
+    padding: 13px 14px;
+    font-size: 14.5px;
+    color: #6b7280;
+    vertical-align: middle;
+}
+.hprt-dl-cell-title {
+    color: #111827 !important;
+}
+.hprt-dl-cell-title a {
+    color: #111827;
+    text-decoration: none;
+}
+.hprt-dl-cell-title a:hover {
+    color: #f36f2f;
+}
+.hprt-dl-list-icon {
+    color: #f36f2f;
+    font-size: 13px;
+    margin-right: 8px;
+}
+.hprt-dl-cell-center {
+    text-align: center;
+}
+.hprt-dl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #f36f2f;
+    color: #ffffff !important;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+.hprt-dl-btn:hover {
+    background: #d95a1b;
+    color: #ffffff !important;
+}
+.hprt-dl-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+}
+.hprt-dl-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #4b5563;
+    border-radius: 4px;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.hprt-dl-page-btn:hover:not(:disabled) {
+    border-color: #f36f2f;
+    color: #f36f2f;
+}
+.hprt-dl-page-btn.is-active {
+    background: #f36f2f;
+    border-color: #f36f2f;
+    color: #ffffff;
+    font-weight: 700;
+}
+.hprt-dl-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+@media (max-width: 767px) {
+    .hprt-dl-page-wrap {
+        padding: 80px 0 40px;
+    }
+    .hprt-dl-filters {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+/* Trang Tải ứng dụng (/tai-ung-dung/) */
+.hprt-empty-page {
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 16px 60px;
+    background: #ffffff;
+}
+.hprt-empty-page p {
+    margin: 0;
+    font-size: 16px;
+    color: #6b7280;
+}
+.hprt-app-hero-img {
+    margin-top: 60px;
+    padding: 0 !important;
+    width: 100%;
+    overflow: hidden;
+}
+.hprt-app-hero-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+.hprt-app-list-wrap {
+    padding: 44px 0 64px;
+    background: #ffffff;
+}
+.hprt-app-list-wrap.no-hero {
+    padding-top: 96px;
+}
+.hprt-app-banner-link {
+    display: block;
+    width: 100%;
+}
+.hprt-app-full-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+.hprt-app-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+.hprt-app-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    padding: 42px 52px;
+    border-radius: 4px;
+    background: #fdf4d7;
+}
+.hprt-app-card.is-tone-0 { background: #fdf4d7; }
+.hprt-app-card.is-tone-1 { background: #eef5ff; }
+.hprt-app-card.is-tone-2 { background: #eefaf2; }
+.hprt-app-card-main {
+    flex: 1;
+    min-width: 0;
+}
+.hprt-app-card-main h2 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    font-weight: 800;
+    color: #111827;
+}
+.hprt-app-sub {
+    margin: 0 0 22px;
+    font-size: 17px;
+    color: #1f2937;
+}
+.hprt-app-qr-inline {
+    display: inline-block;
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.hprt-app-qr-inline img {
+    width: 108px;
+    height: 108px;
+    object-fit: contain;
+    display: block;
+}
+.hprt-app-desc {
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #374151;
+}
+.hprt-app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.hprt-app-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: 6px;
+    background: #f36f2f;
+    border: 1px solid #f36f2f;
+    color: #ffffff !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.hprt-app-btn.is-outline {
+    background: #ffffff;
+    color: #f36f2f !important;
+}
+.hprt-app-preview-box {
+    flex: 0 0 42%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+.hprt-app-preview-box img {
+    max-width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    display: block;
+}
+@media (max-width: 767px) {
+    .hprt-app-hero { min-height: auto; padding: 34px 16px; }
+    .hprt-app-hero h1 { font-size: 24px; }
+    .hprt-app-card { flex-direction: column; align-items: flex-start; padding: 26px 20px; }
+    .hprt-app-card-main h2 { font-size: 26px; }
+    .hprt-app-preview-box { width: 100%; justify-content: center; }
+}

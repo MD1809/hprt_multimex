@@ -28,6 +28,7 @@ require_once HPRT_VN_CORE_PATH . 'controllers/public/QuoteFormController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/AdminLayoutController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/DashboardPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/BannersPageController.php';
+require_once HPRT_VN_CORE_PATH . 'controllers/admin/AppsPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/CategoriesPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/ProductsPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/BrandsPageController.php';

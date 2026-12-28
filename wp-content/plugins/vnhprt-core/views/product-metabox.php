@@ -167,12 +167,22 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
             'Utility'      => 'Utility (Tiện ích)',
             'Software'     => 'Software (Phần mềm)',
         ];
+        $dl_os_options = [
+            '-'       => '— (Không rõ)',
+            'Windows' => 'Windows',
+            'Mac'     => 'Mac',
+            'Linux'   => 'Linux',
+            'Android' => 'Android',
+            'iOS'     => 'iOS',
+        ];
         ?>
         <table class="hprt-repeat-table" id="hprt_downloads_table">
             <thead>
                 <tr>
-                    <th style="width:28%;">Tên tài liệu (tùy chọn)</th>
-                    <th style="width:22%;">Loại</th>
+                    <th style="width:22%;">Tên tài liệu (tùy chọn)</th>
+                    <th style="width:16%;">Loại</th>
+                    <th style="width:14%;">Hệ điều hành</th>
+                    <th style="width:14%;">Phiên bản</th>
                     <th>Đường dẫn tải (URL)</th>
                     <th style="width:52px;"></th>
                 </tr>
@@ -188,6 +198,14 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
                                 <?php endforeach; ?>
                             </select>
                         </td>
+                        <td>
+                            <select name="hprt_dl_os[]">
+                                <?php foreach ($dl_os_options as $ov => $ol) : ?>
+                                    <option value="<?php echo esc_attr($ov); ?>"><?php echo esc_html($ol); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </td>
+                        <td><input type="text" name="hprt_dl_versions[]" placeholder="vd: V1.0"></td>
                         <td><input type="url" name="hprt_dl_urls[]" placeholder="https://..."></td>
                         <td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>
                     </tr>
@@ -195,9 +213,15 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
                     <?php foreach ($downloads as $dl) :
                         $dl_type = (string) ($dl['type'] ?? 'Drivers');
                         $dl_name = (string) ($dl['name'] ?? $dl['label'] ?? '');
+                        $dl_os   = (string) ($dl['os'] ?? '-');
+                        $dl_ver  = (string) ($dl['version'] ?? '');
                         $opts = $dl_type_options;
                         if ($dl_type !== '' && !isset($opts[$dl_type])) {
                             $opts[$dl_type] = $dl_type;
+                        }
+                        $os_opts = $dl_os_options;
+                        if ($dl_os !== '' && !isset($os_opts[$dl_os])) {
+                            $os_opts[$dl_os] = $dl_os;
                         }
                     ?>
                         <tr>
@@ -209,6 +233,14 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
                                     <?php endforeach; ?>
                                 </select>
                             </td>
+                            <td>
+                                <select name="hprt_dl_os[]">
+                                    <?php foreach ($os_opts as $ov => $ol) : ?>
+                                        <option value="<?php echo esc_attr($ov); ?>" <?php selected($dl_os, $ov); ?>><?php echo esc_html($ol); ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </td>
+                            <td><input type="text" name="hprt_dl_versions[]" value="<?php echo esc_attr($dl_ver); ?>" placeholder="vd: V1.0"></td>
                             <td><input type="url" name="hprt_dl_urls[]" value="<?php echo esc_attr((string) ($dl['url'] ?? '')); ?>" placeholder="https://..."></td>
                             <td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>
                         </tr>

@@ -97,9 +97,9 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                     <li class="hprt-nav-item has-hprt-nav-dropdown">
                         <a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>" class="hprt-nav-link <?php echo is_page('ho-tro-tai-ve') ? 'active' : ''; ?>">Tải về</a>
                         <ul class="hprt-nav-dropdown hprt-nav-simple-hprt-nav-dropdown">
-                            <li><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>">Driver &amp; Tài liệu</a></li>
-                            <li><a href="https://www.hprt.com/App-Download/" target="_blank" rel="noopener">Tải ứng dụng (APP)</a></li>
-                            <li><a href="https://download.hprt.com/hprt/files/product_down_file/model/192/classify/44.html" target="_blank" rel="noopener">Phần mềm tiện ích máy quét</a></li>
+                            <li><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>">Tải về</a></li>
+                            <li><a href="<?php echo esc_url(home_url('/tai-ung-dung/')); ?>">Tải ứng dụng</a></li>
+                            <li><a href="http://herelinkdownload.hprt.com.cn/?lang=en-US#/" target="_blank" rel="noopener">Phần mềm Herelink</a></li>
                             <li><a href="https://www.hprt.com/LabelDesigner-Detail" target="_blank" rel="noopener">Phần mềm thiết kế tem nhãn</a></li>
                         </ul>
                     </li>

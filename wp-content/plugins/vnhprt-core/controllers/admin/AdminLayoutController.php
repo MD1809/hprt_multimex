@@ -173,6 +173,7 @@ add_filter('menu_order', function (array $menu_order): array {
         'edit.php?post_type=hprt_solution',
         'edit.php?post_type=hprt_policy',
         'edit.php?post_type=hprt_inquiry',
+        'hprt-apps',
         'users.php',
         'options-general.php',
         'hprt-logout',
