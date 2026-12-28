@@ -13,6 +13,10 @@ $branch_palette = [
 ?>
 <div class="hprt-dash-intro">
     <p>Theo dõi nhanh tình trạng yêu cầu báo giá, tài liệu tải về và nội dung trên hệ thống VNHPRT.</p>
+    <a href="<?php echo esc_url(admin_url('index.php?page=hprt-banner-home')); ?>" class="hprt-topbar-btn hprt-topbar-btn-primary">
+        <span class="dashicons dashicons-format-image" style="font-size:16px;width:16px;height:16px;margin-right:6px;"></span>
+        Banner Trang chủ
+    </a>
 </div>
 
 <div class="hprt-dash-stats">

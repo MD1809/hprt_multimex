@@ -138,10 +138,29 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    if (document.body.classList.contains('post-type-hprt_product')) {
+    if (document.body.classList.contains('edit-php')) {
+        var bannerHref = '';
+        if (document.body.classList.contains('post-type-hprt_product')) {
+            bannerHref = 'edit.php?post_type=hprt_product&page=hprt-banner-products';
+        } else if (document.body.classList.contains('post-type-hprt_brand')) {
+            bannerHref = 'edit.php?post_type=hprt_brand&page=hprt-banner-brands';
+        }
+        var titleAction = document.querySelector('.wrap .page-title-action');
+        if (bannerHref && titleAction) {
+            var bannerBtn = document.createElement('a');
+            bannerBtn.href = bannerHref;
+            bannerBtn.className = 'page-title-action';
+            bannerBtn.textContent = 'Cấu hình Banner';
+            titleAction.insertAdjacentElement('afterend', bannerBtn);
+        }
+    }
+
+    if (document.body.classList.contains('post-type-hprt_product') || document.body.classList.contains('post-type-hprt_brand')) {
+        var isBrandPost = document.body.classList.contains('post-type-hprt_brand');
         var prodForm = document.getElementById('post');
         var prodTitle = document.getElementById('title');
         if (prodForm && prodTitle) {
+            var emptyTitleMsg = isBrandPost ? 'Vui lòng nhập Tên thương hiệu.' : 'Vui lòng nhập Tên sản phẩm.';
             prodTitle.required = true;
             prodTitle.addEventListener('input', function () {
                 prodTitle.setCustomValidity('');
@@ -149,7 +168,7 @@ document.addEventListener('DOMContentLoaded', function () {
             prodForm.addEventListener('submit', function (e) {
                 if (prodTitle.value.trim() === '') {
                     e.preventDefault();
-                    prodTitle.setCustomValidity('Vui lòng nhập Tên sản phẩm.');
+                    prodTitle.setCustomValidity(emptyTitleMsg);
                     prodTitle.reportValidity();
                     prodTitle.focus();
                 }
@@ -344,20 +363,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (document.body.classList.contains('post-type-hprt_product')) {
-        var titleSlot = document.getElementById('hprt-title-slot');
-        var titleDiv = document.getElementById('titlediv');
-        if (titleSlot && titleDiv) {
-            titleSlot.appendChild(titleDiv);
-        }
         var slugSlot = document.getElementById('hprt-slug-slot');
         var slugDiv = document.getElementById('slugdiv');
         if (slugSlot && slugDiv) {
             slugSlot.appendChild(slugDiv);
-        }
-        var featSlot = document.getElementById('hprt-featured-img-slot');
-        var postImageDiv = document.getElementById('postimagediv');
-        if (featSlot && postImageDiv) {
-            featSlot.appendChild(postImageDiv);
         }
         var postBodyContent = document.getElementById('post-body-content');
         if (postBodyContent && !postBodyContent.querySelector('.hprt-desc-title')) {
@@ -366,6 +375,43 @@ document.addEventListener('DOMContentLoaded', function () {
             descTitle.textContent = 'Mô tả chi tiết sản phẩm';
             postBodyContent.insertAdjacentElement('afterbegin', descTitle);
         }
+    }
+
+    if (document.body.classList.contains('post-type-hprt_brand')) {
+        var brandBodyContent = document.getElementById('post-body-content');
+        var brandTitleDiv = document.getElementById('titlediv');
+        var brandRichDiv = document.getElementById('postdivrich');
+        var brandBox2 = document.getElementById('postbox-container-2');
+        var brandImgDiv = document.getElementById('postimagediv');
+
+        if (brandBodyContent && brandTitleDiv && brandImgDiv) {
+            var brandFeatSlot = document.createElement('div');
+            brandFeatSlot.id = 'hprt-featured-img-slot';
+            brandFeatSlot.className = 'hprt-mb-field';
+            brandFeatSlot.style.marginTop = '16px';
+            brandFeatSlot.innerHTML = '<label>Ảnh banner thương hiệu (Ảnh đại diện)</label>';
+            brandTitleDiv.insertAdjacentElement('afterend', brandFeatSlot);
+            brandFeatSlot.appendChild(brandImgDiv);
+        }
+        if (brandBox2 && brandRichDiv) {
+            var brandContentWrap = document.createElement('div');
+            brandContentWrap.className = 'postbox';
+            brandContentWrap.style.padding = '18px 24px';
+            brandContentWrap.innerHTML = '<h3 class="hprt-section-title" style="margin-bottom:12px;">Mô tả chi tiết thương hiệu</h3>';
+            brandContentWrap.appendChild(brandRichDiv);
+            brandBox2.appendChild(brandContentWrap);
+        }
+    }
+
+    var titleSlot = document.getElementById('hprt-title-slot');
+    var titleDiv = document.getElementById('titlediv');
+    if (titleSlot && titleDiv) {
+        titleSlot.appendChild(titleDiv);
+    }
+    var featSlot = document.getElementById('hprt-featured-img-slot');
+    var postImageDiv = document.getElementById('postimagediv');
+    if (featSlot && postImageDiv) {
+        featSlot.appendChild(postImageDiv);
     }
 
     var setUploaderState = function (targetId, url) {

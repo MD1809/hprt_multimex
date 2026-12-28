@@ -22,10 +22,6 @@ $brands_desc  = !empty($banners['brands_desc']) ? $banners['brands_desc'] : 'Há»
 ?>
 <section class="container-fluid hprt-brands-hero">
     <img src="<?php echo esc_url($brands_img); ?>" alt="<?php echo esc_attr($brands_title); ?>" class="hprt-brands-hero-bg">
-    <div class="hprt-brands-hero-overlay">
-        <h1><?php echo esc_html($brands_title); ?></h1>
-        <p><?php echo esc_html($brands_desc); ?></p>
-    </div>
 </section>
 
 <main class="container-fluid hprt-brands-wrap">

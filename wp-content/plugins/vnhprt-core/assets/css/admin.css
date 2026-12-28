@@ -502,8 +502,16 @@ body.index-php #dashboard-widgets .inside {
     padding: 0 !important;
     margin: 0 !important;
 }
-.hprt-dash-intro p {
+.hprt-dash-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
     margin: 0 0 18px 0;
+}
+.hprt-dash-intro p {
+    margin: 0;
     color: #6b7280;
     font-size: 13.5px;
 }
@@ -1255,6 +1263,15 @@ body.post-type-hprt_product #side-sortables #submitdiv {
     padding: 4px;
     display: block;
     margin: 0 auto;
+}
+body.post-type-hprt_brand #hprt-featured-img-slot #postimagediv {
+    min-height: 200px !important;
+}
+body.post-type-hprt_brand #hprt-featured-img-slot #postimagediv img {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 200px !important;
 }
 body.post-type-hprt_product #submitdiv #publishing-action {
     margin-left: auto !important;
