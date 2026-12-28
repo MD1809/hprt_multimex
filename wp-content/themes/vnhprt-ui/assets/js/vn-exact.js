@@ -97,7 +97,10 @@ jQuery(function ($) {
         if ($panels.length && $(target).length) {
             $panels.hide();
             $(target).fadeIn(200);
-            $('html, body').animate({ scrollTop: $('.productDetail-bd').offset().top - 180 }, 350);
+            var $bar = $('.uc-productDetail-1-filter');
+            var barBottom = $bar.length ? ($bar.position().top + $bar.outerHeight()) : 180;
+            var offsetTop = Math.max(0, $('.productDetail-bd').offset().top - barBottom);
+            $('html, body').animate({ scrollTop: offsetTop }, 350);
         }
     });
 
@@ -252,83 +255,99 @@ jQuery(function ($) {
             $.post(ajaxUrl, { action: 'hprt_track_download', post_id: postId, dl_type: dlType });
         }
     });
-});
 
-document.addEventListener('DOMContentLoaded', function () {
-    var filterCard = document.getElementById('hprtProdFilterCard');
-    if (!filterCard) return;
+    function applyProductFilters() {
+        var $filterCard = $('#hprtProdFilterCard');
+        if (!$filterCard.length) return;
 
-    var toggleBtn = document.getElementById('hprtPfToggle');
-    var resetBtn = document.getElementById('hprtPfReset');
-    var emptyBox = document.getElementById('hprtPfEmpty');
-    var emptyReset = document.getElementById('hprtPfEmptyReset');
-    var chips = filterCard.querySelectorAll('.hprt-pf-chip');
-    var cards = document.querySelectorAll('.hprt-prod-card');
-    var groups = document.querySelectorAll('.hprt-cat-group');
-
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', function () {
-            filterCard.classList.toggle('is-collapsed');
-        });
-    }
-
-    function applyFilters() {
         var activeModels = [];
         var activeInds = [];
         var activeSpecs = [];
+        var $selectedBox = $('#hprtPfSelected');
+        var selectedChips = [];
 
-        chips.forEach(function (c) {
-            if (!c.classList.contains('is-active')) return;
-            var t = c.dataset.filterType;
-            var v = c.dataset.filterVal;
+        $filterCard.find('.hprt-pf-chip.is-active').each(function () {
+            var $c = $(this);
+            var t = $c.data('filter-type');
+            var v = String($c.data('filter-val') || '');
+            selectedChips.push({ el: this, label: $.trim($c.text()) });
             if (t === 'model') activeModels.push(v);
             else if (t === 'industry') activeInds.push(v);
             else if (t === 'spec') activeSpecs.push(v);
         });
 
         var hasFilter = activeModels.length > 0 || activeInds.length > 0 || activeSpecs.length > 0;
-        if (resetBtn) resetBtn.style.display = hasFilter ? 'inline-block' : 'none';
+        $('#hprtPfReset').toggle(hasFilter);
+
+        if ($selectedBox.length) {
+            $selectedBox.empty();
+            if (!hasFilter) {
+                $selectedBox.append('<span class="hprt-pf-none">Không có bộ lọc được chọn</span>');
+            } else {
+                $selectedBox.append('<button type="button" class="hprt-pf-clear-all">Làm sạch tất cả</button>');
+                selectedChips.forEach(function (item) {
+                    var $tag = $('<button type="button" class="hprt-pf-selected-tag"></button>');
+                    $tag.text(item.label + ' ');
+                    $tag.append('<span>&times;</span>');
+                    $tag.data('chipEl', item.el);
+                    $selectedBox.append($tag);
+                });
+            }
+        }
 
         var totalVisible = 0;
-        cards.forEach(function (card) {
-            var m = card.dataset.model || '';
-            var inds = (card.dataset.industries || '').split(',').filter(Boolean);
-            var specs = card.dataset.specs || '';
+        $('.hprt-prod-card').each(function () {
+            var $card = $(this);
+            var m = String($card.data('model') || '');
+            var inds = String($card.data('industries') || '').split(',').filter(Boolean);
+            var specs = String($card.data('specs') || '');
 
             var okModel = activeModels.length === 0 || activeModels.indexOf(m) !== -1;
             var okInd = activeInds.length === 0 || activeInds.some(function (i) { return inds.indexOf(i) !== -1; });
             var okSpec = activeSpecs.length === 0 || activeSpecs.every(function (s) { return specs.indexOf(s) !== -1; });
 
             var show = okModel && okInd && okSpec;
-            card.style.display = show ? '' : 'none';
+            $card.toggle(show);
             if (show) totalVisible++;
         });
 
-        groups.forEach(function (grp) {
-            var visibleInGrp = 0;
-            grp.querySelectorAll('.hprt-prod-card').forEach(function (c) {
-                if (c.style.display !== 'none') visibleInGrp++;
-            });
-            grp.style.display = visibleInGrp > 0 ? '' : 'none';
+        $('.hprt-cat-group').each(function () {
+            var $grp = $(this);
+            var visibleInGrp = $grp.find('.hprt-prod-card').filter(function () {
+                return this.style.display !== 'none';
+            }).length;
+            $grp.toggle(visibleInGrp > 0);
         });
 
-        if (emptyBox) {
-            emptyBox.style.display = totalVisible === 0 ? 'block' : 'none';
-        }
+        $('#hprtPfCount strong').text(totalVisible);
+        $('#hprtPfEmpty').toggle(totalVisible === 0);
     }
 
-    chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            chip.classList.toggle('is-active');
-            applyFilters();
-        });
+    $(document).on('click', '#hprtPfToggle', function (e) {
+        e.preventDefault();
+        var $card = $('#hprtProdFilterCard');
+        $card.toggleClass('is-collapsed');
+        $(this).attr('aria-expanded', $card.hasClass('is-collapsed') ? 'false' : 'true');
     });
 
-    function clearAll() {
-        chips.forEach(function (c) { c.classList.remove('is-active'); });
-        applyFilters();
-    }
+    $(document).on('click', '.hprt-pf-chip', function (e) {
+        e.preventDefault();
+        $(this).toggleClass('is-active');
+        applyProductFilters();
+    });
 
-    if (resetBtn) resetBtn.addEventListener('click', clearAll);
-    if (emptyReset) emptyReset.addEventListener('click', clearAll);
+    $(document).on('click', '#hprtPfReset, #hprtPfEmptyReset, .hprt-pf-clear-all', function (e) {
+        e.preventDefault();
+        $('#hprtProdFilterCard .hprt-pf-chip.is-active').removeClass('is-active');
+        applyProductFilters();
+    });
+
+    $(document).on('click', '.hprt-pf-selected-tag', function (e) {
+        e.preventDefault();
+        var chipEl = $(this).data('chipEl');
+        if (chipEl) {
+            $(chipEl).removeClass('is-active');
+            applyProductFilters();
+        }
+    });
 });

@@ -99,26 +99,50 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
             <h3 class="hprt-section-title">3. Bảng thông số kỹ thuật</h3>
             <button type="button" class="button hprt-btn-add-spec">+ Thêm thông số</button>
         </div>
+        <?php
+        $flat_specs = [];
+        foreach ($specs as $k => $v) {
+            if (is_array($v) && isset($v['items']) && is_array($v['items'])) {
+                $grp_name = (string) ($v['group'] ?? 'Thông số');
+                foreach ($v['items'] as $row) {
+                    $flat_specs[] = [
+                        'group' => $grp_name,
+                        'label' => (string) ($row['label'] ?? ''),
+                        'value' => (string) ($row['value'] ?? ''),
+                    ];
+                }
+            } else {
+                $flat_specs[] = [
+                    'group' => 'Thông số',
+                    'label' => (string) $k,
+                    'value' => is_scalar($v) ? (string) $v : (string) wp_json_encode($v, JSON_UNESCAPED_UNICODE),
+                ];
+            }
+        }
+        ?>
         <table class="hprt-repeat-table" id="hprt_specs_table">
             <thead>
                 <tr>
-                    <th style="width:32%;">Tên thông số</th>
+                    <th style="width:24%;">Nhóm thông số</th>
+                    <th style="width:28%;">Tên thông số</th>
                     <th>Giá trị</th>
                     <th style="width:52px;"></th>
                 </tr>
             </thead>
             <tbody>
-                <?php if (empty($specs)) : ?>
+                <?php if (empty($flat_specs)) : ?>
                     <tr>
+                        <td><input type="text" name="hprt_spec_groups[]" placeholder="Ví dụ: In ấn"></td>
                         <td><input type="text" name="hprt_spec_keys[]" placeholder="Ví dụ: Độ phân giải"></td>
                         <td><input type="text" name="hprt_spec_vals[]" placeholder="Ví dụ: 203 dpi"></td>
                         <td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>
                     </tr>
                 <?php else : ?>
-                    <?php foreach ($specs as $k => $v) : ?>
+                    <?php foreach ($flat_specs as $fs) : ?>
                         <tr>
-                            <td><input type="text" name="hprt_spec_keys[]" value="<?php echo esc_attr((string) $k); ?>" placeholder="Tên thông số"></td>
-                            <td><input type="text" name="hprt_spec_vals[]" value="<?php echo esc_attr(is_scalar($v) ? (string) $v : wp_json_encode($v, JSON_UNESCAPED_UNICODE)); ?>" placeholder="Giá trị"></td>
+                            <td><input type="text" name="hprt_spec_groups[]" value="<?php echo esc_attr($fs['group']); ?>" placeholder="Nhóm (vd: In ấn)"></td>
+                            <td><input type="text" name="hprt_spec_keys[]" value="<?php echo esc_attr($fs['label']); ?>" placeholder="Tên thông số"></td>
+                            <td><input type="text" name="hprt_spec_vals[]" value="<?php echo esc_attr($fs['value']); ?>" placeholder="Giá trị"></td>
                             <td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>
                         </tr>
                     <?php endforeach; ?>
@@ -132,11 +156,23 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
             <h3 class="hprt-section-title">4. Tài liệu &amp; Driver tải về</h3>
             <button type="button" class="button hprt-btn-add-dl">+ Thêm tài liệu</button>
         </div>
+        <?php
+        $dl_type_options = [
+            'Drivers'      => 'Drivers',
+            'Driver'       => 'Driver',
+            'Manual'       => 'Manual (Hướng dẫn)',
+            'Label Editor' => 'Label Editor',
+            'SDK'          => 'SDK',
+            'Leaflet'      => 'Leaflet (Brochure)',
+            'Utility'      => 'Utility (Tiện ích)',
+            'Software'     => 'Software (Phần mềm)',
+        ];
+        ?>
         <table class="hprt-repeat-table" id="hprt_downloads_table">
             <thead>
                 <tr>
-                    <th style="width:32%;">Tên tài liệu / Driver</th>
-                    <th style="width:18%;">Loại</th>
+                    <th style="width:28%;">Tên tài liệu (tùy chọn)</th>
+                    <th style="width:22%;">Loại</th>
                     <th>Đường dẫn tải (URL)</th>
                     <th style="width:52px;"></th>
                 </tr>
@@ -147,10 +183,9 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
                         <td><input type="text" name="hprt_dl_names[]" placeholder="Ví dụ: Driver Windows"></td>
                         <td>
                             <select name="hprt_dl_types[]">
-                                <option value="Driver">Driver</option>
-                                <option value="Manual">Hướng dẫn sử dụng</option>
-                                <option value="SDK">SDK</option>
-                                <option value="Software">Phần mềm</option>
+                                <?php foreach ($dl_type_options as $opt_val => $opt_label) : ?>
+                                    <option value="<?php echo esc_attr($opt_val); ?>"><?php echo esc_html($opt_label); ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </td>
                         <td><input type="url" name="hprt_dl_urls[]" placeholder="https://..."></td>
@@ -158,16 +193,20 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
                     </tr>
                 <?php else : ?>
                     <?php foreach ($downloads as $dl) :
-                        $dl_type = (string) ($dl['type'] ?? 'Driver');
+                        $dl_type = (string) ($dl['type'] ?? 'Drivers');
+                        $dl_name = (string) ($dl['name'] ?? $dl['label'] ?? '');
+                        $opts = $dl_type_options;
+                        if ($dl_type !== '' && !isset($opts[$dl_type])) {
+                            $opts[$dl_type] = $dl_type;
+                        }
                     ?>
                         <tr>
-                            <td><input type="text" name="hprt_dl_names[]" value="<?php echo esc_attr((string) ($dl['name'] ?? '')); ?>" placeholder="Tên tài liệu"></td>
+                            <td><input type="text" name="hprt_dl_names[]" value="<?php echo esc_attr($dl_name); ?>" placeholder="Tên tài liệu (tùy chọn)"></td>
                             <td>
                                 <select name="hprt_dl_types[]">
-                                    <option value="Driver" <?php selected($dl_type, 'Driver'); ?>>Driver</option>
-                                    <option value="Manual" <?php selected($dl_type, 'Manual'); ?>>Hướng dẫn sử dụng</option>
-                                    <option value="SDK" <?php selected($dl_type, 'SDK'); ?>>SDK</option>
-                                    <option value="Software" <?php selected($dl_type, 'Software'); ?>>Phần mềm</option>
+                                    <?php foreach ($opts as $opt_val => $opt_label) : ?>
+                                        <option value="<?php echo esc_attr($opt_val); ?>" <?php selected($dl_type, $opt_val); ?>><?php echo esc_html($opt_label); ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </td>
                             <td><input type="url" name="hprt_dl_urls[]" value="<?php echo esc_attr((string) ($dl['url'] ?? '')); ?>" placeholder="https://..."></td>

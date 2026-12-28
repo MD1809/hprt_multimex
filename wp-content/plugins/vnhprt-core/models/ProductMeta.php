@@ -4,9 +4,17 @@ if (!defined('ABSPATH')) {
 }
 
 function hprt_vn_get_product_meta(int $post_id): array {
-    $highlights = get_post_meta($post_id, '_hprt_highlights', true);
-    if (!is_array($highlights)) {
-        $highlights = array_values(array_filter(array_map('trim', explode("\n", (string) $highlights))));
+    $highlights_raw = get_post_meta($post_id, '_hprt_highlights', true);
+    $raw_list = is_array($highlights_raw) ? $highlights_raw : [(string) $highlights_raw];
+    $highlights = [];
+    foreach ($raw_list as $item) {
+        $parts = preg_split('/[\r\n●]+/u', (string) $item) ?: [];
+        foreach ($parts as $part) {
+            $clean = trim($part, " \t\n\r\0\x0B•●-");
+            if ($clean !== '') {
+                $highlights[] = $clean;
+            }
+        }
     }
 
     $specs_raw = get_post_meta($post_id, '_hprt_specs_json', true);
@@ -85,18 +93,30 @@ add_action('save_post_hprt_product', function (int $post_id): void {
     $g_ids = array_values(array_filter(array_map('absint', explode(',', $g_raw))));
     update_post_meta($post_id, '_hprt_gallery_ids', $g_ids);
 
-    $spec_keys = $_POST['hprt_spec_keys'] ?? null;
-    $spec_vals = $_POST['hprt_spec_vals'] ?? null;
+    $spec_groups = $_POST['hprt_spec_groups'] ?? null;
+    $spec_keys   = $_POST['hprt_spec_keys'] ?? null;
+    $spec_vals   = $_POST['hprt_spec_vals'] ?? null;
     if (is_array($spec_keys) && is_array($spec_vals)) {
-        $specs_arr = [];
+        $grouped = [];
         foreach ($spec_keys as $i => $raw_k) {
+            $g = is_array($spec_groups) ? sanitize_text_field((string) ($spec_groups[$i] ?? '')) : '';
+            $g = $g !== '' ? $g : 'Thông số';
             $k = sanitize_text_field((string) $raw_k);
             $v = sanitize_text_field((string) ($spec_vals[$i] ?? ''));
-            if ($k !== '') {
-                $specs_arr[$k] = $v;
+            if ($k !== '' || $v !== '') {
+                if (!isset($grouped[$g])) {
+                    $grouped[$g] = [
+                        'group' => $g,
+                        'items' => [],
+                    ];
+                }
+                $grouped[$g]['items'][] = [
+                    'label' => $k,
+                    'value' => $v,
+                ];
             }
         }
-        update_post_meta($post_id, '_hprt_specs_json', wp_json_encode($specs_arr, JSON_UNESCAPED_UNICODE));
+        update_post_meta($post_id, '_hprt_specs_json', wp_json_encode(array_values($grouped), JSON_UNESCAPED_UNICODE));
     } elseif (isset($_POST['hprt_specs_json'])) {
         $specs_raw = wp_unslash((string) $_POST['hprt_specs_json']);
         $specs_dec = json_decode($specs_raw, true);
@@ -130,22 +150,4 @@ add_action('save_post_hprt_product', function (int $post_id): void {
             update_post_meta($post_id, '_hprt_downloads_json', wp_json_encode($dl_dec, JSON_UNESCAPED_UNICODE));
         }
     }
-});
-
-add_action('acf/init', function (): void {
-    if (!function_exists('acf_add_local_field_group')) {
-        return;
-    }
-    acf_add_local_field_group([
-        'key'      => 'group_hprt_product_vn',
-        'title'    => 'Thông số sản phẩm HPRT (ACF)',
-        'fields'   => [
-            ['key' => 'field_hprt_model', 'label' => 'Mã Model', 'name' => '_hprt_model_code', 'type' => 'text'],
-            ['key' => 'field_hprt_tagline', 'label' => 'Mô tả ngắn', 'name' => '_hprt_tagline', 'type' => 'text'],
-            ['key' => 'field_hprt_badge', 'label' => 'Nhãn', 'name' => '_hprt_badge', 'type' => 'select', 'choices' => ['' => 'Không', 'Nổi bật' => 'Nổi bật', 'Mới' => 'Mới', 'Bán chạy' => 'Bán chạy']],
-            ['key' => 'field_hprt_warranty', 'label' => 'Bảo hành (tháng)', 'name' => '_hprt_warranty_months', 'type' => 'number', 'default_value' => 12],
-            ['key' => 'field_hprt_multimex', 'label' => 'URL trên Multimex', 'name' => '_hprt_multimex_url', 'type' => 'url'],
-        ],
-        'location' => [[['param' => 'post_type', 'operator' => '==', 'value' => 'hprt_product']]],
-    ]);
-});
+}, 99);

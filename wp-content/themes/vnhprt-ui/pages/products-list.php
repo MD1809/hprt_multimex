@@ -11,8 +11,12 @@ $filter_models = [];
 $filter_inds   = [];
 $avail_res     = [];
 $avail_conn    = [];
+$avail_width   = [];
+$avail_os      = [];
 $all_res_opts  = ['203 dpi', '300 dpi', '600 dpi'];
 $all_conn_opts = ['USB', 'Bluetooth', 'Wi-Fi', 'LAN', 'RS232'];
+$all_w_opts    = ['58mm', '80mm', '104mm', '108mm'];
+$all_os_opts   = ['Android', 'iOS', 'Windows', 'Linux', 'macOS'];
 
 foreach ($display_cats as $cat) {
     $prods = get_posts([
@@ -64,6 +68,16 @@ foreach ($display_cats as $cat) {
                 $avail_conn[] = $co;
             }
         }
+        foreach ($all_w_opts as $wo) {
+            if (str_contains($spec_blob, strtolower($wo)) && !in_array($wo, $avail_width, true)) {
+                $avail_width[] = $wo;
+            }
+        }
+        foreach ($all_os_opts as $oo) {
+            if (str_contains($spec_blob, strtolower($oo)) && !in_array($oo, $avail_os, true)) {
+                $avail_os[] = $oo;
+            }
+        }
 
         $items_data[] = [
             'post'      => $p,
@@ -94,37 +108,28 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
 }
 ?>
 
-<section class="container-fluid hprt-cat-banner">
+<?php if ($current_term && !empty($custom_cat_img)) : ?>
+<section class="container-fluid hprt-cat-banner has-custom-banner" style="background-image: url('<?php echo esc_url($custom_cat_img); ?>');">
     <div class="container">
         <div class="hprt-cat-banner-inner">
             <div class="hprt-cat-banner-copy">
                 <h1><?php echo esc_html($banner_title); ?></h1>
                 <p><?php echo esc_html($banner_desc); ?></p>
             </div>
-            <?php if (!empty($custom_cat_img)) : ?>
-                <div class="hprt-cat-banner-custom">
-                    <img src="<?php echo esc_url($custom_cat_img); ?>" alt="<?php echo esc_attr($banner_title); ?>">
-                </div>
-            <?php elseif (!empty($banner_thumbs)) : ?>
-                <div class="hprt-cat-banner-media">
-                    <?php foreach ($banner_thumbs as $bt) : ?>
-                        <div class="hprt-cat-banner-img">
-                            <img src="<?php echo esc_url($bt['url']); ?>" alt="<?php echo esc_attr($bt['alt']); ?>">
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
         </div>
     </div>
 </section>
+<?php endif; ?>
 
-<?php hprt_vn_breadcrumbs(); ?>
-
-<section class="container-fluid uc-product uc-bg">
+<section class="container-fluid uc-product uc-bg <?php echo !$current_term ? 'hprt-all-products-page' : ('hprt-category-page' . (empty($custom_cat_img) ? ' no-banner' : '')); ?>">
     <div class="container" id="productlist">
+        <?php if ($current_term) : ?>
+            <?php hprt_vn_breadcrumbs(); ?>
+        <?php endif; ?>
+        <?php if (!$current_term) : ?>
         <div class="row filter-box">
             <div class="col-24 col-sm-4">
-                <b>Danh mục</b>
+                <b>Sản phẩm</b>
             </div>
             <div class="col-24 col-sm-20 filter">
                 <a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="item <?php echo !$current_term ? 'on' : ''; ?>">Tất cả</a>
@@ -135,11 +140,16 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                 <?php endforeach; ?>
             </div>
         </div>
+        <?php endif; ?>
 
+        <?php if ($current_term) : ?>
         <!-- Bộ lọc sản phẩm (đóng/mở giống vn.hprt.com) -->
         <div class="hprt-prod-filter-card" id="hprtProdFilterCard">
             <div class="hprt-pf-head">
-                <div class="hprt-pf-title">Bộ lọc sản phẩm</div>
+                <div class="hprt-pf-title">
+                    Bộ lọc sản phẩm
+                    <span class="hprt-pf-count" id="hprtPfCount">Tìm thấy <strong><?php echo count($cat_groups[0]['items'] ?? []); ?></strong> sản phẩm</span>
+                </div>
                 <div class="hprt-pf-actions">
                     <button type="button" class="hprt-pf-reset" id="hprtPfReset" style="display:none;">Xóa bộ lọc</button>
                     <button type="button" class="hprt-pf-toggle" id="hprtPfToggle" aria-expanded="true" title="Thu gọn / Mở rộng">
@@ -191,6 +201,35 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                     </div>
                 </div>
                 <?php endif; ?>
+
+                <?php if (!empty($avail_width)) : ?>
+                <div class="hprt-pf-row">
+                    <span class="hprt-pf-label">Chiều rộng in tối đa</span>
+                    <div class="hprt-pf-options">
+                        <?php foreach ($avail_width as $w) : ?>
+                            <button type="button" class="hprt-pf-chip" data-filter-type="spec" data-filter-val="<?php echo esc_attr(strtolower($w)); ?>"><?php echo esc_html($w); ?></button>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
+
+                <?php if (!empty($avail_os)) : ?>
+                <div class="hprt-pf-row">
+                    <span class="hprt-pf-label">Tương thích hệ thống</span>
+                    <div class="hprt-pf-options">
+                        <?php foreach ($avail_os as $os) : ?>
+                            <button type="button" class="hprt-pf-chip" data-filter-type="spec" data-filter-val="<?php echo esc_attr(strtolower($os)); ?>"><?php echo esc_html($os); ?></button>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
+
+                <div class="hprt-pf-row hprt-pf-row-selected">
+                    <span class="hprt-pf-label">Chọn</span>
+                    <div class="hprt-pf-options" id="hprtPfSelected">
+                        <span class="hprt-pf-none">Không có bộ lọc được chọn</span>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -198,18 +237,68 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
             <p>Không tìm thấy sản phẩm phù hợp với bộ lọc đã chọn.</p>
             <button type="button" class="uc-btn orange" id="hprtPfEmptyReset">Đặt lại bộ lọc</button>
         </div>
+        <?php endif; ?>
 
         <?php foreach ($cat_groups as $grp) :
             $cat = $grp['cat'];
         ?>
-            <div class="row box box1 hprt-cat-group">
-                <div class="col-24 g-titleLine"><h2><?php echo esc_html($cat->name); ?></h2></div>
+            <div class="row box box1 hprt-cat-group <?php echo $current_term ? 'hprt-cat-grid-wrap' : ''; ?>">
+                <?php if (!$current_term) : ?>
+                    <div class="col-24 g-titleLine"><h2><?php echo esc_html($cat->name); ?></h2></div>
+                <?php endif; ?>
+                <?php if ($current_term) : ?><div class="hprt-cat-cards-grid"><?php endif; ?>
                 <?php foreach ($grp['items'] as $it) :
                     $p     = $it['post'];
                     $meta  = $it['meta'];
                     $model = $it['model'];
                     $thumb = $it['thumb'];
+                    $badge_text = $meta['badge'] ?: ($meta['is_featured'] ? 'Nóng!' : '');
+                    $bullets = array_slice($meta['highlights'] ?? [], 0, 5);
+                    $card_title = $p->post_title;
+                    if ($model !== '' && str_starts_with($card_title, $model)) {
+                        $trimmed = ltrim(substr($card_title, strlen($model)), " \t–—-:");
+                        if ($trimmed !== '') {
+                            $card_title = $trimmed;
+                        }
+                    }
                 ?>
+                    <?php if ($current_term) : ?>
+                    <div class="item hprt-prod-card hprt-prod-card-rich"
+                         data-model="<?php echo esc_attr(strtolower($model)); ?>"
+                         data-industries="<?php echo esc_attr(implode(',', $it['ind_slugs'])); ?>"
+                         data-specs="<?php echo esc_attr($it['spec_blob']); ?>">
+                        <?php if ($badge_text !== '') : ?>
+                            <span class="hprt-prod-hot"><?php echo esc_html($badge_text); ?></span>
+                        <?php endif; ?>
+                        <div class="img">
+                            <a href="<?php echo esc_url(get_permalink($p->ID)); ?>">
+                                <?php if ($thumb) : ?>
+                                    <img src="<?php echo esc_url($thumb); ?>" alt="<?php echo esc_attr($p->post_title); ?>" title="<?php echo esc_attr($p->post_title); ?>" loading="lazy">
+                                <?php else : ?>
+                                    <span style="color:#999;font-weight:700;"><?php echo esc_html($model); ?></span>
+                                <?php endif; ?>
+                            </a>
+                        </div>
+                        <div class="hprt-prod-card-body">
+                            <div>
+                                <span class="hprt-prod-model-pill"><?php echo esc_html($model); ?></span>
+                            </div>
+                            <h3>
+                                <a href="<?php echo esc_url(get_permalink($p->ID)); ?>"><?php echo esc_html($card_title); ?></a>
+                            </h3>
+                            <?php if (!empty($bullets)) : ?>
+                                <ul class="hprt-prod-bullets">
+                                    <?php foreach ($bullets as $bl) : ?>
+                                        <li><?php echo esc_html($bl); ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php else : ?>
+                                <p><?php echo esc_html($meta['short_tagline'] ?: $p->post_title); ?></p>
+                            <?php endif; ?>
+                            <a href="<?php echo esc_url(get_permalink($p->ID)); ?>" class="hprt-prod-detail-btn">Chi tiết</a>
+                        </div>
+                    </div>
+                    <?php else : ?>
                     <div class="col-12 col-sm-6 col-md-4 item hprt-prod-card"
                          data-model="<?php echo esc_attr(strtolower($model)); ?>"
                          data-industries="<?php echo esc_attr(implode(',', $it['ind_slugs'])); ?>"
@@ -228,7 +317,9 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                         </h3>
                         <p><?php echo esc_html($meta['short_tagline'] ?: $p->post_title); ?></p>
                     </div>
+                    <?php endif; ?>
                 <?php endforeach; ?>
+                <?php if ($current_term) : ?></div><?php endif; ?>
             </div>
         <?php endforeach; ?>
     </div>
@@ -265,7 +356,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                         </li>
                         <li>
                             <span class="txt">Điện thoại: <i class="uc-orange">*</i></span>
-                            <input class="uc-input" name="phone" type="text" required placeholder="Số điện thoại liên hệ">
+                            <input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" title="Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)" required placeholder="Số điện thoại liên hệ">
                         </li>
                         <li>
                             <span class="txt">Email:</span>

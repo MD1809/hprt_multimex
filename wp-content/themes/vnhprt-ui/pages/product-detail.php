@@ -36,7 +36,6 @@ while (have_posts()) : the_post();
                     <?php if (!empty($meta['downloads'])) : ?>
                         <span class="item" data-target="#sec-downloads">Tải về</span>
                     <?php endif; ?>
-                    <span class="item" data-target="#sec-inquiry">Báo giá</span>
                 </div>
             </div>
         </div>
@@ -81,9 +80,6 @@ while (have_posts()) : the_post();
                             </div>
                             <div class="operate">
                                 <a href="#sec-inquiry" class="uc-btn orange">Gửi yêu cầu</a>
-                                <?php if ($meta['multimex_url']) : ?>
-                                    <a href="<?php echo esc_url($meta['multimex_url']); ?>" target="_blank" rel="noopener" class="uc-btn" style="margin-left:10px;border:1px solid #ddd;color:#333;">Xem trên Multimex</a>
-                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
@@ -214,7 +210,7 @@ while (have_posts()) : the_post();
                         </li>
                         <li>
                             <span class="txt">Điện thoại: <i class="uc-orange">*</i></span>
-                            <input class="uc-input" name="phone" type="text" required placeholder="Số điện thoại liên hệ">
+                            <input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" title="Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)" required placeholder="Số điện thoại liên hệ">
                         </li>
                         <li>
                             <span class="txt">Email:</span>

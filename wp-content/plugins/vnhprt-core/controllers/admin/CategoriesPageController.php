@@ -93,7 +93,7 @@ add_filter('taxonomy_parent_dropdown_args', function (array $args): array {
 });
 
 add_action('pre_get_terms', function (WP_Term_Query $query): void {
-    if (!empty($query->query_vars['hprt_skip_trash_filter'])) {
+    if (!empty($GLOBALS['hprt_skip_tax_trash_filter']) || !empty($query->query_vars['hprt_skip_trash_filter'])) {
         return;
     }
     $taxes = (array) ($query->query_vars['taxonomy'] ?? []);
@@ -236,9 +236,12 @@ foreach (hprt_vn_managed_taxonomies() as $hprt_tax) {
             return add_query_arg('hprt_notice', 'restored', $redirect_to);
         }
         if ($doaction === 'hprt_delete_terms_perm') {
+            $GLOBALS['hprt_skip_tax_trash_filter'] = true;
             foreach ($term_ids as $tid) {
+                delete_term_meta((int) $tid, '_hprt_trashed');
                 wp_delete_term((int) $tid, $hprt_tax);
             }
+            $GLOBALS['hprt_skip_tax_trash_filter'] = false;
             return add_query_arg('hprt_notice', 'deleted', $redirect_to);
         }
         return $redirect_to;
@@ -264,7 +267,10 @@ $hprt_handle_term_action = function (string $mode): void {
         delete_term_meta($term_id, '_hprt_trashed');
         wp_safe_redirect(add_query_arg(['hprt_trash' => '1', 'hprt_notice' => 'restored'], $base_url));
     } elseif ($mode === 'delete') {
+        $GLOBALS['hprt_skip_tax_trash_filter'] = true;
+        delete_term_meta($term_id, '_hprt_trashed');
         wp_delete_term($term_id, $taxonomy);
+        $GLOBALS['hprt_skip_tax_trash_filter'] = false;
         wp_safe_redirect(add_query_arg(['hprt_trash' => '1', 'hprt_notice' => 'deleted'], $base_url));
     }
     exit;

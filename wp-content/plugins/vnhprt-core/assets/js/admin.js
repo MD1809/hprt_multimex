@@ -116,11 +116,42 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (window.jQuery) {
             window.jQuery(document).on('ajaxSuccess', function (event, xhr, settings) {
+                if (!colLeft.classList.contains('is-open')) return;
+                var isAddTag = false;
                 if (settings && typeof settings.data === 'string' && settings.data.indexOf('action=add-tag') !== -1) {
-                    var err = document.querySelector('#ajax-response .error');
-                    if (!err) {
-                        setTimeout(closeModal, 250);
-                    }
+                    isAddTag = true;
+                } else if (settings && window.FormData && settings.data instanceof FormData && settings.data.get('action') === 'add-tag') {
+                    isAddTag = true;
+                } else if (xhr && typeof xhr.responseText === 'string' && xhr.responseText.indexOf('<wp_ajax>') !== -1 && xhr.responseText.indexOf('<term') !== -1) {
+                    isAddTag = true;
+                }
+                if (isAddTag) {
+                    var hasRespError = xhr && typeof xhr.responseText === 'string' && xhr.responseText.indexOf('<wp_error') !== -1;
+                    setTimeout(function () {
+                        var err = document.querySelector('#ajax-response .error');
+                        if (!hasRespError && !err) {
+                            closeModal();
+                        }
+                    }, 250);
+                }
+            });
+        }
+    }
+
+    if (document.body.classList.contains('post-type-hprt_product')) {
+        var prodForm = document.getElementById('post');
+        var prodTitle = document.getElementById('title');
+        if (prodForm && prodTitle) {
+            prodTitle.required = true;
+            prodTitle.addEventListener('input', function () {
+                prodTitle.setCustomValidity('');
+            });
+            prodForm.addEventListener('submit', function (e) {
+                if (prodTitle.value.trim() === '') {
+                    e.preventDefault();
+                    prodTitle.setCustomValidity('Vui lòng nhập Tên sản phẩm.');
+                    prodTitle.reportValidity();
+                    prodTitle.focus();
                 }
             });
         }
@@ -182,12 +213,23 @@ document.addEventListener('DOMContentLoaded', function () {
     var specsBody = document.querySelector('#hprt_specs_table tbody');
     if (addSpecBtn && specsBody) {
         addSpecBtn.addEventListener('click', function () {
+            var lastGroup = '';
+            var groupInputs = specsBody.querySelectorAll('input[name="hprt_spec_groups[]"]');
+            if (groupInputs.length) {
+                lastGroup = groupInputs[groupInputs.length - 1].value || '';
+            }
             var tr = document.createElement('tr');
-            tr.innerHTML = '<td><input type="text" name="hprt_spec_keys[]" placeholder="Tên thông số"></td>' +
+            tr.innerHTML = '<td><input type="text" name="hprt_spec_groups[]" placeholder="Nhóm (vd: In ấn)"></td>' +
+                           '<td><input type="text" name="hprt_spec_keys[]" placeholder="Tên thông số"></td>' +
                            '<td><input type="text" name="hprt_spec_vals[]" placeholder="Giá trị"></td>' +
                            '<td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>';
+            var newGroupInp = tr.querySelector('input[name="hprt_spec_groups[]"]');
+            if (newGroupInp && lastGroup) {
+                newGroupInp.value = lastGroup;
+            }
             specsBody.appendChild(tr);
-            tr.querySelector('input').focus();
+            var keyInp = tr.querySelector('input[name="hprt_spec_keys[]"]');
+            if (keyInp) keyInp.focus();
         });
     }
 
@@ -196,8 +238,17 @@ document.addEventListener('DOMContentLoaded', function () {
     if (addDlBtn && dlBody) {
         addDlBtn.addEventListener('click', function () {
             var tr = document.createElement('tr');
-            tr.innerHTML = '<td><input type="text" name="hprt_dl_names[]" placeholder="Tên tài liệu"></td>' +
-                           '<td><select name="hprt_dl_types[]"><option value="Driver">Driver</option><option value="Manual">Hướng dẫn sử dụng</option><option value="SDK">SDK</option><option value="Software">Phần mềm</option></select></td>' +
+            tr.innerHTML = '<td><input type="text" name="hprt_dl_names[]" placeholder="Tên tài liệu (tùy chọn)"></td>' +
+                           '<td><select name="hprt_dl_types[]">' +
+                           '<option value="Drivers">Drivers</option>' +
+                           '<option value="Driver">Driver</option>' +
+                           '<option value="Manual">Manual (Hướng dẫn)</option>' +
+                           '<option value="Label Editor">Label Editor</option>' +
+                           '<option value="SDK">SDK</option>' +
+                           '<option value="Leaflet">Leaflet (Brochure)</option>' +
+                           '<option value="Utility">Utility (Tiện ích)</option>' +
+                           '<option value="Software">Software (Phần mềm)</option>' +
+                           '</select></td>' +
                            '<td><input type="url" name="hprt_dl_urls[]" placeholder="https://..."></td>' +
                            '<td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>';
             dlBody.appendChild(tr);
