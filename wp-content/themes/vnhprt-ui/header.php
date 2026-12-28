@@ -123,12 +123,16 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                                     </div>
                                     <div id="sol-application" class="hprt-nav-sol-panel">
                                         <ul class="hprt-nav-sub-grid">
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-hoa-don-pos/')); ?>">Máy in hóa đơn nhiệt POS</a></li>
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>">Máy in tem nhãn mã vạch</a></li>
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-di-dong/')); ?>">Máy in di động Bluetooth/Wi-Fi</a></li>
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-quet-ma-vach/')); ?>">Máy quét mã vạch 1D/2D</a></li>
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-kiem-kho-pda/')); ?>">Thiết bị kiểm kho PDA &amp; RFID</a></li>
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-truyen-nhiet-tto/')); ?>">Máy in công nghiệp TTO</a></li>
+                                            <?php
+                                            $sol_cats = function_exists('hprt_vn_get_categories') ? hprt_vn_get_categories() : [];
+                                            foreach ($sol_cats as $sc) :
+                                                $sc_link = get_term_link($sc);
+                                                if (is_wp_error($sc_link)) {
+                                                    continue;
+                                                }
+                                            ?>
+                                                <li><a href="<?php echo esc_url($sc_link); ?>"><?php echo esc_html($sc->name); ?></a></li>
+                                            <?php endforeach; ?>
                                         </ul>
                                     </div>
                                 </div>

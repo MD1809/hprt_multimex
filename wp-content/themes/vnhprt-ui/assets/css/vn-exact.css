@@ -678,6 +678,30 @@ body:not(.home) .uc-productDetail-1-filter .crumbs {
     padding: 18px;
     margin: 0 !important;
     border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+.hprt-prod-card-rich .img a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+.hprt-prod-card-rich .img a:hover::before,
+.hprt-prod-card-rich .img a:hover::after {
+    display: none !important;
+    content: none !important;
+}
+.hprt-prod-card-rich .img img {
+    max-height: 190px;
+    max-width: 90%;
+    width: auto;
+    object-fit: contain;
 }
 .hprt-prod-card-body {
     display: flex;
@@ -1044,6 +1068,63 @@ body:not(.home) .uc-productDetail-1-filter .crumbs {
     max-height: 240px;
     object-fit: contain;
     display: block;
+}
+
+/* Trang Giải pháp (/giai-phap/) */
+.hprt-solutions-intro {
+    padding-top: 96px !important;
+    padding-bottom: 24px !important;
+    border-bottom: 1px solid #e5e7eb;
+}
+.hprt-solutions-intro .g-title {
+    margin-bottom: 16px;
+}
+.hprt-solutions-intro .con {
+    max-width: 980px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #374151;
+}
+.uc-solution-2 .item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+.uc-solution-2 .img a:hover::before,
+.uc-solution-2 .img a:hover::after {
+    display: none !important;
+    content: none !important;
+}
+.uc-solution-2 .img img {
+    max-height: 380px;
+    object-fit: cover;
+}
+.uc-solution-2 .item.on .btns .icon1 {
+    display: none;
+}
+.uc-solution-2 .item.on .btns .icon2 {
+    display: block;
+}
+.hprt-sol-more-btn {
+    display: inline-block;
+    background: #ffffff;
+    color: #f36f2f !important;
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.hprt-sol-more-btn:hover {
+    background: #fff5ee;
+}
+.hprt-sol-prods-sec {
+    padding-top: 12px !important;
+    padding-bottom: 32px !important;
 }
 @media (max-width: 767px) {
     .hprt-app-hero { min-height: auto; padding: 34px 16px; }

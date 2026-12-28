@@ -19,6 +19,63 @@ while (have_posts()) : the_post();
     </div>
 </section>
 
+<?php
+$ind_terms = get_the_terms(get_the_ID(), 'hprt_industry');
+$sol_prods = [];
+if ($ind_terms && !is_wp_error($ind_terms)) {
+    $sol_prods = get_posts([
+        'post_type'      => 'hprt_product',
+        'post_status'    => 'publish',
+        'posts_per_page' => 12,
+        'tax_query'      => [[
+            'taxonomy' => 'hprt_industry',
+            'field'    => 'term_id',
+            'terms'    => wp_list_pluck($ind_terms, 'term_id'),
+        ]],
+    ]);
+}
+if (!empty($sol_prods)) : ?>
+<section class="container-fluid uc-product uc-bg hprt-sol-prods-sec">
+    <div class="container">
+        <div class="g-titleLine">Sản phẩm phù hợp cho giải pháp này</div>
+        <div class="hprt-cat-cards-grid" style="margin-top:18px;">
+            <?php foreach ($sol_prods as $sp) :
+                $sp_meta  = function_exists('hprt_vn_get_product_meta') ? hprt_vn_get_product_meta($sp->ID) : [];
+                $sp_model = !empty($sp_meta['model_code']) ? $sp_meta['model_code'] : $sp->post_title;
+                $sp_thumb = get_the_post_thumbnail_url($sp->ID, 'medium_large');
+                $sp_bullets = array_slice($sp_meta['highlights'] ?? [], 0, 3);
+            ?>
+                <div class="item hprt-prod-card-rich">
+                    <div class="img">
+                        <a href="<?php echo esc_url(get_permalink($sp->ID)); ?>">
+                            <?php if ($sp_thumb) : ?>
+                                <img src="<?php echo esc_url($sp_thumb); ?>" alt="<?php echo esc_attr($sp->post_title); ?>" loading="lazy">
+                            <?php else : ?>
+                                <span style="color:#999;font-weight:700;"><?php echo esc_html($sp_model); ?></span>
+                            <?php endif; ?>
+                        </a>
+                    </div>
+                    <div class="hprt-prod-card-body">
+                        <div><span class="hprt-prod-model-pill"><?php echo esc_html($sp_model); ?></span></div>
+                        <h3><a href="<?php echo esc_url(get_permalink($sp->ID)); ?>"><?php echo esc_html($sp->post_title); ?></a></h3>
+                        <?php if (!empty($sp_bullets)) : ?>
+                            <ul class="hprt-prod-bullets">
+                                <?php foreach ($sp_bullets as $bl) : ?>
+                                    <li><?php echo esc_html($bl); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php elseif (!empty($sp_meta['short_tagline'])) : ?>
+                            <p style="font-size:13.5px;color:#4b5563;margin:0 0 16px;flex:1;"><?php echo esc_html($sp_meta['short_tagline']); ?></p>
+                        <?php endif; ?>
+                        <a href="<?php echo esc_url(get_permalink($sp->ID)); ?>" class="hprt-prod-detail-btn">Chi tiết</a>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
 <section class="container-fluid uc-contact-1">
     <div class="container">
         <div class="row">
@@ -30,7 +87,7 @@ while (have_posts()) : the_post();
                     <h3>Nhận tư vấn triển khai giải pháp từ Multimex</h3>
                     <ul>
                         <li><span class="txt">Họ và tên: <i class="uc-orange">*</i></span><input class="uc-input" name="full_name" type="text" required></li>
-                        <li><span class="txt">Điện thoại: <i class="uc-orange">*</i></span><input class="uc-input" name="phone" type="text" required></li>
+                        <li><span class="txt">Điện thoại: <i class="uc-orange">*</i></span><input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" title="Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)" required></li>
                         <li><span class="txt">Email:</span><input class="uc-input" name="email" type="email"></li>
                         <li><span class="txt">Chi nhánh:</span>
                             <select class="uc-select" name="branch">

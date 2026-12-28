@@ -76,7 +76,7 @@ function hprt_vn_register_post_types(): void {
         'rewrite'       => ['slug' => 'giai-phap', 'with_front' => false],
         'menu_icon'     => 'dashicons-lightbulb',
         'menu_position' => 6,
-        'supports'      => ['title', 'editor', 'excerpt', 'thumbnail', 'custom-fields'],
+        'supports'      => ['title', 'editor', 'excerpt', 'thumbnail'],
         'show_in_rest'  => true,
         'taxonomies'    => ['hprt_industry'],
     ]);

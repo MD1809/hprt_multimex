@@ -1264,14 +1264,19 @@ body.post-type-hprt_product #side-sortables #submitdiv {
     display: block;
     margin: 0 auto;
 }
-body.post-type-hprt_brand #hprt-featured-img-slot #postimagediv {
+body.post-type-hprt_brand #hprt-featured-img-slot #postimagediv,
+body.post-type-hprt_solution #hprt-featured-img-slot #postimagediv {
     min-height: 200px !important;
 }
-body.post-type-hprt_brand #hprt-featured-img-slot #postimagediv img {
+body.post-type-hprt_brand #hprt-featured-img-slot #postimagediv img,
+body.post-type-hprt_solution #hprt-featured-img-slot #postimagediv img {
     width: auto !important;
     max-width: 100% !important;
     height: auto !important;
     max-height: 200px !important;
+}
+body.post-type-hprt_solution #slugdiv {
+    display: none !important;
 }
 body.post-type-hprt_product #submitdiv #publishing-action {
     margin-left: auto !important;

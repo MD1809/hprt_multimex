@@ -104,10 +104,13 @@ jQuery(function ($) {
         }
     });
 
-    $('.uc-solution-2 .item .btns, .uc-solution-2 .item .g-titleLine a').on('click', function (e) {
+    $('.uc-solution-2 .item .btns').on('click keydown', function (e) {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
         e.preventDefault();
-        var $item = $(this).closest('.item');
+        var $btn = $(this);
+        var $item = $btn.closest('.item');
         $item.toggleClass('on');
+        $btn.attr('aria-expanded', $item.hasClass('on') ? 'true' : 'false');
         $item.find('.part2').slideToggle(250);
     });
 

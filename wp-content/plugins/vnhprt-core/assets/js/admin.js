@@ -155,12 +155,17 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    if (document.body.classList.contains('post-type-hprt_product') || document.body.classList.contains('post-type-hprt_brand')) {
+    if (document.body.classList.contains('post-type-hprt_product') ||
+        document.body.classList.contains('post-type-hprt_brand') ||
+        document.body.classList.contains('post-type-hprt_solution')) {
         var isBrandPost = document.body.classList.contains('post-type-hprt_brand');
+        var isSolPost = document.body.classList.contains('post-type-hprt_solution');
         var prodForm = document.getElementById('post');
         var prodTitle = document.getElementById('title');
         if (prodForm && prodTitle) {
-            var emptyTitleMsg = isBrandPost ? 'Vui lòng nhập Tên thương hiệu.' : 'Vui lòng nhập Tên sản phẩm.';
+            var emptyTitleMsg = isBrandPost
+                ? 'Vui lòng nhập Tên thương hiệu.'
+                : (isSolPost ? 'Vui lòng nhập Tên giải pháp.' : 'Vui lòng nhập Tên sản phẩm.');
             prodTitle.required = true;
             prodTitle.addEventListener('input', function () {
                 prodTitle.setCustomValidity('');
@@ -409,6 +414,29 @@ document.addEventListener('DOMContentLoaded', function () {
             brandContentWrap.innerHTML = '<h3 class="hprt-section-title" style="margin-bottom:12px;">Mô tả chi tiết thương hiệu</h3>';
             brandContentWrap.appendChild(brandRichDiv);
             brandBox2.appendChild(brandContentWrap);
+        }
+    }
+
+    if (document.body.classList.contains('post-type-hprt_solution')) {
+        var solBodyContent = document.getElementById('post-body-content');
+        var solTitleDiv = document.getElementById('titlediv');
+        var solRichDiv = document.getElementById('postdivrich');
+        var solImgDiv = document.getElementById('postimagediv');
+        if (solBodyContent && solTitleDiv && solImgDiv) {
+            var solFeatSlot = document.createElement('div');
+            solFeatSlot.id = 'hprt-featured-img-slot';
+            solFeatSlot.className = 'hprt-mb-field';
+            solFeatSlot.style.margin = '16px 0 20px';
+            solFeatSlot.innerHTML = '<label>Ảnh banner giải pháp</label>';
+            solTitleDiv.insertAdjacentElement('afterend', solFeatSlot);
+            solFeatSlot.appendChild(solImgDiv);
+        }
+        if (solRichDiv && !solRichDiv.previousElementSibling?.classList?.contains('hprt-sol-desc-label')) {
+            var solDescLabel = document.createElement('label');
+            solDescLabel.className = 'hprt-sol-desc-label';
+            solDescLabel.style.cssText = 'display:block;font-weight:600;margin-bottom:8px;';
+            solDescLabel.textContent = 'Mô tả giải pháp';
+            solRichDiv.insertAdjacentElement('beforebegin', solDescLabel);
         }
     }
 
