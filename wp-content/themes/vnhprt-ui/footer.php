@@ -26,11 +26,12 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
             <div class="col-24 col-sm-4 item">
                 <div class="title">Về HPRT Việt Nam</div>
                 <ul class="list">
-                    <li><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>">Về HPRT &amp; Multimex</a></li>
+                    <li><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>">Về chúng tôi</a></li>
+                    <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức &amp; Sự kiện</a></li>
+                    <li><a href="<?php echo esc_url(home_url('/thu-vien/')); ?>">Thư viện ảnh &amp; Video</a></li>
+                    <li><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener">Video</a></li>
                     <li><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>">Hỗ trợ &amp; Tải Driver</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức &amp; Dự án VN</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/lien-he/')); ?>">Liên hệ Multimex</a></li>
-                    <li><a href="<?php echo esc_url($company['multimex_url'] ?? 'https://multimex.com.vn/'); ?>" target="_blank" rel="noopener">Multimex.com.vn</a></li>
+                    <li><a href="<?php echo esc_url(home_url('/lien-he/')); ?>">Liên hệ</a></li>
                 </ul>
             </div>
 

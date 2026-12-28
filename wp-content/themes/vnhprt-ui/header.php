@@ -145,12 +145,15 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                     </li>
 
                     <li class="hprt-nav-item has-hprt-nav-dropdown">
-                        <a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>" class="hprt-nav-link">Giới thiệu</a>
+                        <a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>" class="hprt-nav-link <?php echo (is_page(['gioi-thieu', 'thu-vien']) || is_home() || is_category() || is_singular('post')) ? 'active' : ''; ?>">Giới thiệu</a>
                         <ul class="hprt-nav-dropdown hprt-nav-simple-hprt-nav-dropdown">
-                            <li><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>">Về HPRT &amp; Multimex</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức &amp; Dự án VN</a></li>
-                            <li><a href="https://multimex.com.vn/" target="_blank" rel="noopener">Website Multimex.com.vn</a></li>
-                            <li><a href="https://www.facebook.com/masomavachmultimexvn/" target="_blank" rel="noopener">Facebook Multimex</a></li>
+                            <li><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>">Về chúng tôi</a></li>
+                            <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức &amp; Sự kiện</a></li>
+                            <li><a href="<?php echo esc_url(home_url('/category/blog-huong-dan/')); ?>">Blog &amp; Hướng dẫn</a></li>
+                            <li><a href="<?php echo esc_url(home_url('/category/bai-viet-noi-bat/')); ?>">Bài viết nổi bật</a></li>
+                            <li><a href="<?php echo esc_url(home_url('/thu-vien/')); ?>">Thư viện ảnh &amp; Video</a></li>
+                            <li><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener">Video</a></li>
+                            <li><a href="<?php echo esc_url(home_url('/chinh-sach/chinh-sach-an-toan-san-pham/')); ?>">Hỗ trợ</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -320,8 +323,10 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/thuong-hieu/')); ?>" class="hprt-nav-drawer-link">Thương hiệu</a></li>
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/giai-phap/')); ?>" class="hprt-nav-drawer-link">Giải pháp</a></li>
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>" class="hprt-nav-drawer-link">Tải về &amp; Driver</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>" class="hprt-nav-drawer-link">Tin tức &amp; Dự án</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>" class="hprt-nav-drawer-link">Về HPRT &amp; Multimex</a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>" class="hprt-nav-drawer-link">Tin tức &amp; Sự kiện</a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>" class="hprt-nav-drawer-link">Về chúng tôi</a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/thu-vien/')); ?>" class="hprt-nav-drawer-link">Thư viện ảnh &amp; Video</a></li>
+                <li class="hprt-nav-acc-item"><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener" class="hprt-nav-drawer-link">Video</a></li>
                 <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/lien-he/')); ?>" class="hprt-nav-drawer-link">Liên hệ</a></li>
             </ul>
         </div>

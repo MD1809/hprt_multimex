@@ -1266,18 +1266,59 @@ body.post-type-hprt_product #side-sortables #submitdiv {
     margin: 0 auto;
 }
 body.post-type-hprt_brand #hprt-featured-img-slot #postimagediv,
-body.post-type-hprt_solution #hprt-featured-img-slot #postimagediv {
+body.post-type-hprt_solution #hprt-featured-img-slot #postimagediv,
+body.post-type-post #hprt-featured-img-slot #postimagediv {
     min-height: 200px !important;
 }
 body.post-type-hprt_brand #hprt-featured-img-slot #postimagediv img,
-body.post-type-hprt_solution #hprt-featured-img-slot #postimagediv img {
+body.post-type-hprt_solution #hprt-featured-img-slot #postimagediv img,
+body.post-type-post #hprt-featured-img-slot #postimagediv img {
     width: auto !important;
     max-width: 100% !important;
     height: auto !important;
     max-height: 200px !important;
 }
-body.post-type-hprt_solution #slugdiv {
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #slugdiv,
+body:is(.post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) #edit-slug-box,
+body.post-php:is(.post-type-hprt_product, .post-type-hprt_solution, .post-type-hprt_policy, .post-type-hprt_brand, .post-type-post, .post-type-hprt_inquiry) .wrap > .page-title-action,
+body.post-type-post #elementor-switch-mode,
+body.post-type-post #formatdiv,
+body.post-type-post #tagsdiv-post_tag,
+body.post-type-post #postexcerpt,
+body.post-type-post #pageparentdiv {
     display: none !important;
+}
+body.post-type-post #hprt-post-cat-slot #categorydiv {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+body.post-type-post #hprt-post-cat-slot #categorydiv > .postbox-header,
+body.post-type-post #hprt-post-cat-slot #categorydiv .category-tabs,
+body.post-type-post #hprt-post-cat-slot #category-adder {
+    display: none !important;
+}
+body.post-type-post #hprt-post-cat-slot #categorydiv > .inside {
+    padding: 12px 16px !important;
+    margin: 0 !important;
+}
+body.post-type-post #hprt-post-cat-slot .tabs-panel {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    max-height: none !important;
+}
+body.post-type-post #hprt-post-cat-slot ul#categorychecklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 0 !important;
+}
+body.post-type-post #hprt-post-cat-slot ul#categorychecklist li {
+    margin: 0 !important;
+    padding: 0 !important;
 }
 body.post-type-hprt_product #submitdiv #publishing-action {
     margin-left: auto !important;

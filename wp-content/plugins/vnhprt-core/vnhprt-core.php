@@ -34,6 +34,7 @@ require_once HPRT_VN_CORE_PATH . 'controllers/admin/CategoriesPageController.php
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/ProductsPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/BrandsPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/NewsPageController.php';
+require_once HPRT_VN_CORE_PATH . 'controllers/admin/GalleryPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/SolutionsPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/PoliciesPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/InquiriesPageController.php';

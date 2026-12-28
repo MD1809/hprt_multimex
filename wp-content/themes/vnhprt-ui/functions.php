@@ -115,11 +115,15 @@ function hprt_vn_breadcrumbs(): void {
         if (is_singular()) {
             echo '<span> &nbsp;&gt;&nbsp; ' . esc_html(get_the_title()) . '</span>';
         }
+    } elseif (is_singular('hprt_policy')) {
+        echo '<span>Chính sách &amp; Hỗ trợ &nbsp;&gt;&nbsp; ' . esc_html(get_the_title()) . '</span>';
     } elseif (is_page()) {
         echo '<span>' . esc_html(get_the_title()) . '</span>';
     } elseif (is_home() || is_category() || is_single()) {
-        echo '<span><a href="' . esc_url(home_url('/tin-tuc/')) . '">Tin tức &amp; Dự án</a></span>';
-        if (is_single()) {
+        echo '<span><a href="' . esc_url(home_url('/tin-tuc/')) . '">Tin tức &amp; Sự kiện</a></span>';
+        if (is_category()) {
+            echo '<span> &nbsp;&gt;&nbsp; ' . esc_html(single_cat_title('', false)) . '</span>';
+        } elseif (is_single()) {
             echo '<span> &nbsp;&gt;&nbsp; ' . esc_html(get_the_title()) . '</span>';
         }
     }
@@ -134,6 +138,9 @@ add_action('pre_get_posts', function (WP_Query $q): void {
         }
         if ($q->is_post_type_archive('hprt_product') || $q->is_tax('hprt_category')) {
             $q->set('posts_per_page', -1);
+        }
+        if ($q->is_home() || $q->is_category()) {
+            $q->set('posts_per_page', 9);
         }
     }
 });

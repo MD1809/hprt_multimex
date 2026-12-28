@@ -97,7 +97,7 @@ add_action('admin_menu', function (): void {
         $submenu['edit.php'][10][0] = 'Thêm tin tức';
     }
     if (isset($menu[10][0])) {
-        $menu[10][0] = 'Thư viện ảnh';
+        $menu[10][0] = 'Kho Media';
     }
     if (isset($menu[20][0])) {
         $menu[20][0] = 'Trang';
@@ -169,6 +169,7 @@ add_filter('menu_order', function (array $menu_order): array {
         'edit-tags.php?taxonomy=hprt_industry&post_type=hprt_product',
         'edit.php?post_type=hprt_brand',
         'edit.php',
+        'hprt-gallery',
         'upload.php',
         'edit.php?post_type=hprt_solution',
         'edit.php?post_type=hprt_policy',
@@ -226,13 +227,19 @@ add_action('admin_init', function (): void {
 });
 
 add_action('add_meta_boxes', function (): void {
-    foreach (['hprt_product', 'hprt_solution', 'hprt_inquiry'] as $pt) {
+    foreach (['hprt_product', 'hprt_solution', 'hprt_inquiry', 'post'] as $pt) {
         remove_meta_box('postcustom', $pt, 'normal');
         remove_meta_box('commentstatusdiv', $pt, 'normal');
         remove_meta_box('commentsdiv', $pt, 'normal');
         remove_meta_box('trackbacksdiv', $pt, 'normal');
         remove_meta_box('authordiv', $pt, 'normal');
     }
+    remove_meta_box('formatdiv', 'post', 'side');
+    remove_meta_box('tagsdiv-post_tag', 'post', 'side');
+    remove_meta_box('revisionsdiv', 'post', 'normal');
+    remove_meta_box('slugdiv', 'post', 'normal');
+    remove_meta_box('postexcerpt', 'post', 'normal');
+    remove_meta_box('pageparentdiv', 'post', 'side');
 }, 99);
 
 add_action('admin_bar_menu', function (WP_Admin_Bar $wp_admin_bar): void {

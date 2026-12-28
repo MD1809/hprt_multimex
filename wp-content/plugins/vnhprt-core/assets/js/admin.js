@@ -440,6 +440,42 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    if (document.body.classList.contains('post-type-post')) {
+        var postTitleDiv = document.getElementById('titlediv');
+        var postRichDiv = document.getElementById('postdivrich');
+        var postImgDiv = document.getElementById('postimagediv');
+        var postCatDiv = document.getElementById('categorydiv');
+
+        if (postTitleDiv && postImgDiv) {
+            var postFeatSlot = document.createElement('div');
+            postFeatSlot.id = 'hprt-featured-img-slot';
+            postFeatSlot.className = 'hprt-mb-field';
+            postFeatSlot.style.margin = '16px 0 20px';
+            postFeatSlot.innerHTML = '<label>Ảnh đại diện bài viết</label>';
+            postTitleDiv.insertAdjacentElement('afterend', postFeatSlot);
+            postFeatSlot.appendChild(postImgDiv);
+        }
+        if (postCatDiv) {
+            var anchor = document.getElementById('hprt-featured-img-slot') || postTitleDiv;
+            if (anchor) {
+                var postCatSlot = document.createElement('div');
+                postCatSlot.id = 'hprt-post-cat-slot';
+                postCatSlot.className = 'hprt-mb-field';
+                postCatSlot.style.margin = '0 0 20px';
+                postCatSlot.innerHTML = '<label>Chuyên mục bài viết</label>';
+                anchor.insertAdjacentElement('afterend', postCatSlot);
+                postCatSlot.appendChild(postCatDiv);
+            }
+        }
+        if (postRichDiv && !postRichDiv.previousElementSibling?.classList?.contains('hprt-sol-desc-label')) {
+            var postDescLabel = document.createElement('label');
+            postDescLabel.className = 'hprt-sol-desc-label';
+            postDescLabel.style.cssText = 'display:block;font-weight:600;margin-bottom:8px;';
+            postDescLabel.textContent = 'Nội dung bài viết';
+            postRichDiv.insertAdjacentElement('beforebegin', postDescLabel);
+        }
+    }
+
     var titleSlot = document.getElementById('hprt-title-slot');
     var titleDiv = document.getElementById('titlediv');
     if (titleSlot && titleDiv) {
