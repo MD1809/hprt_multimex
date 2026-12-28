@@ -125,9 +125,9 @@ function hprt_vn_register_post_types(): void {
 
     register_post_type('hprt_inquiry', [
         'labels' => [
-            'name'          => 'Yêu cầu báo giá',
-            'singular_name' => 'Yêu cầu báo giá',
-            'menu_name'     => 'Báo giá & Liên hệ',
+            'name'          => 'Yêu cầu khách hàng',
+            'singular_name' => 'Yêu cầu khách hàng',
+            'menu_name'     => 'Yêu cầu khách hàng',
             'all_items'     => 'Danh sách yêu cầu',
         ],
         'public'          => false,
@@ -175,6 +175,7 @@ add_filter('manage_hprt_inquiry_posts_columns', function (array $cols): array {
     return [
         'cb'          => $cols['cb'],
         'title'       => 'Khách hàng / Tiêu đề',
+        'inq_topic'   => 'Phân loại',
         'inq_phone'   => 'Số điện thoại',
         'inq_email'   => 'Email',
         'inq_product' => 'Sản phẩm / Chủ đề',
@@ -184,6 +185,19 @@ add_filter('manage_hprt_inquiry_posts_columns', function (array $cols): array {
 });
 
 add_action('manage_hprt_inquiry_posts_custom_column', function (string $col, int $post_id): void {
+    if ($col === 'inq_topic') {
+        $topic = (string) get_post_meta($post_id, '_hprt_inq_topic', true);
+        if ($topic === '') {
+            $post = get_post($post_id);
+            if ($post && str_contains($post->post_title, '[Đăng ký nhận tin]')) {
+                $topic = 'Đăng ký nhận tin';
+            } elseif ($post && preg_match('/^Chủ đề:\s*(.+)$/mu', $post->post_content, $m)) {
+                $topic = trim($m[1]);
+            }
+        }
+        echo $topic !== '' ? '<span class="hprt-branch-pill">' . esc_html($topic) . '</span>' : '—';
+        return;
+    }
     $map = [
         'inq_phone'   => '_hprt_inq_phone',
         'inq_email'   => '_hprt_inq_email',

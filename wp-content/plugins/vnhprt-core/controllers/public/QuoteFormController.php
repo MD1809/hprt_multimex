@@ -47,6 +47,7 @@ function hprt_vn_handle_quote_submission(): void {
     update_post_meta($inquiry_id, '_hprt_inq_phone', $phone);
     update_post_meta($inquiry_id, '_hprt_inq_email', $email);
     update_post_meta($inquiry_id, '_hprt_inq_company', $company);
+    update_post_meta($inquiry_id, '_hprt_inq_topic', $topic);
     update_post_meta($inquiry_id, '_hprt_inq_product', $product ?: $topic);
     update_post_meta($inquiry_id, '_hprt_inq_branch', $branch);
 
@@ -95,6 +96,7 @@ function hprt_vn_handle_newsletter_subscription(): void {
     }
 
     update_post_meta($sub_id, '_hprt_inq_email', $email);
+    update_post_meta($sub_id, '_hprt_inq_topic', 'Đăng ký nhận tin');
     update_post_meta($sub_id, '_hprt_inq_product', 'Đăng ký nhận tin');
     update_post_meta($sub_id, '_hprt_inq_branch', 'Hệ thống');
 

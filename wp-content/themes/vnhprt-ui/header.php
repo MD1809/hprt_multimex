@@ -140,13 +140,8 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                         </div>
                     </li>
 
-                    <li class="hprt-nav-item has-hprt-nav-dropdown">
+                    <li class="hprt-nav-item">
                         <a href="<?php echo esc_url(home_url('/lien-he/')); ?>" class="hprt-nav-link <?php echo is_page('lien-he') ? 'active' : ''; ?>">Liên hệ</a>
-                        <ul class="hprt-nav-dropdown hprt-nav-simple-hprt-nav-dropdown hprt-nav-simple-hprt-nav-dropdown2">
-                            <li><a href="<?php echo esc_url(home_url('/lien-he/')); ?>">Liên hệ Multimex Việt Nam</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/lien-he/#bao-gia')); ?>">Yêu cầu tư vấn &amp; báo giá</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>">Hỗ trợ kỹ thuật &amp; Bảo hành</a></li>
-                        </ul>
                     </li>
 
                     <li class="hprt-nav-item has-hprt-nav-dropdown">

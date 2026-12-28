@@ -748,6 +748,7 @@ body.index-php .e-notice {
     margin-bottom: 4px;
 }
 .hprt-mb-field input[type="text"],
+.hprt-mb-field input[type="email"],
 .hprt-mb-field input[type="number"],
 .hprt-mb-field input[type="url"],
 .hprt-mb-field select,
