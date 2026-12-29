@@ -27,11 +27,16 @@ function hprt_vn_register_post_types(): void {
 
     register_taxonomy('hprt_industry', ['hprt_product', 'hprt_solution'], [
         'labels' => [
-            'name'          => 'Ngành ứng dụng',
-            'singular_name' => 'Ngành ứng dụng',
-            'all_items'     => 'Tất cả ngành',
-            'add_new_item'  => 'Thêm ngành ứng dụng',
-            'menu_name'     => 'Ngành ứng dụng',
+            'name'              => 'Ngành ứng dụng',
+            'singular_name'     => 'Ngành ứng dụng',
+            'all_items'         => 'Tất cả ngành',
+            'parent_item'       => 'Ngành cha',
+            'parent_item_colon' => 'Ngành cha:',
+            'edit_item'         => 'Sửa ngành ứng dụng',
+            'update_item'       => 'Cập nhật ngành ứng dụng',
+            'add_new_item'      => 'Thêm ngành ứng dụng',
+            'new_item_name'     => 'Tên ngành mới',
+            'menu_name'         => 'Ngành ứng dụng',
         ],
         'hierarchical'      => true,
         'show_ui'           => true,

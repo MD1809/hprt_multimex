@@ -15,7 +15,7 @@ function hprt_vn_get_apps(): array {
 add_action('admin_menu', function (): void {
     add_menu_page(
         'Quản lý tải về trên ứng dụng',
-        'Tải về',
+        'Tải ứng dụng',
         'edit_posts',
         'hprt-apps',
         'hprt_vn_render_apps_admin_page',

@@ -140,9 +140,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (document.body.classList.contains('edit-php')) {
         var bannerHref = '';
-        if (document.body.classList.contains('post-type-hprt_product')) {
-            bannerHref = 'edit.php?post_type=hprt_product&page=hprt-banner-products';
-        } else if (document.body.classList.contains('post-type-hprt_brand')) {
+        if (document.body.classList.contains('post-type-hprt_brand')) {
             bannerHref = 'edit.php?post_type=hprt_brand&page=hprt-banner-brands';
         }
         var titleAction = document.querySelector('.wrap .page-title-action');
@@ -718,5 +716,30 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 });
         });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    var adminMenu = document.getElementById('adminmenu');
+    if (!adminMenu) return;
+    var groups = [
+        { selector: '#menu-posts-hprt_product', label: 'Sản phẩm & Giải pháp' },
+        { selector: '#menu-posts', label: 'Nội dung & Hỗ trợ' },
+        { selector: '#menu-posts-hprt_inquiry', label: 'Khách hàng & Hệ thống' }
+    ];
+    groups.forEach(function (g) {
+        var el = adminMenu.querySelector(g.selector);
+        if (el && !el.previousElementSibling?.classList?.contains('hprt-menu-group-label')) {
+            var li = document.createElement('li');
+            li.className = 'hprt-menu-group-label';
+            li.textContent = g.label;
+            el.insertAdjacentElement('beforebegin', li);
+        }
+    });
+    var logoutEl = adminMenu.querySelector('#toplevel_page_hprt-logout');
+    if (logoutEl && !logoutEl.previousElementSibling?.classList?.contains('hprt-menu-group-divider')) {
+        var div = document.createElement('li');
+        div.className = 'hprt-menu-group-divider';
+        logoutEl.insertAdjacentElement('beforebegin', div);
     }
 });

@@ -67,19 +67,6 @@ add_action('admin_menu', function (): void {
     );
 
     add_submenu_page(
-        'edit.php?post_type=hprt_product',
-        'Banner trang Sản phẩm',
-        'Banner trang Sản phẩm',
-        'edit_posts',
-        'hprt-banner-products',
-        function (): void {
-            $banner_section = 'products';
-            $banners = hprt_vn_get_banners();
-            include HPRT_VN_CORE_PATH . 'views/admin-banner-section.php';
-        }
-    );
-
-    add_submenu_page(
         'edit.php?post_type=hprt_brand',
         'Banner trang Thương hiệu',
         'Banner trang Thương hiệu',

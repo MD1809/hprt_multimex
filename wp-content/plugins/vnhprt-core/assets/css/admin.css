@@ -232,14 +232,20 @@ body.wp-admin .hprt-topbar-btn-primary {
     background: #f3f4f6;
     color: #111827;
 }
-.hprt-topbar-btn-primary {
+.hprt-topbar-btn-primary,
+body.wp-admin #wpbody-content a.hprt-topbar-btn-primary,
+body.wp-admin #wpbody-content a.hprt-topbar-btn-primary:visited,
+body.wp-admin #wpbody-content a.hprt-topbar-btn-primary .dashicons {
     background: #ff6600;
     border-color: #ff6600;
     color: #ffffff !important;
 }
-.hprt-topbar-btn-primary:hover {
+.hprt-topbar-btn-primary:hover,
+body.wp-admin #wpbody-content a.hprt-topbar-btn-primary:hover,
+body.wp-admin #wpbody-content a.hprt-topbar-btn-primary:focus {
     background: #e05a00;
     border-color: #e05a00;
+    color: #ffffff !important;
 }
 .hprt-topbar-user {
     display: inline-flex;
@@ -272,6 +278,21 @@ body.wp-admin .hprt-topbar-btn-primary {
     padding-bottom: 24px !important;
 }
 @media (min-width: 961px) {
+    #adminmenuback,
+    #adminmenuwrap {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 232px !important;
+    }
+    #adminmenuwrap {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain !important;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
     #wpcontent,
     #wpfooter {
         margin-left: 232px !important;
@@ -2163,4 +2184,81 @@ body:is(.user-new-php, .user-edit-php, .profile-php) p.submit {
     .hprt-dash-split-equal {
         grid-template-columns: 1fr;
     }
+}
+
+body.wp-admin #adminmenu li.hprt-menu-group-label {
+    padding: 14px 16px 6px;
+    margin: 8px 10px 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+    pointer-events: none;
+    user-select: none;
+    list-style: none;
+}
+body.wp-admin #adminmenu li.hprt-menu-group-divider {
+    margin: 10px 14px 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    height: 1px;
+    list-style: none;
+}
+
+body.post-type-hprt_product .taxonomy-add-new,
+body.post-type-hprt_product #postimagediv #remove-post-thumbnail {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 6px 13px;
+    border-radius: 7px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    color: #374151 !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+body.post-type-hprt_product .taxonomy-add-new:hover {
+    background: #fff7ed;
+    border-color: #f36f2f;
+    color: #f36f2f !important;
+}
+body.post-type-hprt_product #postimagediv #remove-post-thumbnail {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #dc2626 !important;
+}
+body.post-type-hprt_product #postimagediv #remove-post-thumbnail:hover {
+    background: #fee2e2;
+    border-color: #f87171;
+}
+body.post-type-hprt_product #submitdiv #delete-action a.submitdelete {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #dc2626 !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+}
+body.post-type-hprt_product #submitdiv #delete-action a.submitdelete:hover {
+    background: #fee2e2;
+    border-color: #f87171;
+}
+body.post-new-php #submitdiv #delete-action {
+    display: none !important;
+}
+#newhprt_industry_parent,
+#hprt_industry-add label[for="newhprt_industry_parent"],
+body.taxonomy-hprt_industry .term-parent-wrap {
+    display: none !important;
 }
