@@ -1,7 +1,6 @@
 # VNHPRT — Website HPRT Việt Nam (Multimex)
 
-Dự án WordPress chạy trên Docker với giao diện (`vnhprt-ui`) và plugin nghiệp vụ (`vnhprt-core`) tách biệt theo chuẩn WordPress, đi kèm sẵn cơ sở dữ liệu mẫu (`docker/db/init.sql`) và thư viện ảnh (`wp-content/uploads/`).
-
+Website chính thức giới thiệu thương hiệu và hệ sinh thái thiết bị in ấn **HPRT tại Việt Nam** (do **Multimex Việt Nam** phân phối), bao gồm danh mục sản phẩm, giải pháp theo ngành, trung tâm tải Driver/ứng dụng, tin tức và hệ thống quản trị nội dung và tiếp nhận báo giá.
 ---
 
 ## 1. Cài đặt và chạy nhanh
@@ -25,52 +24,17 @@ Dự án WordPress chạy trên Docker với giao diện (`vnhprt-ui`) và plugi
    ```
    - Lần đầu khởi động, MariaDB sẽ **tự động nạp toàn bộ dữ liệu** từ `docker/db/init.sql` (sản phẩm, danh mục, thương hiệu, tin tức, giải pháp, chính sách, banner và tài khoản quản trị).
 4. Truy cập:
-   - **Trang người dùng:** `http://localhost:8088`
+   - **Trang người dùng:** `http://localhost:8088` (Bản tiếng Anh: `http://localhost:8088/en/`)
    - **Trang quản trị:** `http://localhost:8088/wp-admin`
 
 ---
 
-## 2. Cấu trúc dự án
+## 2. Công nghệ & công cụ sử dụng
 
-```text
-vnhprt/
-├── docker-compose.yml               # Cấu hình MariaDB, WordPress, WP-CLI
-├── docker/
-│   ├── uploads.ini                  # Giới hạn dung lượng upload PHP
-│   └── db/init.sql                  # Database dump tự động nạp khi khởi tạo
-└── wp-content/
-    ├── uploads/                     # Toàn bộ ảnh sản phẩm, thương hiệu, banner
-    ├── themes/vnhprt-ui/            # Giao diện người dùng (Frontend)
-    │   ├── front-page.php ...       # Template chuẩn WordPress (trỏ sang pages/)
-    │   ├── pages/                   # Giao diện từng trang (home, products-list, ...)
-    │   └── assets/                  # CSS, JS, logo và ảnh tĩnh giao diện
-    └── plugins/vnhprt-core/         # Plugin nghiệp vụ & Quản trị (Admin)
-        ├── vnhprt-core.php          # File khởi tạo plugin
-        ├── models/                  # Đăng ký Post Types, Taxonomies, Meta
-        ├── controllers/
-        │   ├── admin/               # Mỗi trang Admin có 1 controller riêng
-        │   │   ├── AdminLayoutController.php     # Khung Admin, menu, login dùng chung
-        │   │   ├── DashboardPageController.php   # Trang Tổng quan
-        │   │   ├── BannersPageController.php     # Trang cấu hình Banner
-        │   │   ├── CategoriesPageController.php  # Trang Danh mục & Ngành ứng dụng
-        │   │   ├── ProductsPageController.php    # Trang Sản phẩm
-        │   │   ├── BrandsPageController.php      # Trang Thương hiệu
-        │   │   ├── NewsPageController.php        # Trang Tin tức
-        │   │   ├── SolutionsPageController.php   # Trang Giải pháp
-        │   │   ├── PoliciesPageController.php    # Trang Chính sách
-        │   │   ├── InquiriesPageController.php   # Trang Yêu cầu báo giá
-        │   │   └── UsersPageController.php       # Trang Thành viên
-        │   └── public/
-        │       └── QuoteFormController.php       # Xử lý form báo giá từ frontend
-        ├── views/                   # Giao diện các màn hình Admin tùy biến
-        └── assets/                  # CSS, JS dùng cho Admin & trang đăng nhập
-```
-
----
-
-## 3. Sao lưu lại Database khi cần
-
-Khi có dữ liệu mới trong Admin và muốn cập nhật lại file `docker/db/init.sql` cho máy khác:
-```bash
-docker exec hprt_vn_db mariadb-dump -uhprt_user -phprt_secret_2026 --default-character-set=utf8mb4 --single-transaction --routines --triggers hprt_vn > docker/db/init.sql
-```
+- **Nền tảng & Ngôn ngữ:** WordPress (PHP 8.2 + Apache), HTML5, CSS3, JavaScript / jQuery.
+- **Cơ sở dữ liệu:** MariaDB 10.11 (tự động khởi tạo từ `docker/db/init.sql`).
+- **Môi trường chạy:** Docker & Docker Compose (kèm WP-CLI).
+- **Kiến trúc tùy biến:**
+  - Theme **`vnhprt-ui`**: Giao diện người dùng (Frontend), tích hợp Swiper cho slider sản phẩm/banner.
+  - Plugin **`vnhprt-core`**: Quản lý toàn bộ nghiệp vụ dữ liệu (Sản phẩm, Danh mục, Giải pháp, Thương hiệu, Tin tức, Chính sách, Thư viện, Ứng dụng, Yêu cầu báo giá) và tùy biến giao diện Admin.
+- **Đa ngôn ngữ:** **Polylang** kết hợp bộ từ điển server-side (`vi.php` / `en.php`) cho cả trang người dùng và trang quản trị.
