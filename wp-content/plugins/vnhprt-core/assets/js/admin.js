@@ -41,8 +41,14 @@ document.addEventListener('DOMContentLoaded', function () {
         'name': 'Ví dụ: Máy in hóa đơn POS',
         'slug': 'vd: may-in-hoa-don',
         'description': 'Nhập mô tả ngắn...',
-        'tag-search-input': 'Tìm danh mục / ngành...',
-        'post-search-input': 'Tìm kiếm theo tên, mã model...',
+        'tag-search-input': document.body.classList.contains('taxonomy-hprt_industry') ? 'Tìm theo tên ngành...' : 'Tìm danh mục...',
+        'post-search-input': document.body.classList.contains('post-type-hprt_brand')
+            ? 'Tìm theo tên thương hiệu...'
+            : (document.body.classList.contains('post-type-hprt_solution')
+                ? 'Tìm theo tên giải pháp...'
+                : (document.body.classList.contains('post-type-post')
+                    ? 'Tìm theo tiêu đề tin tức...'
+                    : 'Tìm kiếm theo tên, mã model...')),
         'media-search-input': 'Tìm kiếm hình ảnh, tệp tin...',
         'user-search-input': 'Tìm kiếm thành viên...',
         'excerpt': 'Nhập mô tả tóm tắt ngắn gọn...',
