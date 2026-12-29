@@ -46,9 +46,13 @@ document.addEventListener('DOMContentLoaded', function () {
             ? 'Tìm theo tên thương hiệu...'
             : (document.body.classList.contains('post-type-hprt_solution')
                 ? 'Tìm theo tên giải pháp...'
-                : (document.body.classList.contains('post-type-post')
-                    ? 'Tìm theo tiêu đề tin tức...'
-                    : 'Tìm kiếm theo tên, mã model...')),
+                : (document.body.classList.contains('post-type-hprt_policy')
+                    ? 'Tìm theo tên chính sách...'
+                    : (document.body.classList.contains('post-type-hprt_inquiry')
+                        ? 'Tìm theo tên, SĐT, email...'
+                        : (document.body.classList.contains('post-type-post')
+                            ? 'Tìm theo tiêu đề tin tức...'
+                            : 'Tìm kiếm theo tên, mã model...')))),
         'media-search-input': 'Tìm kiếm hình ảnh, tệp tin...',
         'user-search-input': 'Tìm kiếm thành viên...',
         'excerpt': 'Nhập mô tả tóm tắt ngắn gọn...',
