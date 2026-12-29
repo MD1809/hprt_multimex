@@ -3,6 +3,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+add_filter('show_admin_bar', '__return_false');
+
 define('HPRT_THEME_VERSION', '2.0.0');
 define('HPRT_THEME_DIR', get_template_directory());
 define('HPRT_THEME_URI', get_template_directory_uri());
