@@ -2286,3 +2286,7 @@ body.wp-admin table.wp-list-table td.column-hprt_cat_img {
     width: 88px !important;
     text-align: center !important;
 }
+body.post-type-post #hprt-post-cat-slot #category-1,
+body.post-type-post #categorychecklist li:has(input[value="1"]) {
+    display: none !important;
+}
