@@ -2262,3 +2262,27 @@ body.post-new-php #submitdiv #delete-action {
 body.taxonomy-hprt_industry .term-parent-wrap {
     display: none !important;
 }
+
+body.wp-admin table.wp-list-table thead th,
+body.wp-admin table.wp-list-table thead td {
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+}
+body.wp-admin table.wp-list-table th.column-posts,
+body.wp-admin table.wp-list-table td.column-posts {
+    width: 128px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+body.wp-admin table.wp-list-table th.column-posts a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px;
+    padding: 0 !important;
+}
+body.wp-admin table.wp-list-table th.column-hprt_cat_img,
+body.wp-admin table.wp-list-table td.column-hprt_cat_img {
+    width: 88px !important;
+    text-align: center !important;
+}

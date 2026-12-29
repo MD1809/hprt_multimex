@@ -64,12 +64,19 @@ add_action('edited_hprt_category', $hprt_save_cat_banner);
 add_filter('manage_edit-hprt_category_columns', function (array $cols): array {
     $new = [];
     foreach ($cols as $k => $v) {
-        $new[$k] = $v;
+        $new[$k] = $k === 'posts' ? 'Số sản phẩm' : $v;
         if ($k === 'cb') {
             $new['hprt_cat_img'] = 'Hình ảnh';
         }
     }
     return $new;
+});
+
+add_filter('manage_edit-hprt_industry_columns', function (array $cols): array {
+    if (isset($cols['posts'])) {
+        $cols['posts'] = 'Số sản phẩm';
+    }
+    return $cols;
 });
 
 add_filter('manage_hprt_category_custom_column', function (string $content, string $col, int $term_id): string {
