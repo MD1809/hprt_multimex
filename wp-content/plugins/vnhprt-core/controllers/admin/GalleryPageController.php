@@ -94,7 +94,7 @@ function hprt_vn_render_gallery_admin_page(): void {
     ?>
     <div class="wrap hprt-dashboard-wrap">
         <?php if (isset($_GET['updated']) && $_GET['updated'] === '1') : ?>
-            <div class="notice notice-success is-dismissible"><p>Đã lưu cấu hình Thư viện ảnh &amp; Video thành công.</p></div>
+            <div class="notice notice-success is-dismissible inline" style="margin:0 0 16px;"><p>Đã lưu cấu hình Thư viện ảnh &amp; Video thành công.</p></div>
         <?php endif; ?>
 
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="hprtGalleryForm">

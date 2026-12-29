@@ -2,7 +2,12 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-$logo_url = hprt_image_url('logo.png');
+$sys_settings = function_exists('hprt_vn_get_system_settings') ? hprt_vn_get_system_settings() : [];
+$logo_url     = trim((string) ($sys_settings['logo_url'] ?? ''));
+$site_name    = !empty($sys_settings['site_title']) ? $sys_settings['site_title'] : 'HPRT Việt Nam';
+$lang_enabled = ($sys_settings['lang_enabled'] ?? '1') === '1';
+$lang_label   = !empty($sys_settings['lang_label']) ? $sys_settings['lang_label'] : 'Tiếng Việt';
+$lang_items   = is_array($sys_settings['lang_items'] ?? null) ? $sys_settings['lang_items'] : [];
 $solutions = get_posts(['post_type' => 'hprt_solution', 'posts_per_page' => 6]);
 $is_home = is_front_page();
 $is_prod = is_post_type_archive('hprt_product') || is_tax('hprt_category') || is_singular('hprt_product');
@@ -24,9 +29,11 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
         <div class="hprt-nav-container">
 
             <div class="hprt-nav-logo-area">
+                <?php if ($logo_url !== '') : ?>
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="hprt-nav-logo">
-                    <img src="<?php echo esc_url($logo_url); ?>" class="i1" alt="HPRT Việt Nam" title="HPRT Việt Nam">
+                    <img src="<?php echo esc_url($logo_url); ?>" class="i1" alt="<?php echo esc_attr($site_name); ?>" title="<?php echo esc_attr($site_name); ?>">
                 </a>
+                <?php endif; ?>
             </div>
 
             <nav class="hprt-nav-main">
@@ -166,6 +173,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                 </button>
+                <?php if ($lang_enabled) : ?>
                 <div class="hprt-nav-lang-selector">
                     <button class="hprt-nav-lang-btn">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -173,12 +181,13 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                             <line x1="2" y1="12" x2="22" y2="12"></line>
                             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                         </svg>
-                        <span>Tiếng Việt</span>
+                        <span><?php echo esc_html($lang_label); ?></span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="6 9 12 15 18 9"></polyline>
                         </svg>
                     </button>
                 </div>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -201,11 +210,12 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
         </div>
     </header>
 
+    <?php if ($lang_enabled) : ?>
     <div id="hprt-nav-lang-modal" class="hprt-nav-lang-modal">
         <div class="hprt-nav-hprt-nav-lang-modal-wrap">
             <div class="hprt-nav-hprt-nav-lang-modal-content">
                 <div class="hprt-nav-modal-header">
-                    <h2>Khu vực: Việt Nam (Multimex) / Ngôn ngữ</h2>
+                    <h2>Chọn ngôn ngữ</h2>
                     <div class="hprt-nav-modal-search-container">
                         <div class="hprt-nav-modal-search-wrap">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hprt-nav-search-icon">
@@ -223,18 +233,23 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                     </button>
                 </div>
                 <div class="hprt-nav-lang-grid">
-                    <a href="<?php echo esc_url(home_url('/')); ?>" class="hprt-nav-lang-option active">Tiếng Việt (HPRT.com.vn – Multimex)</a>
-                    <a href="https://www.hprt.com/" target="_blank" rel="noopener" class="hprt-nav-lang-option">English (Global)</a>
-                    <a href="https://www.hprt.com.cn/" target="_blank" rel="noopener" class="hprt-nav-lang-option">简体中文</a>
-                    <a href="https://jp.hprt.com/" target="_blank" rel="noopener" class="hprt-nav-lang-option">日本語</a>
-                    <a href="https://kr.hprt.com/" target="_blank" rel="noopener" class="hprt-nav-lang-option">한국어</a>
-                    <a href="https://th.hprt.com/" target="_blank" rel="noopener" class="hprt-nav-lang-option">ไทย</a>
-                    <a href="https://de.hprt.com/" target="_blank" rel="noopener" class="hprt-nav-lang-option">Deutsch</a>
-                    <a href="https://fr.hprt.com/" target="_blank" rel="noopener" class="hprt-nav-lang-option">Français</a>
+                    <?php if (!empty($lang_items)) : ?>
+                        <?php foreach ($lang_items as $li) :
+                            $l_lbl = (string) ($li['label'] ?? '');
+                            $l_url = (string) ($li['url'] ?? home_url('/'));
+                            $is_act = ($li['active'] ?? '') === '1';
+                            if ($l_lbl === '') continue;
+                        ?>
+                            <a href="<?php echo esc_url($l_url); ?>" class="hprt-nav-lang-option <?php echo $is_act ? 'active' : ''; ?>"><?php echo esc_html($l_lbl); ?></a>
+                        <?php endforeach; ?>
+                    <?php else : ?>
+                        <a href="<?php echo esc_url(home_url('/')); ?>" class="hprt-nav-lang-option active"><?php echo esc_html($lang_label); ?></a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 
 <div class="hprt-nav-mobile">
@@ -250,9 +265,11 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
             </button>
         </div>
         <div class="hprt-nav-mobile-center">
+            <?php if ($logo_url !== '') : ?>
             <a href="<?php echo esc_url(home_url('/')); ?>" class="hprt-nav-mobile-logo">
-                <img src="<?php echo esc_url($logo_url); ?>" alt="HPRT Việt Nam">
+                <img src="<?php echo esc_url($logo_url); ?>" alt="<?php echo esc_attr($site_name); ?>">
             </a>
+            <?php endif; ?>
         </div>
         <div class="hprt-nav-mobile-right">
             <button class="hprt-nav-icon-btn hprt-nav-menu-toggle" aria-label="Menu">

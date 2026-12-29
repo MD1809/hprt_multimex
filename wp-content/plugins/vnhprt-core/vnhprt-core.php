@@ -39,6 +39,7 @@ require_once HPRT_VN_CORE_PATH . 'controllers/admin/SolutionsPageController.php'
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/PoliciesPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/InquiriesPageController.php';
 require_once HPRT_VN_CORE_PATH . 'controllers/admin/UsersPageController.php';
+require_once HPRT_VN_CORE_PATH . 'controllers/admin/SystemSettingsController.php';
 
 register_activation_hook(__FILE__, function () {
     hprt_vn_register_post_types();

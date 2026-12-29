@@ -124,8 +124,9 @@ add_action('admin_menu', function (): void {
         $submenu['edit.php?post_type=hprt_solution'][5][0] = 'Tất cả giải pháp';
     }
 
+    remove_menu_page('options-general.php');
+
     if (!current_user_can('manage_options')) {
-        remove_menu_page('options-general.php');
         remove_menu_page('users.php');
     }
 
@@ -177,7 +178,7 @@ add_filter('menu_order', function (array $menu_order): array {
         'edit.php?post_type=hprt_inquiry',
         'hprt-contact-info',
         'users.php',
-        'options-general.php',
+        'hprt-system-settings',
         'hprt-logout',
     ];
 

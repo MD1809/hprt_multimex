@@ -59,14 +59,22 @@ function hprt_image_url(string $rel): string {
     return HPRT_THEME_URI . '/assets/images/' . ltrim($rel, '/');
 }
 
-add_filter('pre_get_document_title', fn(): string => 'hprt - Nhà sản xuất máy in nhiệt, máy in mã vạch, máy in POS hàng đầu', 999);
+add_filter('pre_get_document_title', function (): string {
+    $s = function_exists('hprt_vn_get_system_settings') ? hprt_vn_get_system_settings() : [];
+    $name = trim((string) ($s['site_title'] ?? get_bloginfo('name')));
+    $desc = trim((string) ($s['site_tagline'] ?? get_bloginfo('description')));
+    if ($name !== '' && $desc !== '') {
+        return $name . ' - ' . $desc;
+    }
+    return $name ?: ($desc ?: 'HPRT Việt Nam');
+}, 999);
 
 add_action('wp_head', function (): void {
-    $icon_path = HPRT_THEME_DIR . '/assets/images/logo_hprt.png';
-    if (file_exists($icon_path)) {
-        $icon_url = HPRT_THEME_URI . '/assets/images/logo_hprt.png?v=' . filemtime($icon_path);
-        echo '<link rel="icon" type="image/png" href="' . esc_url($icon_url) . '">' . "\n";
-        echo '<link rel="apple-touch-icon" href="' . esc_url($icon_url) . '">' . "\n";
+    $s = function_exists('hprt_vn_get_system_settings') ? hprt_vn_get_system_settings() : [];
+    $custom_icon = trim((string) ($s['favicon_url'] ?? ''));
+    if ($custom_icon !== '') {
+        echo '<link rel="icon" href="' . esc_url($custom_icon) . '">' . "\n";
+        echo '<link rel="apple-touch-icon" href="' . esc_url($custom_icon) . '">' . "\n";
     }
 }, 5);
 

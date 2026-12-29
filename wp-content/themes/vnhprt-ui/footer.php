@@ -86,7 +86,14 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
 
     <div class="row ft2">
         <div class="col-24">
-            &copy;<?php echo esc_html(date('Y')); ?> HPRT Việt Nam (hprt.com.vn) &ndash; Phân phối bởi Multimex Việt Nam.
+            <?php
+            $sys_s = function_exists('hprt_vn_get_system_settings') ? hprt_vn_get_system_settings() : [];
+            $copy_txt = trim((string) ($sys_s['footer_copyright'] ?? ''));
+            if ($copy_txt === '') {
+                $copy_txt = 'HPRT Việt Nam (hprt.com.vn) – Phân phối bởi Multimex Việt Nam.';
+            }
+            ?>
+            &copy;<?php echo esc_html(date('Y')); ?> <?php echo esc_html($copy_txt); ?>
             <a class="nav-item" href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>">Giới thiệu</a>&nbsp;
             <a class="nav-item" href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>">Hỗ trợ kỹ thuật</a>&nbsp;
             <a class="nav-item" href="<?php echo esc_url(home_url('/chinh-sach/chinh-sach-bao-mat/')); ?>">Chính sách bảo mật</a>&nbsp;
