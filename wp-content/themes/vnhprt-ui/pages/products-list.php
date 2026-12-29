@@ -129,10 +129,10 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
         <?php if (!$current_term) : ?>
         <div class="row filter-box">
             <div class="col-24 col-sm-4">
-                <b>Sản phẩm</b>
+                <b><?php echo esc_html(hprt_t('nav.products')); ?></b>
             </div>
             <div class="col-24 col-sm-20 filter">
-                <a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="item <?php echo !$current_term ? 'on' : ''; ?>">Tất cả</a>
+                <a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="item <?php echo !$current_term ? 'on' : ''; ?>"><?php echo esc_html(hprt_t('common.all')); ?></a>
                 <?php foreach ($categories as $cat) : ?>
                     <a href="<?php echo esc_url(get_term_link($cat)); ?>" class="item <?php echo ($current_term && $current_term->term_id === $cat->term_id) ? 'on' : ''; ?>">
                         <?php echo esc_html($cat->name); ?>
@@ -147,11 +147,11 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
         <div class="hprt-prod-filter-card" id="hprtProdFilterCard">
             <div class="hprt-pf-head">
                 <div class="hprt-pf-title">
-                    Bộ lọc sản phẩm
-                    <span class="hprt-pf-count" id="hprtPfCount">Tìm thấy <strong><?php echo count($cat_groups[0]['items'] ?? []); ?></strong> sản phẩm</span>
+                    <?php echo esc_html(hprt_t('prod.filter_title')); ?>
+                    <span class="hprt-pf-count" id="hprtPfCount"><?php echo esc_html(hprt_t('prod.found_prefix')); ?> <strong><?php echo count($cat_groups[0]['items'] ?? []); ?></strong> <?php echo esc_html(hprt_t('prod.found_suffix')); ?></span>
                 </div>
                 <div class="hprt-pf-actions">
-                    <button type="button" class="hprt-pf-reset" id="hprtPfReset" style="display:none;">Xóa bộ lọc</button>
+                    <button type="button" class="hprt-pf-reset" id="hprtPfReset" style="display:none;"><?php echo esc_html(hprt_t('prod.clear_filter')); ?></button>
                     <button type="button" class="hprt-pf-toggle" id="hprtPfToggle" aria-expanded="true" title="Thu gọn / Mở rộng">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
@@ -160,7 +160,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
             <div class="hprt-pf-body" id="hprtPfBody">
                 <?php if (!empty($filter_models)) : ?>
                 <div class="hprt-pf-row">
-                    <span class="hprt-pf-label">Mô hình sản phẩm</span>
+                    <span class="hprt-pf-label"><?php echo esc_html(hprt_t('prod.filter_model')); ?></span>
                     <div class="hprt-pf-options">
                         <?php foreach ($filter_models as $fm) : ?>
                             <button type="button" class="hprt-pf-chip" data-filter-type="model" data-filter-val="<?php echo esc_attr(strtolower($fm)); ?>"><?php echo esc_html($fm); ?></button>
@@ -171,7 +171,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
 
                 <?php if (!empty($filter_inds)) : ?>
                 <div class="hprt-pf-row">
-                    <span class="hprt-pf-label">Ngành ứng dụng</span>
+                    <span class="hprt-pf-label"><?php echo esc_html(hprt_t('prod.filter_industry')); ?></span>
                     <div class="hprt-pf-options">
                         <?php foreach ($filter_inds as $islug => $iname) : ?>
                             <button type="button" class="hprt-pf-chip" data-filter-type="industry" data-filter-val="<?php echo esc_attr($islug); ?>"><?php echo esc_html($iname); ?></button>
@@ -182,7 +182,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
 
                 <?php if (!empty($avail_res)) : ?>
                 <div class="hprt-pf-row">
-                    <span class="hprt-pf-label">Độ phân giải</span>
+                    <span class="hprt-pf-label"><?php echo esc_html(hprt_t('prod.filter_res')); ?></span>
                     <div class="hprt-pf-options">
                         <?php foreach ($avail_res as $res) : ?>
                             <button type="button" class="hprt-pf-chip" data-filter-type="spec" data-filter-val="<?php echo esc_attr(strtolower($res)); ?>"><?php echo esc_html($res); ?></button>
@@ -193,7 +193,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
 
                 <?php if (!empty($avail_conn)) : ?>
                 <div class="hprt-pf-row">
-                    <span class="hprt-pf-label">Cổng kết nối</span>
+                    <span class="hprt-pf-label"><?php echo esc_html(hprt_t('prod.filter_conn')); ?></span>
                     <div class="hprt-pf-options">
                         <?php foreach ($avail_conn as $conn) : ?>
                             <button type="button" class="hprt-pf-chip" data-filter-type="spec" data-filter-val="<?php echo esc_attr(strtolower($conn)); ?>"><?php echo esc_html($conn); ?></button>
@@ -204,7 +204,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
 
                 <?php if (!empty($avail_width)) : ?>
                 <div class="hprt-pf-row">
-                    <span class="hprt-pf-label">Chiều rộng in tối đa</span>
+                    <span class="hprt-pf-label"><?php echo esc_html(hprt_t('prod.filter_width')); ?></span>
                     <div class="hprt-pf-options">
                         <?php foreach ($avail_width as $w) : ?>
                             <button type="button" class="hprt-pf-chip" data-filter-type="spec" data-filter-val="<?php echo esc_attr(strtolower($w)); ?>"><?php echo esc_html($w); ?></button>
@@ -215,7 +215,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
 
                 <?php if (!empty($avail_os)) : ?>
                 <div class="hprt-pf-row">
-                    <span class="hprt-pf-label">Tương thích hệ thống</span>
+                    <span class="hprt-pf-label"><?php echo esc_html(hprt_t('prod.filter_os')); ?></span>
                     <div class="hprt-pf-options">
                         <?php foreach ($avail_os as $os) : ?>
                             <button type="button" class="hprt-pf-chip" data-filter-type="spec" data-filter-val="<?php echo esc_attr(strtolower($os)); ?>"><?php echo esc_html($os); ?></button>
@@ -225,17 +225,17 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                 <?php endif; ?>
 
                 <div class="hprt-pf-row hprt-pf-row-selected">
-                    <span class="hprt-pf-label">Chọn</span>
+                    <span class="hprt-pf-label"><?php echo esc_html(hprt_t('prod.selected', 'Chọn')); ?></span>
                     <div class="hprt-pf-options" id="hprtPfSelected">
-                        <span class="hprt-pf-none">Không có bộ lọc được chọn</span>
+                        <span class="hprt-pf-none"><?php echo esc_html(hprt_t('prod.none_selected', 'Không có bộ lọc được chọn')); ?></span>
                     </div>
                 </div>
             </div>
         </div>
 
         <div id="hprtPfEmpty" class="hprt-pf-empty" style="display:none;">
-            <p>Không tìm thấy sản phẩm phù hợp với bộ lọc đã chọn.</p>
-            <button type="button" class="uc-btn orange" id="hprtPfEmptyReset">Đặt lại bộ lọc</button>
+            <p><?php echo esc_html(hprt_t('prod.empty')); ?></p>
+            <button type="button" class="uc-btn orange" id="hprtPfEmptyReset"><?php echo esc_html(hprt_t('prod.reset_filter', 'Đặt lại bộ lọc')); ?></button>
         </div>
         <?php endif; ?>
 
@@ -252,7 +252,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                     $meta  = $it['meta'];
                     $model = $it['model'];
                     $thumb = $it['thumb'];
-                    $badge_text = $meta['badge'] ?: ($meta['is_featured'] ? 'Nóng!' : '');
+                    $badge_text = $meta['badge'] ?: ($meta['is_featured'] ? hprt_t('prod.hot_badge') : '');
                     $bullets = array_slice($meta['highlights'] ?? [], 0, 5);
                     $card_title = $p->post_title;
                     if ($model !== '' && str_starts_with($card_title, $model)) {
@@ -295,7 +295,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                             <?php else : ?>
                                 <p><?php echo esc_html($meta['short_tagline'] ?: $p->post_title); ?></p>
                             <?php endif; ?>
-                            <a href="<?php echo esc_url(get_permalink($p->ID)); ?>" class="hprt-prod-detail-btn">Chi tiết</a>
+                            <a href="<?php echo esc_url(get_permalink($p->ID)); ?>" class="hprt-prod-detail-btn"><?php echo esc_html(hprt_t('common.view_detail')); ?></a>
                         </div>
                     </div>
                     <?php else : ?>
@@ -332,47 +332,47 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                 <form class="hprt-ajax-quote-form" method="post">
                     <input type="hidden" name="action" value="hprt_submit_quote">
                     <input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('hprt_vn_quote_nonce')); ?>">
-                    <h3>Gửi yêu cầu tư vấn &amp; báo giá tại Việt Nam</h3>
+                    <h3><?php echo esc_html(hprt_t('sol.quote_title', 'Gửi yêu cầu tư vấn & báo giá tại Việt Nam')); ?></h3>
                     <ul>
                         <li>
-                            <span class="txt">Chủ đề liên hệ: <i class="uc-orange">*</i></span>
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.req_type')); ?>: <i class="uc-orange">*</i></span>
                             <select class="uc-select" name="topic">
-                                <option value="Yêu cầu báo giá sản phẩm">Yêu cầu báo giá sản phẩm</option>
-                                <option value="Trở thành đại lý Multimex">Đăng ký đại lý phân phối</option>
-                                <option value="Hỗ trợ kỹ thuật">Hỗ trợ kỹ thuật &amp; Bảo hành</option>
+                                <option value="Yêu cầu báo giá sản phẩm"><?php echo esc_html(hprt_t('contact.topic_quote', 'Yêu cầu báo giá sản phẩm')); ?></option>
+                                <option value="Trở thành đại lý Multimex"><?php echo esc_html(hprt_t('contact.topic_dealer', 'Đăng ký đại lý phân phối')); ?></option>
+                                <option value="Hỗ trợ kỹ thuật"><?php echo esc_html(hprt_t('contact.topic_support', 'Hỗ trợ kỹ thuật & Bảo hành')); ?></option>
                             </select>
                         </li>
                         <li>
-                            <span class="txt">Chi nhánh tiếp nhận: <i class="uc-orange">*</i></span>
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.branch')); ?>: <i class="uc-orange">*</i></span>
                             <select class="uc-select" name="branch">
-                                <option value="Hà Nội">Hà Nội – Lô 18 KĐT Định Công (0243.9949.888)</option>
-                                <option value="Đà Nẵng">Đà Nẵng – 276/5 Hải Phòng</option>
-                                <option value="TP. Hồ Chí Minh">TP.HCM – 159/43/12 Bạch Đằng (0283.8826.668)</option>
+                                <option value="Hà Nội"><?php echo esc_html(hprt_t('contact.branch_hn', 'Hà Nội – Lô 18 KĐT Định Công (0243.9949.888)')); ?></option>
+                                <option value="Đà Nẵng"><?php echo esc_html(hprt_t('contact.branch_dn_opt', 'Đà Nẵng – 276/5 Hải Phòng')); ?></option>
+                                <option value="TP. Hồ Chí Minh"><?php echo esc_html(hprt_t('contact.branch_hcm_opt', 'TP.HCM – 159/43/12 Bạch Đằng (0283.8826.668)')); ?></option>
                             </select>
                         </li>
                         <li>
-                            <span class="txt">Họ và tên: <i class="uc-orange">*</i></span>
-                            <input class="uc-input" name="full_name" type="text" required placeholder="Nhập họ tên của bạn">
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.fullname')); ?>: <i class="uc-orange">*</i></span>
+                            <input class="uc-input" name="full_name" type="text" required placeholder="<?php echo esc_attr(hprt_t('contact.fullname_ph', 'Nhập họ tên của bạn')); ?>">
                         </li>
                         <li>
-                            <span class="txt">Điện thoại: <i class="uc-orange">*</i></span>
-                            <input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" title="Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)" required placeholder="Số điện thoại liên hệ">
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.phone')); ?>: <i class="uc-orange">*</i></span>
+                            <input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" title="<?php echo esc_attr(hprt_t('contact.phone_title', 'Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)')); ?>" required placeholder="<?php echo esc_attr(hprt_t('contact.phone_ph', 'Số điện thoại liên hệ')); ?>">
                         </li>
                         <li>
-                            <span class="txt">Email:</span>
-                            <input class="uc-input" name="email" type="email" placeholder="Email công việc">
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.email')); ?>:</span>
+                            <input class="uc-input" name="email" type="email" placeholder="<?php echo esc_attr(hprt_t('contact.email_ph', 'Email công việc')); ?>">
                         </li>
                         <li>
-                            <span class="txt">Tên công ty:</span>
-                            <input class="uc-input" name="company" type="text" placeholder="Tên doanh nghiệp">
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.company')); ?>:</span>
+                            <input class="uc-input" name="company" type="text" placeholder="<?php echo esc_attr(hprt_t('contact.company_ph', 'Tên doanh nghiệp')); ?>">
                         </li>
                         <li>
-                            <span class="txt">Thông điệp: <i class="uc-orange">*</i></span>
-                            <textarea class="uc-textarea" name="message" cols="30" rows="6" required placeholder="Model quan tâm, số lượng và yêu cầu chi tiết..."></textarea>
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.message')); ?>: <i class="uc-orange">*</i></span>
+                            <textarea class="uc-textarea" name="message" cols="30" rows="6" required placeholder="<?php echo esc_attr(hprt_t('contact.message_ph', 'Model quan tâm, số lượng và yêu cầu chi tiết...')); ?>"></textarea>
                         </li>
                         <li>
                             <span class="txt">&nbsp;</span>
-                            <input type="submit" value="Gửi yêu cầu" class="uc-btn orange">
+                            <input type="submit" value="<?php echo esc_attr(hprt_t('contact.submit')); ?>" class="uc-btn orange">
                         </li>
                     </ul>
                     <div class="hprt-ajax-feedback"></div>

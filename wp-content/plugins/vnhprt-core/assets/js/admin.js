@@ -732,10 +732,11 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
     var adminMenu = document.getElementById('adminmenu');
     if (!adminMenu) return;
+    var i18n = window.hprtAdminI18n || {};
     var groups = [
-        { selector: '#menu-posts-hprt_product', label: 'Sản phẩm & Giải pháp' },
-        { selector: '#menu-posts', label: 'Nội dung & Hỗ trợ' },
-        { selector: '#menu-posts-hprt_inquiry', label: 'Khách hàng & Hệ thống' }
+        { selector: '#menu-posts-hprt_product', label: i18n.grpProducts || 'Sản phẩm & Giải pháp' },
+        { selector: '#menu-posts', label: i18n.grpContent || 'Nội dung & Hỗ trợ' },
+        { selector: '#menu-posts-hprt_inquiry', label: i18n.grpSystem || 'Khách hàng & Hệ thống' }
     ];
     groups.forEach(function (g) {
         var el = adminMenu.querySelector(g.selector);

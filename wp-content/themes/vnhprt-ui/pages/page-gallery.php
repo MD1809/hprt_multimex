@@ -14,23 +14,23 @@ $has_videos = !empty($videos);
 
 <?php if (!$has_photos && !$has_videos) : ?>
     <main class="container-fluid hprt-empty-page">
-        <p>Dữ liệu trống</p>
+        <p><?php echo esc_html(hprt_t('common.empty_data')); ?></p>
     </main>
 <?php else : ?>
 <section class="container-fluid hprt-gallery-page">
     <div class="container">
         <div class="row">
             <div class="col-24 g-title">
-                <h2>Thư viện ảnh &amp; Video</h2>
-                <p>Hình ảnh nhà máy, công nghệ sản xuất, triển lãm và video giới thiệu thiết bị HPRT.</p>
+                <h2><?php echo esc_html(hprt_t('gallery.title')); ?></h2>
+                <p><?php echo esc_html(hprt_t('gallery.sub')); ?></p>
             </div>
         </div>
 
         <?php if ($has_photos && $has_videos) : ?>
             <div class="hprt-news-tabs" id="hprtGalleryTabs">
-                <button type="button" class="hprt-news-tab is-active" data-filter="all">Tất cả</button>
-                <button type="button" class="hprt-news-tab" data-filter="photos">Hình ảnh</button>
-                <button type="button" class="hprt-news-tab" data-filter="videos">Video</button>
+                <button type="button" class="hprt-news-tab is-active" data-filter="all"><?php echo esc_html(hprt_t('common.all')); ?></button>
+                <button type="button" class="hprt-news-tab" data-filter="photos"><?php echo esc_html(hprt_t('gallery.photos')); ?></button>
+                <button type="button" class="hprt-news-tab" data-filter="videos"><?php echo esc_html(hprt_t('gallery.videos')); ?></button>
             </div>
         <?php endif; ?>
 
@@ -63,7 +63,7 @@ $has_videos = !empty($videos);
 
         <?php if ($has_videos) : ?>
             <div class="hprt-gallery-section" data-section="videos" style="<?php echo $has_photos ? 'margin-top:48px;' : ''; ?>">
-                <h3 class="hprt-gallery-heading hprt-gallery-album-title">Video giới thiệu</h3>
+                <h3 class="hprt-gallery-heading hprt-gallery-album-title"><?php echo esc_html(hprt_t('gallery.videos_heading')); ?></h3>
                 <div class="hprt-video-grid">
                     <?php foreach ($videos as $vid) :
                         $v_url   = (string) ($vid['url'] ?? '');

@@ -29,12 +29,12 @@ while (have_posts()) : the_post();
             <div class="col-24 filter">
                 <div class="code"><?php echo esc_html($model); ?></div>
                 <div class="operate">
-                    <span class="item on" data-target="#sec-overview">Tổng quan</span>
+                    <span class="item on" data-target="#sec-overview"><?php echo esc_html(hprt_t('prod.desc_tab')); ?></span>
                     <?php if (!empty($meta['specs'])) : ?>
-                        <span class="item" data-target="#sec-specs">Thông số kỹ thuật</span>
+                        <span class="item" data-target="#sec-specs"><?php echo esc_html(hprt_t('prod.specs_tab')); ?></span>
                     <?php endif; ?>
                     <?php if (!empty($meta['downloads'])) : ?>
-                        <span class="item" data-target="#sec-downloads">Tải về</span>
+                        <span class="item" data-target="#sec-downloads"><?php echo esc_html(hprt_t('prod.download_tab')); ?></span>
                     <?php endif; ?>
                 </div>
             </div>
@@ -76,10 +76,10 @@ while (have_posts()) : the_post();
                                 <?php else : ?>
                                     <p>&bull; <?php echo esc_html($meta['short_tagline'] ?: get_the_excerpt()); ?></p>
                                 <?php endif; ?>
-                                <p>&bull; Phân phối chính hãng &amp; bảo hành <?php echo (int) $meta['warranty_months']; ?> tháng bởi Multimex Việt Nam (HN &bull; ĐN &bull; TP.HCM).</p>
+                                <p>&bull; <?php echo esc_html(sprintf(hprt_t('prod.warranty_line', 'Phân phối chính hãng & bảo hành %d tháng bởi Multimex Việt Nam (HN • ĐN • TP.HCM).'), (int) $meta['warranty_months'])); ?></p>
                             </div>
                             <div class="operate">
-                                <a href="#sec-inquiry" class="uc-btn orange">Gửi yêu cầu</a>
+                                <a href="#sec-inquiry" class="uc-btn orange"><?php echo esc_html(hprt_t('prod.request_quote')); ?></a>
                             </div>
                         </div>
                     </div>
@@ -163,8 +163,8 @@ while (have_posts()) : the_post();
                             <div class="title">
                                 <img src="<?php echo esc_url(hprt_image_url('icons/download.png')); ?>" alt="Download">
                                 <div class="con">
-                                    <h3>Trình điều khiển &amp; Tài liệu</h3>
-                                    <p>Tải Driver, SDK, Manual và phần mềm thiết kế tem mới nhất cho <?php echo esc_html($model); ?></p>
+                                    <h3><?php echo esc_html(hprt_t('prod.dl_heading', 'Trình điều khiển & Tài liệu')); ?></h3>
+                                    <p><?php echo esc_html(sprintf(hprt_t('prod.dl_sub', 'Tải Driver, SDK, Manual và phần mềm thiết kế tem mới nhất cho %s'), $model)); ?></p>
                                 </div>
                             </div>
                         </div>
@@ -190,43 +190,43 @@ while (have_posts()) : the_post();
                 <form class="hprt-ajax-quote-form" method="post">
                     <input type="hidden" name="action" value="hprt_submit_quote">
                     <input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('hprt_vn_quote_nonce')); ?>">
-                    <h3>Gửi yêu cầu báo giá: <?php echo esc_html($model); ?></h3>
+                    <h3><?php echo esc_html(hprt_t('prod.request_quote')); ?>: <?php echo esc_html($model); ?></h3>
                     <ul>
                         <li>
-                            <span class="txt">Sản phẩm quan tâm:</span>
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.product')); ?>:</span>
                             <input class="uc-input" name="product_name" type="text" value="<?php echo esc_attr(get_the_title()); ?>">
                         </li>
                         <li>
-                            <span class="txt">Chi nhánh Multimex: <i class="uc-orange">*</i></span>
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.branch')); ?>: <i class="uc-orange">*</i></span>
                             <select class="uc-select" name="branch">
-                                <option value="Hà Nội">Hà Nội – Lô 18 KĐT Định Công (0243.9949.888)</option>
-                                <option value="Đà Nẵng">Đà Nẵng – 276/5 Hải Phòng</option>
-                                <option value="TP. Hồ Chí Minh">TP.HCM – 159/43/12 Bạch Đằng (0283.8826.668)</option>
+                                <option value="Hà Nội"><?php echo esc_html(hprt_t('contact.branch_hn', 'Hà Nội – Lô 18 KĐT Định Công (0243.9949.888)')); ?></option>
+                                <option value="Đà Nẵng"><?php echo esc_html(hprt_t('contact.branch_dn_opt', 'Đà Nẵng – 276/5 Hải Phòng')); ?></option>
+                                <option value="TP. Hồ Chí Minh"><?php echo esc_html(hprt_t('contact.branch_hcm_opt', 'TP.HCM – 159/43/12 Bạch Đằng (0283.8826.668)')); ?></option>
                             </select>
                         </li>
                         <li>
-                            <span class="txt">Họ và tên: <i class="uc-orange">*</i></span>
-                            <input class="uc-input" name="full_name" type="text" required placeholder="Nhập họ tên của bạn">
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.fullname')); ?>: <i class="uc-orange">*</i></span>
+                            <input class="uc-input" name="full_name" type="text" required placeholder="<?php echo esc_attr(hprt_t('contact.fullname_ph', 'Nhập họ tên của bạn')); ?>">
                         </li>
                         <li>
-                            <span class="txt">Điện thoại: <i class="uc-orange">*</i></span>
-                            <input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" title="Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)" required placeholder="Số điện thoại liên hệ">
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.phone')); ?>: <i class="uc-orange">*</i></span>
+                            <input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" title="<?php echo esc_attr(hprt_t('contact.phone_title', 'Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)')); ?>" required placeholder="<?php echo esc_attr(hprt_t('contact.phone_ph', 'Số điện thoại liên hệ')); ?>">
                         </li>
                         <li>
-                            <span class="txt">Email:</span>
-                            <input class="uc-input" name="email" type="email" placeholder="Email công việc">
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.email')); ?>:</span>
+                            <input class="uc-input" name="email" type="email" placeholder="<?php echo esc_attr(hprt_t('contact.email_ph', 'Email công việc')); ?>">
                         </li>
                         <li>
-                            <span class="txt">Tên công ty:</span>
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.company')); ?>:</span>
                             <input class="uc-input" name="company" type="text">
                         </li>
                         <li>
-                            <span class="txt">Nội dung chi tiết: <i class="uc-orange">*</i></span>
-                            <textarea class="uc-textarea" name="message" cols="30" rows="6" required placeholder="Số lượng dự kiến, nhu cầu tư vấn..."></textarea>
+                            <span class="txt"><?php echo esc_html(hprt_t('contact.message')); ?>: <i class="uc-orange">*</i></span>
+                            <textarea class="uc-textarea" name="message" cols="30" rows="6" required placeholder="<?php echo esc_attr(hprt_t('contact.message_ph', 'Số lượng dự kiến, nhu cầu tư vấn...')); ?>"></textarea>
                         </li>
                         <li>
                             <span class="txt">&nbsp;</span>
-                            <input type="submit" value="Gửi yêu cầu" class="uc-btn orange">
+                            <input type="submit" value="<?php echo esc_attr(hprt_t('contact.submit')); ?>" class="uc-btn orange">
                         </li>
                     </ul>
                     <div class="hprt-ajax-feedback"></div>

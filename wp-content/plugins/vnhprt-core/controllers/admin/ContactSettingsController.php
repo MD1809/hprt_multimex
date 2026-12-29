@@ -5,8 +5,8 @@ if (!defined('ABSPATH')) {
 
 add_action('admin_menu', function (): void {
     add_menu_page(
-        'Thông tin liên hệ',
-        'Thông tin liên hệ',
+        hprt_admin_t('contact.title'),
+        hprt_admin_t('menu.contact'),
         'edit_posts',
         'hprt-contact-info',
         'hprt_vn_render_contact_info_page',
@@ -21,10 +21,11 @@ function hprt_vn_render_contact_info_page(): void {
     }
     $c = hprt_vn_company_info();
     $branches = is_array($c['branches'] ?? null) ? $c['branches'] : [];
+    $is_en = (hprt_admin_lang() === 'en');
     ?>
     <div class="wrap hprt-dashboard-wrap">
         <?php if (isset($_GET['updated']) && $_GET['updated'] === '1') : ?>
-            <div class="notice notice-success is-dismissible"><p>Đã lưu thông tin liên hệ thành công.</p></div>
+            <div class="notice notice-success is-dismissible"><p><?php echo esc_html(hprt_admin_t('contact.saved')); ?></p></div>
         <?php endif; ?>
 
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="hprt-banners-form">
@@ -32,31 +33,31 @@ function hprt_vn_render_contact_info_page(): void {
             <input type="hidden" name="action" value="hprt_save_contact_info">
 
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-                <h1 style="margin:0;">Quản lý Thông tin liên hệ</h1>
-                <button type="submit" class="button button-primary button-large">Lưu thông tin</button>
+                <h1 style="margin:0;"><?php echo esc_html(hprt_admin_t('contact.title')); ?></h1>
+                <button type="submit" class="button button-primary button-large"><?php echo esc_html(hprt_admin_t('common.save')); ?></button>
             </div>
 
             <div class="hprt-card" style="padding:20px;margin-bottom:20px;">
-                <h2 style="margin:0 0 14px;font-size:16px;">Thông tin chung</h2>
+                <h2 style="margin:0 0 14px;font-size:16px;"><?php echo $is_en ? 'General Information' : 'Thông tin chung'; ?></h2>
                 <div class="hprt-mb-grid">
                     <div class="hprt-mb-field">
-                        <label>Tiêu đề hộp liên hệ</label>
+                        <label><?php echo $is_en ? 'Contact Box Title' : 'Tiêu đề hộp liên hệ'; ?></label>
                         <input type="text" name="contact_box_title" value="<?php echo esc_attr((string) ($c['contact_box_title'] ?? 'LIÊN HỆ HPRT VIỆT NAM')); ?>">
                     </div>
                     <div class="hprt-mb-field">
-                        <label>Tên công ty</label>
+                        <label><?php echo $is_en ? 'Company Name' : 'Tên công ty'; ?></label>
                         <input type="text" name="company_name" value="<?php echo esc_attr((string) ($c['company_name'] ?? '')); ?>">
                     </div>
                     <div class="hprt-mb-field">
-                        <label>Mã số thuế (MST)</label>
+                        <label><?php echo $is_en ? 'Tax ID (MST)' : 'Mã số thuế (MST)'; ?></label>
                         <input type="text" name="mst" value="<?php echo esc_attr((string) ($c['mst'] ?? '')); ?>">
                     </div>
                     <div class="hprt-mb-field">
-                        <label>Email nhận báo giá</label>
+                        <label><?php echo $is_en ? 'Quote Email' : 'Email nhận báo giá'; ?></label>
                         <input type="email" name="email" value="<?php echo esc_attr((string) ($c['email'] ?? '')); ?>">
                     </div>
                     <div class="hprt-mb-field">
-                        <label>Email hỗ trợ kỹ thuật</label>
+                        <label><?php echo $is_en ? 'Support Email' : 'Email hỗ trợ kỹ thuật'; ?></label>
                         <input type="email" name="support_email" value="<?php echo esc_attr((string) ($c['support_email'] ?? '')); ?>">
                     </div>
                     <div class="hprt-mb-field">
@@ -72,8 +73,8 @@ function hprt_vn_render_contact_info_page(): void {
 
             <div class="hprt-card" style="padding:20px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                    <h2 style="margin:0;font-size:16px;">Danh sách Chi nhánh / Văn phòng</h2>
-                    <button type="button" class="button" id="hprt-add-branch-row">+ Thêm chi nhánh</button>
+                    <h2 style="margin:0;font-size:16px;"><?php echo $is_en ? 'Branches / Offices' : 'Danh sách Chi nhánh / Văn phòng'; ?></h2>
+                    <button type="button" class="button" id="hprt-add-branch-row">+ <?php echo $is_en ? 'Add Branch' : 'Thêm chi nhánh'; ?></button>
                 </div>
                 <div id="hprt-branches-list">
                     <?php foreach ($branches as $br) : ?>

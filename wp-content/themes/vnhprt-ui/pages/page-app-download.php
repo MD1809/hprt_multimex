@@ -19,7 +19,7 @@ $valid_apps = array_values(array_filter($apps, static function ($app): bool {
 
 <?php if ($hero_img === '' && empty($valid_apps)) : ?>
     <main class="container-fluid hprt-empty-page">
-        <p>Dữ liệu trống</p>
+        <p><?php echo esc_html(hprt_t('common.empty_data')); ?></p>
     </main>
 <?php else : ?>
 
@@ -61,7 +61,7 @@ $valid_apps = array_values(array_filter($apps, static function ($app): bool {
                                     <?php endif; ?>
                                     <?php if ($link !== '') : ?>
                                         <div class="hprt-app-actions">
-                                            <a href="<?php echo esc_url($link); ?>" target="_blank" rel="noopener" class="hprt-app-btn">Tải ứng dụng</a>
+                                            <a href="<?php echo esc_url($link); ?>" target="_blank" rel="noopener" class="hprt-app-btn"><?php echo esc_html(hprt_t('dl.btn_download')); ?></a>
                                         </div>
                                     <?php endif; ?>
                                 </div>

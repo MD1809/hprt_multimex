@@ -28,7 +28,7 @@ $brands_desc  = !empty($banners['brands_desc']) ? $banners['brands_desc'] : 'H�
     <div class="container">
         <div class="hprt-brands-list">
             <?php if (empty($brands)) : ?>
-                <p style="text-align:center;color:#6b7280;">Chưa có dữ liệu thương hiệu.</p>
+                <p style="text-align:center;color:#6b7280;"><?php echo esc_html(hprt_t('common.empty_data')); ?></p>
             <?php else : ?>
                 <?php foreach ($brands as $brand) :
                     $tagline = (string) get_post_meta($brand->ID, '_hprt_brand_tagline', true);

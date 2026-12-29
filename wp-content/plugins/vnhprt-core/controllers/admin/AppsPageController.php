@@ -14,8 +14,8 @@ function hprt_vn_get_apps(): array {
 
 add_action('admin_menu', function (): void {
     add_menu_page(
-        'Quản lý tải về trên ứng dụng',
-        'Tải ứng dụng',
+        hprt_admin_t('app.title'),
+        hprt_admin_t('menu.apps'),
         'edit_posts',
         'hprt-apps',
         'hprt_vn_render_apps_admin_page',
@@ -36,10 +36,11 @@ function hprt_vn_render_apps_admin_page(): void {
     }
     $hero_img = hprt_vn_get_apps_hero();
     $apps     = hprt_vn_get_apps();
+    $is_en    = (hprt_admin_lang() === 'en');
     ?>
     <div class="wrap hprt-dashboard-wrap">
         <?php if (isset($_GET['updated']) && $_GET['updated'] === '1') : ?>
-            <div class="notice notice-success is-dismissible inline" style="margin:0 0 16px;"><p>Đã lưu cấu hình Ứng dụng thành công.</p></div>
+            <div class="notice notice-success is-dismissible inline" style="margin:0 0 16px;"><p><?php echo esc_html(hprt_admin_t('app.saved')); ?></p></div>
         <?php endif; ?>
 
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="hprt-banners-form">
@@ -47,15 +48,15 @@ function hprt_vn_render_apps_admin_page(): void {
             <input type="hidden" name="action" value="hprt_save_apps">
 
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-                <h1 style="margin:0;">Quản lý tải về trên ứng dụng</h1>
-                <button type="submit" class="button button-primary button-large">Lưu cấu hình Ứng dụng</button>
+                <h1 style="margin:0;"><?php echo esc_html(hprt_admin_t('app.title')); ?></h1>
+                <button type="submit" class="button button-primary button-large"><?php echo esc_html(hprt_admin_t('common.save')); ?></button>
             </div>
 
             <div class="hprt-card" style="padding:20px;margin-bottom:20px;">
-                <h2 style="margin:0 0 12px;font-size:16px;">Banner đầu trang (Hero Banner)</h2>
+                <h2 style="margin:0 0 12px;font-size:16px;"><?php echo $is_en ? 'Hero Banner' : 'Banner đầu trang (Hero Banner)'; ?></h2>
                 <?php
                 if (function_exists('hprt_vn_render_banner_uploader')) {
-                    hprt_vn_render_banner_uploader('apps_hero_img', 'apps_hero_img', $hero_img, 'Để trống sẽ ẩn Hero Banner trên trang /tai-ung-dung/');
+                    hprt_vn_render_banner_uploader('apps_hero_img', 'apps_hero_img', $hero_img, $is_en ? 'Leave empty to hide Hero Banner on /app-downloads/' : 'Để trống sẽ ẩn Hero Banner trên trang /tai-ung-dung/');
                 } else {
                     echo '<input type="url" name="apps_hero_img" value="' . esc_attr($hero_img) . '" placeholder="https://..." style="width:100%;">';
                 }
@@ -64,20 +65,20 @@ function hprt_vn_render_apps_admin_page(): void {
 
             <div class="hprt-card" style="padding:20px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-                    <h2 style="margin:0;font-size:16px;">Danh sách ảnh / card ứng dụng</h2>
-                    <button type="button" class="button" id="hprt-add-app-row">+ Thêm ứng dụng</button>
+                    <h2 style="margin:0;font-size:16px;"><?php echo $is_en ? 'App Cards / Images' : 'Danh sách ảnh / card ứng dụng'; ?></h2>
+                    <button type="button" class="button" id="hprt-add-app-row">+ <?php echo $is_en ? 'Add App' : 'Thêm ứng dụng'; ?></button>
                 </div>
 
                 <div id="hprt-apps-list">
                     <?php if (empty($apps)) : ?>
-                        <p id="hprt-apps-empty-hint" style="color:#6b7280;margin:0;">Chưa có ứng dụng nào. Nhấn <strong>+ Thêm ứng dụng</strong> để thêm mới.</p>
+                        <p id="hprt-apps-empty-hint" style="color:#6b7280;margin:0;"><?php echo $is_en ? 'No apps yet. Click + Add App to create one.' : 'Chưa có ứng dụng nào. Nhấn <strong>+ Thêm ứng dụng</strong> để thêm mới.'; ?></p>
                     <?php else : ?>
                         <?php foreach ($apps as $app) : ?>
                             <div class="hprt-app-admin-item" style="border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:14px;background:#f9fafb;position:relative;">
-                                <button type="button" class="button-link hprt-remove-app-row" style="position:absolute;top:12px;right:14px;color:#dc2626;text-decoration:none;font-weight:600;">Xóa</button>
+                                <button type="button" class="button-link hprt-remove-app-row" style="position:absolute;top:12px;right:14px;color:#dc2626;text-decoration:none;font-weight:600;"><?php echo esc_html(hprt_admin_t('common.delete')); ?></button>
                                 <div class="hprt-mb-grid">
                                     <div class="hprt-mb-field">
-                                        <label>Tên ứng dụng</label>
+                                        <label><?php echo $is_en ? 'App Name' : 'Tên ứng dụng'; ?></label>
                                         <input type="text" name="app_name[]" value="<?php echo esc_attr((string) ($app['name'] ?? '')); ?>" placeholder="Ví dụ: POSEditor">
                                     </div>
                                     <div class="hprt-mb-field">

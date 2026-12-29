@@ -78,6 +78,114 @@ add_action('wp_head', function (): void {
     }
 }, 5);
 
+function hprt_lang(): string {
+    if (function_exists('pll_current_language')) {
+        $l = (string) pll_current_language('slug');
+        if ($l !== '') {
+            return $l;
+        }
+    }
+    return 'vi';
+}
+
+add_filter('pll_get_post_types', function (array $post_types): array {
+    foreach (['hprt_product', 'hprt_solution', 'hprt_brand', 'hprt_policy'] as $pt) {
+        $post_types[$pt] = $pt;
+    }
+    return $post_types;
+});
+
+add_filter('pll_get_taxonomies', function (array $taxonomies): array {
+    foreach (['hprt_category', 'hprt_industry'] as $tax) {
+        $taxonomies[$tax] = $tax;
+    }
+    return $taxonomies;
+});
+
+function hprt_t(string $key, string $fallback = ''): string {
+    static $dicts = [];
+    $lang = hprt_lang();
+    if (!isset($dicts['vi'])) {
+        $vi_file = HPRT_THEME_DIR . '/languages/vi.php';
+        $dicts['vi'] = file_exists($vi_file) ? (array) require $vi_file : [];
+    }
+    if (!isset($dicts[$lang])) {
+        $lang_file = HPRT_THEME_DIR . '/languages/' . sanitize_file_name($lang) . '.php';
+        $dicts[$lang] = file_exists($lang_file) ? (array) require $lang_file : [];
+    }
+    if (isset($dicts[$lang][$key])) {
+        return (string) $dicts[$lang][$key];
+    }
+    if (isset($dicts['vi'][$key])) {
+        return (string) $dicts['vi'][$key];
+    }
+    return $fallback !== '' ? $fallback : $key;
+}
+
+function hprt_url(string $vi_path): string {
+    $lang = hprt_lang();
+    $clean = trim($vi_path, '/');
+    if ($clean === '') {
+        return function_exists('pll_home_url') ? (string) pll_home_url($lang) : home_url('/');
+    }
+    if ($lang === 'vi' || !function_exists('pll_get_post')) {
+        return home_url('/' . $clean . '/');
+    }
+    // Check page by path
+    $page = get_page_by_path($clean);
+    if ($page instanceof WP_Post) {
+        $tr_id = pll_get_post($page->ID, $lang);
+        if ($tr_id) {
+            return (string) get_permalink($tr_id);
+        }
+    }
+    // Check category or hprt_category / hprt_solution / hprt_policy
+    if (strpos($clean, 'danh-muc/') === 0) {
+        $slug = substr($clean, strlen('danh-muc/'));
+        $term = get_term_by('slug', $slug, 'hprt_category');
+        if ($term && !is_wp_error($term) && function_exists('pll_get_term')) {
+            $tr_tid = pll_get_term($term->term_id, $lang);
+            if ($tr_tid) {
+                $link = get_term_link((int) $tr_tid, 'hprt_category');
+                if (!is_wp_error($link)) {
+                    return (string) $link;
+                }
+            }
+        }
+    } elseif (strpos($clean, 'category/') === 0) {
+        $slug = substr($clean, strlen('category/'));
+        $term = get_term_by('slug', $slug, 'category');
+        if ($term && !is_wp_error($term) && function_exists('pll_get_term')) {
+            $tr_tid = pll_get_term($term->term_id, $lang);
+            if ($tr_tid) {
+                $link = get_term_link((int) $tr_tid, 'category');
+                if (!is_wp_error($link)) {
+                    return (string) $link;
+                }
+            }
+        }
+    } elseif (strpos($clean, 'chinh-sach/') === 0) {
+        $slug = substr($clean, strlen('chinh-sach/'));
+        $p = get_page_by_path($slug, OBJECT, 'hprt_policy');
+        if ($p instanceof WP_Post) {
+            $tr_id = pll_get_post($p->ID, $lang);
+            if ($tr_id) {
+                return (string) get_permalink($tr_id);
+            }
+        }
+    } elseif (strpos($clean, 'giai-phap/') === 0) {
+        $slug = substr($clean, strlen('giai-phap/'));
+        $p = get_page_by_path($slug, OBJECT, 'hprt_solution');
+        if ($p instanceof WP_Post) {
+            $tr_id = pll_get_post($p->ID, $lang);
+            if ($tr_id) {
+                return (string) get_permalink($tr_id);
+            }
+        }
+    }
+    return home_url('/' . $lang . '/' . $clean . '/');
+}
+
 function hprt_vn_site_asset(string $filename): string {
     $theme_path = HPRT_THEME_DIR . '/assets/images/' . $filename;
     if (file_exists($theme_path)) {
@@ -87,10 +195,14 @@ function hprt_vn_site_asset(string $filename): string {
 }
 
 function hprt_vn_get_categories(): array {
-    $terms = get_terms([
+    $args = [
         'taxonomy'   => 'hprt_category',
         'hide_empty' => false,
-    ]);
+    ];
+    if (function_exists('pll_current_language')) {
+        $args['lang'] = hprt_lang();
+    }
+    $terms = get_terms($args);
     if (is_wp_error($terms) || empty($terms)) {
         return [];
     }
@@ -104,15 +216,15 @@ function hprt_vn_get_categories(): array {
 
 function hprt_vn_breadcrumbs(): void {
     echo '<div class="crumbs" style="font-size: 14px; margin: 12px auto; max-width: 1440px; padding: 0 15px;">';
-    echo '<span style="color: #f36f2f;"><a href="' . esc_url(home_url('/')) . '">Trang chủ</a> &nbsp;&gt;&nbsp;</span>';
+    echo '<span style="color: #f36f2f;"><a href="' . esc_url(hprt_url('/')) . '">' . esc_html(hprt_t('crumb.home')) . '</a> &nbsp;&gt;&nbsp;</span>';
     if (is_post_type_archive('hprt_product')) {
-        echo '<span>Sản phẩm</span>';
+        echo '<span>' . esc_html(hprt_t('nav.products')) . '</span>';
     } elseif (is_tax('hprt_category')) {
         $term = get_queried_object();
-        echo '<span><a href="' . esc_url(get_post_type_archive_link('hprt_product')) . '">Sản phẩm</a> &nbsp;&gt;&nbsp;</span>';
+        echo '<span><a href="' . esc_url(get_post_type_archive_link('hprt_product')) . '">' . esc_html(hprt_t('nav.products')) . '</a> &nbsp;&gt;&nbsp;</span>';
         echo '<span>' . esc_html($term->name) . '</span>';
     } elseif (is_singular('hprt_product')) {
-        echo '<span><a href="' . esc_url(get_post_type_archive_link('hprt_product')) . '">Sản phẩm</a> &nbsp;&gt;&nbsp;</span>';
+        echo '<span><a href="' . esc_url(get_post_type_archive_link('hprt_product')) . '">' . esc_html(hprt_t('nav.products')) . '</a> &nbsp;&gt;&nbsp;</span>';
         $terms = get_the_terms(get_the_ID(), 'hprt_category');
         if ($terms && !is_wp_error($terms)) {
             $t = $terms[0];
@@ -121,16 +233,18 @@ function hprt_vn_breadcrumbs(): void {
         $model = get_post_meta(get_the_ID(), '_hprt_model_code', true);
         echo '<span>' . esc_html($model ?: get_the_title()) . '</span>';
     } elseif (is_post_type_archive('hprt_solution') || is_singular('hprt_solution')) {
-        echo '<span><a href="' . esc_url(get_post_type_archive_link('hprt_solution')) . '">Giải pháp</a></span>';
+        echo '<span><a href="' . esc_url(get_post_type_archive_link('hprt_solution')) . '">' . esc_html(hprt_t('nav.solutions')) . '</a></span>';
         if (is_singular()) {
             echo '<span> &nbsp;&gt;&nbsp; ' . esc_html(get_the_title()) . '</span>';
         }
     } elseif (is_singular('hprt_policy')) {
-        echo '<span>Chính sách &amp; Hỗ trợ &nbsp;&gt;&nbsp; ' . esc_html(get_the_title()) . '</span>';
+        echo '<span>' . esc_html(hprt_t('crumb.policy_support')) . ' &nbsp;&gt;&nbsp; ' . esc_html(get_the_title()) . '</span>';
+    } elseif (is_search()) {
+        echo '<span>' . esc_html(hprt_t('crumb.search')) . '</span>';
     } elseif (is_page()) {
         echo '<span>' . esc_html(get_the_title()) . '</span>';
     } elseif (is_home() || is_category() || is_single()) {
-        echo '<span><a href="' . esc_url(home_url('/tin-tuc/')) . '">Tin tức &amp; Sự kiện</a></span>';
+        echo '<span><a href="' . esc_url(hprt_url('/tin-tuc/')) . '">' . esc_html(hprt_t('nav.news_events')) . '</a></span>';
         if (is_category()) {
             echo '<span> &nbsp;&gt;&nbsp; ' . esc_html(single_cat_title('', false)) . '</span>';
         } elseif (is_single()) {

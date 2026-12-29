@@ -21,13 +21,13 @@ $page_heading = $current_cat_id ? single_cat_title('', false) : 'Tin tức &amp;
     <div class="container">
         <div class="row">
             <div class="col-24 g-title">
-                <h2><?php echo $current_cat_id ? esc_html($page_heading) : 'Tin tức &amp; Sự kiện'; ?></h2>
-                <p>Cập nhật tin tức sản phẩm HPRT mới, sự kiện triển lãm, hướng dẫn kỹ thuật và bài viết nổi bật.</p>
+                <h2><?php echo $current_cat_id ? esc_html($page_heading) : esc_html(hprt_t('news.title')); ?></h2>
+                <p><?php echo esc_html(hprt_t('news.sub')); ?></p>
             </div>
         </div>
 
         <div class="hprt-news-tabs">
-            <a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>" class="hprt-news-tab <?php echo $current_cat_id === 0 ? 'is-active' : ''; ?>">Tất cả</a>
+            <a href="<?php echo esc_url(hprt_url('/tin-tuc/')); ?>" class="hprt-news-tab <?php echo $current_cat_id === 0 ? 'is-active' : ''; ?>"><?php echo esc_html(hprt_t('common.all')); ?></a>
             <?php if (!is_wp_error($cats) && !empty($cats)) : ?>
                 <?php foreach ($cats as $cat) : ?>
                     <a href="<?php echo esc_url(get_category_link($cat->term_id)); ?>" class="hprt-news-tab <?php echo $current_cat_id === (int) $cat->term_id ? 'is-active' : ''; ?>">
@@ -60,7 +60,7 @@ $page_heading = $current_cat_id ? single_cat_title('', false) : 'Tin tức &amp;
             <?php endwhile; ?>
             <?php else : ?>
                 <div class="col-24" style="text-align:center;padding:48px 15px;color:#666;">
-                    <p style="font-size:16px;">Chưa có bài viết nào trong chuyên mục này.</p>
+                    <p style="font-size:16px;"><?php echo esc_html(hprt_t('news.empty')); ?></p>
                 </div>
             <?php endif; ?>
         </div>

@@ -7,7 +7,7 @@ get_header();
     <div class="container">
         <div class="row">
             <div class="col-24 g-titleLine">
-                <h2>Kết quả tìm kiếm cho: &ldquo;<?php echo esc_html(get_search_query()); ?>&rdquo;</h2>
+                <h2><?php echo esc_html(hprt_t('search.results_for')); ?> &ldquo;<?php echo esc_html(get_search_query()); ?>&rdquo;</h2>
             </div>
         </div>
         <div class="row box box1">
@@ -30,7 +30,7 @@ get_header();
                     <p><?php echo esc_html($is_prod ? (get_post_meta(get_the_ID(), '_hprt_tagline', true) ?: get_the_title()) : wp_trim_words(get_the_excerpt(), 16)); ?></p>
                 </div>
             <?php endwhile; else : ?>
-                <div class="col-24"><p>Không tìm thấy kết quả phù hợp. <a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" style="color:#f36f2f;">Xem tất cả sản phẩm &rarr;</a></p></div>
+                <div class="col-24"><p><?php echo esc_html(hprt_t('search.empty')); ?> <a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" style="color:#f36f2f;"><?php echo esc_html(hprt_t('search.view_all_prod')); ?> &rarr;</a></p></div>
             <?php endif; ?>
         </div>
     </div>

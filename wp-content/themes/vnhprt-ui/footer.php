@@ -8,51 +8,59 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
     <div class="container" style="max-width:80%">
         <div class="row ft1">
             <div class="col-24 col-sm-5 item">
-                <div class="title">Sản phẩm</div>
+                <div class="title"><?php echo esc_html(hprt_t('nav.products')); ?></div>
                 <ul class="list">
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-hoa-don-pos/')); ?>">Máy in hóa đơn POS</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>">Máy in mã vạch / nhãn</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-di-dong/')); ?>">Máy in di động</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>">Điện tử tiêu dùng</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/may-quet-ma-vach/')); ?>">Máy quét mã vạch</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-truyen-nhiet-tto/')); ?>">Máy in TTO</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-det-ky-thuat-so/')); ?>">Máy in dệt kỹ thuật số</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>">Máy in 3D</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-kiem-kho-pda/')); ?>">Thiết bị PDA</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>">Cân thương mại</a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-hoa-don-pos/')); ?>"><?php echo esc_html(hprt_t('cat.pos')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>"><?php echo esc_html(hprt_t('cat.label')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-di-dong/')); ?>"><?php echo esc_html(hprt_t('cat.mobile')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('nav.consumer_elec')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-quet-ma-vach/')); ?>"><?php echo esc_html(hprt_t('cat.scanner')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-truyen-nhiet-tto/')); ?>"><?php echo esc_html(hprt_t('cat.tto')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-det-ky-thuat-so/')); ?>"><?php echo esc_html(hprt_t('cat.textile')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>"><?php echo esc_html(hprt_t('cat.3d')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-kiem-kho-pda/')); ?>"><?php echo esc_html(hprt_t('cat.pda')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>"><?php echo esc_html(hprt_t('cat.scale')); ?></a></li>
                 </ul>
             </div>
 
             <div class="col-24 col-sm-4 item">
-                <div class="title">Về HPRT Việt Nam</div>
+                <div class="title"><?php echo esc_html(hprt_t('footer.about_title')); ?></div>
                 <ul class="list">
-                    <li><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>">Về chúng tôi</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức &amp; Sự kiện</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/thu-vien/')); ?>">Thư viện ảnh &amp; Video</a></li>
-                    <li><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener">Video</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>">Hỗ trợ &amp; Tải Driver</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/lien-he/')); ?>">Liên hệ</a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>"><?php echo esc_html(hprt_t('nav.about_us')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/tin-tuc/')); ?>"><?php echo esc_html(hprt_t('nav.news_events')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/thu-vien/')); ?>"><?php echo esc_html(hprt_t('nav.gallery')); ?></a></li>
+                    <li><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener"><?php echo esc_html(hprt_t('nav.video')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/ho-tro-tai-ve/')); ?>"><?php echo esc_html(hprt_t('nav.downloads')); ?></a></li>
+                    <li><a href="<?php echo esc_url(hprt_url('/lien-he/')); ?>"><?php echo esc_html(hprt_t('nav.contact')); ?></a></li>
                 </ul>
             </div>
 
             <div class="col-24 col-sm-4 item">
-                <div class="title">Giải pháp</div>
+                <div class="title"><?php echo esc_html(hprt_t('nav.solutions')); ?></div>
                 <ul class="list">
-                    <li><a href="<?php echo esc_url(home_url('/giai-phap/catering-industry/')); ?>">Nhà hàng &amp; F&amp;B</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/giai-phap/retail-industry/')); ?>">Bán lẻ &amp; Siêu thị</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/giai-phap/logistics-industry/')); ?>">Ngành Logistics</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/giai-phap/healthcare-industry/')); ?>">Ngành Y tế &amp; Dược phẩm</a></li>
+                    <?php
+                    $ft_sols = get_posts([
+                        'post_type'        => 'hprt_solution',
+                        'posts_per_page'   => 4,
+                        'lang'             => function_exists('hprt_lang') ? hprt_lang() : 'vi',
+                        'suppress_filters' => false,
+                    ]);
+                    foreach ($ft_sols as $fs) :
+                    ?>
+                        <li><a href="<?php echo esc_url(get_permalink($fs->ID)); ?>"><?php echo esc_html($fs->post_title); ?></a></li>
+                    <?php endforeach; ?>
                 </ul>
             </div>
 
             <div class="col-24 col-sm-7 item2" style="padding-bottom: 2rem;">
-                <div class="title">Liên hệ Multimex Việt Nam</div>
-                <div class="txt"><?php echo esc_html($company['company_name'] ?? 'Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam'); ?></div>
-                <div class="txt3">MST: <?php echo esc_html($company['mst'] ?? '0107267493'); ?></div>
-                <div class="txt3">HN: Lô 18 Khu Đô Thị Định Công, Q. Hoàng Mai, Hà Nội</div>
-                <div class="txt3">ĐN: Số 276/5 đường Hải Phòng, Q. Thanh Khê, Đà Nẵng</div>
-                <div class="txt3">HCM: Số 159/43/12 Bạch Đằng, P.2, Q. Tân Bình, TP.HCM</div>
-                <div class="txt" style="margin-top:8px;">Hotline:</div>
+                <?php $ft_en = (function_exists('hprt_lang') && hprt_lang() === 'en'); ?>
+                <div class="title"><?php echo esc_html(hprt_t('footer.contact_title')); ?></div>
+                <div class="txt"><?php echo esc_html($ft_en ? 'Multimex Vietnam General Trading & Service Co., Ltd.' : ($company['company_name'] ?? 'Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam')); ?></div>
+                <div class="txt3"><?php echo esc_html(hprt_t('contact.tax_id')); ?>: <?php echo esc_html($company['mst'] ?? '0107267493'); ?></div>
+                <div class="txt3"><?php echo $ft_en ? 'HN: Lot 18 Dinh Cong Urban Area, Hoang Mai Dist., Hanoi' : 'HN: Lô 18 Khu Đô Thị Định Công, Q. Hoàng Mai, Hà Nội'; ?></div>
+                <div class="txt3"><?php echo $ft_en ? 'DN: 276/5 Hai Phong St., Thanh Khe Dist., Da Nang' : 'ĐN: Số 276/5 đường Hải Phòng, Q. Thanh Khê, Đà Nẵng'; ?></div>
+                <div class="txt3"><?php echo $ft_en ? 'HCM: 159/43/12 Bach Dang St., Ward 2, Tan Binh Dist., HCMC' : 'HCM: Số 159/43/12 Bạch Đằng, P.2, Q. Tân Bình, TP.HCM'; ?></div>
+                <div class="txt" style="margin-top:8px;"><?php echo esc_html(hprt_t('contact.hotline')); ?>:</div>
                 <div class="txt3">(HN) 0243.9949.888 / (HCM) 0283.8826.668</div>
                 <div class="con">
                     <a class="share-item" href="https://www.linkedin.com/company/hanin-official/" target="_blank" rel="noopener">
@@ -74,10 +82,10 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
             </div>
 
             <div class="col-24 col-sm-4 item">
-                <div class="title" style="font-size: 19px;">Đăng ký nhận tin</div>
+                <div class="title" style="font-size: 19px;"><?php echo esc_html(hprt_t('footer.newsletter_title')); ?></div>
                 <form class="subscribe" method="post">
-                    <input type="email" name="sub_email" id="sub_email" class="sub_email" placeholder="Chèn email của bạn" required>
-                    <input type="submit" value="Đăng ký" class="sub_submit">
+                    <input type="email" name="sub_email" id="sub_email" class="sub_email" placeholder="<?php echo esc_attr(hprt_t('footer.email_ph')); ?>" required>
+                    <input type="submit" value="<?php echo esc_attr(hprt_t('footer.subscribe')); ?>" class="sub_submit">
                 </form>
                 <p class="sub_email_res"></p>
             </div>
@@ -89,16 +97,18 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
             <?php
             $sys_s = function_exists('hprt_vn_get_system_settings') ? hprt_vn_get_system_settings() : [];
             $copy_txt = trim((string) ($sys_s['footer_copyright'] ?? ''));
-            if ($copy_txt === '') {
+            if ($ft_en) {
+                $copy_txt = 'HPRT Vietnam (hprt.com.vn) – Distributed by Multimex Vietnam.';
+            } elseif ($copy_txt === '') {
                 $copy_txt = 'HPRT Việt Nam (hprt.com.vn) – Phân phối bởi Multimex Việt Nam.';
             }
             ?>
             &copy;<?php echo esc_html(date('Y')); ?> <?php echo esc_html($copy_txt); ?>
-            <a class="nav-item" href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>">Giới thiệu</a>&nbsp;
-            <a class="nav-item" href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>">Hỗ trợ kỹ thuật</a>&nbsp;
-            <a class="nav-item" href="<?php echo esc_url(home_url('/chinh-sach/chinh-sach-bao-mat/')); ?>">Chính sách bảo mật</a>&nbsp;
-            <a class="nav-item" href="<?php echo esc_url(home_url('/chinh-sach/dieu-khoan-su-dung/')); ?>">Điều khoản sử dụng</a>&nbsp;
-            <a class="nav-item" href="<?php echo esc_url(home_url('/lien-he/')); ?>">Liên hệ</a>
+            <a class="nav-item" href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>"><?php echo esc_html(hprt_t('nav.about')); ?></a>&nbsp;
+            <a class="nav-item" href="<?php echo esc_url(hprt_url('/ho-tro-tai-ve/')); ?>"><?php echo esc_html(hprt_t('footer.support_tech')); ?></a>&nbsp;
+            <a class="nav-item" href="<?php echo esc_url(hprt_url('/chinh-sach/chinh-sach-bao-mat/')); ?>"><?php echo esc_html(hprt_t('footer.privacy')); ?></a>&nbsp;
+            <a class="nav-item" href="<?php echo esc_url(hprt_url('/chinh-sach/dieu-khoan-su-dung/')); ?>"><?php echo esc_html(hprt_t('footer.terms')); ?></a>&nbsp;
+            <a class="nav-item" href="<?php echo esc_url(hprt_url('/lien-he/')); ?>"><?php echo esc_html(hprt_t('nav.contact')); ?></a>
         </div>
     </div>
 </footer>
@@ -109,10 +119,10 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
             <i>
                 <svg width="18" height="14" viewBox="0 0 24 18" fill="#ffffff"><path d="M22 0H2C.9 0 0 .9 0 2v14c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zm0 4l-10 6.25L2 4V2l10 6.25L22 2v2z"/></svg>
             </i>
-            <p>Gửi Yêu Cầu</p>
+            <p><?php echo esc_html(hprt_t('float.send_request')); ?></p>
         </a>
         <a id="floatHide" href="javascript:void(0);">
-            <p>Gửi Yêu Cầu Multimex</p>
+            <p><?php echo esc_html(hprt_t('float.send_request')); ?></p>
             <i>&times;</i>
         </a>
     </div>
@@ -123,21 +133,21 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
                 <input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('hprt_vn_quote_nonce')); ?>">
                 <input type="hidden" name="topic" value="Yêu cầu báo giá nhanh">
                 <ul>
-                    <li><p>Để lại thông tin, bộ phận kinh doanh Multimex Việt Nam sẽ liên hệ tư vấn &amp; báo giá.</p></li>
-                    <li><input type="text" name="full_name" class="meInput" placeholder="Họ và tên *" required></li>
-                    <li><input type="tel" name="phone" class="meInput" placeholder="Số điện thoại *" pattern="[0-9+\-\s\(\).]{8,15}" title="Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)" required></li>
-                    <li><input type="email" name="email" class="meInput" placeholder="Email công việc"></li>
+                    <li><p><?php echo esc_html(hprt_t('float.form_hint')); ?></p></li>
+                    <li><input type="text" name="full_name" class="meInput" placeholder="<?php echo esc_attr(hprt_t('float.name_ph')); ?>" required></li>
+                    <li><input type="tel" name="phone" class="meInput" placeholder="<?php echo esc_attr(hprt_t('float.phone_ph')); ?>" pattern="[0-9+\-\s\(\).]{8,15}" title="Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)" required></li>
+                    <li><input type="email" name="email" class="meInput" placeholder="<?php echo esc_attr(hprt_t('float.email_ph')); ?>"></li>
                     <li>
                         <select name="branch" class="meInput">
-                            <option value="Hà Nội">Chi nhánh Hà Nội (0243.9949.888)</option>
-                            <option value="Đà Nẵng">Chi nhánh Đà Nẵng</option>
-                            <option value="TP. Hồ Chí Minh">Chi nhánh TP.HCM (0283.8826.668)</option>
+                            <option value="Hà Nội">Hà Nội (0243.9949.888)</option>
+                            <option value="Đà Nẵng">Đà Nẵng</option>
+                            <option value="TP. Hồ Chí Minh">TP.HCM (0283.8826.668)</option>
                         </select>
                     </li>
-                    <li><textarea name="message" class="meText" placeholder="Model quan tâm &amp; nhu cầu chi tiết *" required></textarea></li>
+                    <li><textarea name="message" class="meText" placeholder="<?php echo esc_attr(hprt_t('float.msg_ph')); ?>" required></textarea></li>
                 </ul>
                 <div class="m-more">
-                    <input type="submit" value="Gửi yêu cầu">
+                    <input type="submit" value="<?php echo esc_attr(hprt_t('float.submit')); ?>">
                     <div class="hprt-ajax-feedback"></div>
                 </div>
             </form>
@@ -146,25 +156,25 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
 </div>
 
 <div class="fixed-mail d-block d-sm-none" style="width: 5rem;">
-    <a href="<?php echo esc_url(home_url('/lien-he/')); ?>" class="item">Liên hệ</a>
+    <a href="<?php echo esc_url(hprt_url('/lien-he/')); ?>" class="item"><?php echo esc_html(hprt_t('nav.contact')); ?></a>
 </div>
 
 <div class="fixed-goTop">
     <a href="javascript:void(0)" class="js_btnGoTop">
-        <img src="<?php echo esc_url(hprt_image_url('icons/goTop.png')); ?>" class="icon1" alt="Lên đầu trang">
-        <img src="<?php echo esc_url(hprt_image_url('icons/goTop2.png')); ?>" class="icon2" alt="Lên đầu trang">
+        <img src="<?php echo esc_url(hprt_image_url('icons/goTop.png')); ?>" class="icon1" alt="Top">
+        <img src="<?php echo esc_url(hprt_image_url('icons/goTop2.png')); ?>" class="icon2" alt="Top">
     </a>
 </div>
 
 <section class="uc-alert uc-alert-tips uc-show" id="wqk-uc-alert">
     <div class="box-bottom-left" style="position:relative;">
         <a href="javascript:void(0)" class="close btn-close" style="position:absolute;top:-6px;right:0;font-size:20px;color:#999;">&times;</a>
-        <div class="cookie-title">Cookies Policy</div>
+        <div class="cookie-title"><?php echo esc_html(hprt_t('cookie.title')); ?></div>
         <div class="con" style="font-size:14px;color:#555;line-height:1.6;margin-bottom:14px;">
-            Chúng tôi sử dụng cookie trên trang web để cung cấp cho bạn trải nghiệm duyệt web tốt nhất tại HPRT Việt Nam (Multimex).
+            <?php echo esc_html(hprt_t('cookie.desc')); ?>
         </div>
         <div class="operate">
-            <a href="javascript:void(0)" class="uc-btn orange" id="wqk-close" style="display:block;width:100%;text-align:center;padding:10px 16px;font-weight:700;text-transform:uppercase;">Được rồi, hiểu rồi!</a>
+            <a href="javascript:void(0)" class="uc-btn orange" id="wqk-close" style="display:block;width:100%;text-align:center;padding:10px 16px;font-weight:700;text-transform:uppercase;"><?php echo esc_html(hprt_t('cookie.ok')); ?></a>
         </div>
     </div>
 </section>

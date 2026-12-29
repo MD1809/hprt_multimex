@@ -5,11 +5,41 @@ if (!defined('ABSPATH')) {
 
 function hprt_vn_get_system_settings(): array {
     $default_langs = [
-        ['label' => 'Tiếng Việt', 'url' => home_url('/'), 'active' => '1'],
+        ['code' => 'vi', 'label' => 'Tiếng Việt', 'active' => '1'],
+        ['code' => 'en', 'label' => 'English', 'active' => '0'],
     ];
-    $saved_langs = get_option('hprt_vn_lang_items', null);
-    if (!is_array($saved_langs)) {
-        $saved_langs = $default_langs;
+
+    $hidden_langs = get_option('hprt_vn_lang_hidden', []);
+    if (!is_array($hidden_langs)) {
+        $hidden_langs = [];
+    }
+
+    $saved_langs = [];
+    if (function_exists('PLL') && isset(PLL()->model)) {
+        $pll_langs = PLL()->model->get_languages_list();
+        if (is_array($pll_langs) && !empty($pll_langs)) {
+            $def_slug = function_exists('pll_default_language') ? (string) pll_default_language('slug') : 'vi';
+            foreach ($pll_langs as $pl) {
+                $slug = (string) $pl->slug;
+                $is_def = ($slug === $def_slug);
+                $saved_langs[] = [
+                    'code'    => $slug,
+                    'label'   => (string) $pl->name,
+                    'active'  => $is_def ? '1' : '0',
+                    'visible' => ($is_def || !in_array($slug, $hidden_langs, true)) ? '1' : '0',
+                ];
+            }
+        }
+    }
+
+    if (empty($saved_langs)) {
+        $opt_langs = get_option('hprt_vn_lang_items', null);
+        $saved_langs = (is_array($opt_langs) && !empty($opt_langs)) ? $opt_langs : $default_langs;
+        foreach ($saved_langs as &$item) {
+            $c = (string) ($item['code'] ?? '');
+            $item['visible'] = (($item['active'] ?? '') === '1' || !in_array($c, $hidden_langs, true)) ? '1' : '0';
+        }
+        unset($item);
     }
 
     $initialized = (bool) get_option('hprt_vn_system_initialized', false);
@@ -33,8 +63,8 @@ function hprt_vn_get_system_settings(): array {
 
 add_action('admin_menu', function (): void {
     add_menu_page(
-        'Cài đặt hệ thống',
-        'Cài đặt hệ thống',
+        hprt_admin_t('sys.page_title'),
+        hprt_admin_t('menu.system_settings'),
         'manage_options',
         'hprt-system-settings',
         'hprt_vn_render_system_settings_page',
@@ -64,7 +94,7 @@ function hprt_vn_render_system_settings_page(): void {
     ?>
     <div class="wrap hprt-dashboard-wrap">
         <?php if (isset($_GET['updated']) && $_GET['updated'] === '1') : ?>
-            <div class="notice notice-success is-dismissible inline" style="margin:0 0 16px;"><p>Đã lưu cài đặt hệ thống thành công.</p></div>
+            <div class="notice notice-success is-dismissible inline" style="margin:0 0 16px;"><p><?php echo esc_html(hprt_admin_t('sys.saved')); ?></p></div>
         <?php endif; ?>
 
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="hprtSystemSettingsForm">
@@ -72,27 +102,27 @@ function hprt_vn_render_system_settings_page(): void {
             <input type="hidden" name="action" value="hprt_save_system_settings">
 
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
-                <h1 style="margin:0;">Cài đặt hệ thống</h1>
-                <button type="submit" class="button button-primary button-large">Lưu cài đặt</button>
+                <h1 style="margin:0;"><?php echo esc_html(hprt_admin_t('sys.page_title')); ?></h1>
+                <button type="submit" class="button button-primary button-large"><?php echo esc_html(hprt_admin_t('common.save_settings')); ?></button>
             </div>
 
             <div class="hprt-card" style="padding:22px;margin-bottom:20px;">
-                <h2 style="margin:0 0 16px;font-size:16px;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">1. Thông tin cơ bản Website</h2>
+                <h2 style="margin:0 0 16px;font-size:16px;border-bottom:1px solid #f1f5f9;padding-bottom:10px;"><?php echo esc_html(hprt_admin_t('sys.sec_basic')); ?></h2>
                 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;">
                     <div>
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Tên website</label>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;"><?php echo esc_html(hprt_admin_t('sys.site_title')); ?></label>
                         <input type="text" name="site_title" value="<?php echo esc_attr($s['site_title']); ?>" placeholder="Ví dụ: HPRT Việt Nam" style="width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
                     </div>
                     <div>
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Khẩu hiệu / Tiêu đề SEO</label>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;"><?php echo esc_html(hprt_admin_t('sys.site_tagline')); ?></label>
                         <input type="text" name="site_tagline" value="<?php echo esc_attr($s['site_tagline']); ?>" placeholder="Mô tả ngắn hiển thị trên tab trình duyệt..." style="width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
                     </div>
                     <div>
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Email quản trị hệ thống</label>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;"><?php echo esc_html(hprt_admin_t('sys.admin_email')); ?></label>
                         <input type="email" name="admin_email" value="<?php echo esc_attr($s['admin_email']); ?>" placeholder="admin@tenmien.vn" style="width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
                     </div>
                     <div>
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Múi giờ hiển thị</label>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;"><?php echo esc_html(hprt_admin_t('sys.timezone')); ?></label>
                         <select name="timezone" style="width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
                             <?php foreach ($timezones as $tz_val => $tz_label) : ?>
                                 <option value="<?php echo esc_attr($tz_val); ?>" <?php selected($s['timezone'], $tz_val); ?>><?php echo esc_html($tz_label); ?></option>
@@ -100,24 +130,24 @@ function hprt_vn_render_system_settings_page(): void {
                         </select>
                     </div>
                     <div style="grid-column:1 / -1;">
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Dòng bản quyền chân trang (Footer Copyright)</label>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;"><?php echo esc_html(hprt_admin_t('sys.footer_copy')); ?></label>
                         <input type="text" name="footer_copyright" value="<?php echo esc_attr($s['footer_copyright']); ?>" placeholder="HPRT Việt Nam..." style="width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
                     </div>
                     <div>
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Logo Website (Header)</label>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;"><?php echo esc_html(hprt_admin_t('sys.logo_label')); ?></label>
                         <?php
                         if (function_exists('hprt_vn_render_banner_uploader')) {
-                            hprt_vn_render_banner_uploader('site_logo_url', 'logo_url', $s['logo_url'], 'Để trống sẽ không hiển thị logo trên Header');
+                            hprt_vn_render_banner_uploader('site_logo_url', 'logo_url', $s['logo_url'], hprt_admin_t('sys.logo_hint'));
                         } else {
                             echo '<input type="url" name="logo_url" value="' . esc_attr($s['logo_url']) . '" style="width:100%;">';
                         }
                         ?>
                     </div>
                     <div>
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Favicon (Biểu tượng tab trình duyệt)</label>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;"><?php echo esc_html(hprt_admin_t('sys.favicon_label')); ?></label>
                         <?php
                         if (function_exists('hprt_vn_render_banner_uploader')) {
-                            hprt_vn_render_banner_uploader('site_favicon_url', 'favicon_url', $s['favicon_url'], 'Để trống sẽ dùng biểu tượng mặc định của trình duyệt');
+                            hprt_vn_render_banner_uploader('site_favicon_url', 'favicon_url', $s['favicon_url'], hprt_admin_t('sys.favicon_hint'));
                         } else {
                             echo '<input type="url" name="favicon_url" value="' . esc_attr($s['favicon_url']) . '" style="width:100%;">';
                         }
@@ -127,43 +157,44 @@ function hprt_vn_render_system_settings_page(): void {
             </div>
 
             <div class="hprt-card" style="padding:22px;">
-                <h2 style="margin:0 0 16px;font-size:16px;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">2. Cấu hình Ngôn ngữ</h2>
+                <h2 style="margin:0 0 16px;font-size:16px;border-bottom:1px solid #f1f5f9;padding-bottom:10px;"><?php echo esc_html(hprt_admin_t('sys.sec_lang')); ?></h2>
 
-                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;margin-bottom:20px;">
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end;margin-bottom:20px;">
                     <div>
                         <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;">
                             <input type="checkbox" name="lang_enabled" value="1" <?php checked($s['lang_enabled'], '1'); ?>>
-                            <span>Hiển thị nút Ngôn ngữ trên Header</span>
+                            <span><?php echo esc_html(hprt_admin_t('sys.lang_header_toggle')); ?></span>
                         </label>
                     </div>
                     <div>
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Nhãn hiển thị trên nút Header</label>
-                        <input type="text" name="lang_label" value="<?php echo esc_attr($s['lang_label']); ?>" placeholder="Tiếng Việt" style="width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
-                    </div>
-                    <div>
-                        <label style="display:block;font-weight:600;margin-bottom:6px;">Ngôn ngữ trang quản trị (Admin)</label>
+                        <label style="display:block;font-weight:600;margin-bottom:6px;"><?php echo esc_html(hprt_admin_t('sys.admin_lang')); ?></label>
                         <select name="admin_lang" style="width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
                             <option value="vi" <?php selected($s['admin_lang'], 'vi'); ?>>Tiếng Việt</option>
-                            <option value="" <?php selected($s['admin_lang'], ''); ?>>English (Mặc định WP)</option>
+                            <option value="" <?php selected($s['admin_lang'], ''); ?>>English</option>
                         </select>
                     </div>
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-                    <label style="font-weight:600;">Danh sách ngôn ngữ trong popup (khi bấm nút Ngôn ngữ)</label>
-                    <button type="button" class="button" id="hprtAddLangBtn">+ Thêm ngôn ngữ</button>
+                    <label style="font-weight:600;"><?php echo esc_html(hprt_admin_t('sys.lang_list_title')); ?></label>
                 </div>
 
                 <div id="hprtLangList" style="display:flex;flex-direction:column;gap:10px;">
-                    <?php foreach ($s['lang_items'] as $idx => $item) : ?>
-                        <div class="hprt-lang-row" style="display:grid;grid-template-columns:1fr 1.4fr auto auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;">
-                            <input type="text" name="lang_items[<?php echo (int) $idx; ?>][label]" value="<?php echo esc_attr((string) ($item['label'] ?? '')); ?>" placeholder="Tên hiển thị (vd: Tiếng Việt)" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;">
-                            <input type="url" name="lang_items[<?php echo (int) $idx; ?>][url]" value="<?php echo esc_attr((string) ($item['url'] ?? '')); ?>" placeholder="https://..." style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;">
-                            <label style="display:flex;align-items:center;gap:5px;font-size:12.5px;white-space:nowrap;">
-                                <input type="radio" name="lang_active_idx" value="<?php echo (int) $idx; ?>" <?php checked(($item['active'] ?? '') === '1'); ?>>
-                                <span>Mặc định</span>
+                    <?php foreach ($s['lang_items'] as $idx => $item) :
+                        $is_def = (($item['active'] ?? '') === '1');
+                        $is_vis = (($item['visible'] ?? '1') === '1');
+                    ?>
+                        <div class="hprt-lang-row" style="display:grid;grid-template-columns:1.2fr 0.6fr auto auto;gap:12px;align-items:center;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;">
+                            <input type="text" name="lang_items[<?php echo (int) $idx; ?>][label]" value="<?php echo esc_attr((string) ($item['label'] ?? '')); ?>" placeholder="Tên hiển thị (vd: English)" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;">
+                            <input type="text" name="lang_items[<?php echo (int) $idx; ?>][code]" value="<?php echo esc_attr((string) ($item['code'] ?? '')); ?>" readonly style="padding:7px 10px;border:1px solid #e2e8f0;border-radius:6px;background:#f1f5f9;color:#64748b;font-family:monospace;">
+                            <label style="display:flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;cursor:pointer;">
+                                <input type="radio" class="hprt-lang-def-radio" name="lang_active_idx" value="<?php echo (int) $idx; ?>" <?php checked($is_def); ?>>
+                                <span><?php echo esc_html(hprt_admin_t('sys.lang_default')); ?></span>
                             </label>
-                            <button type="button" class="button hprt-remove-lang" style="color:#dc2626;border-color:#fca5a5;">Xóa</button>
+                            <label style="display:flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;cursor:pointer;">
+                                <input type="checkbox" class="hprt-lang-vis-chk" name="lang_items[<?php echo (int) $idx; ?>][visible]" value="1" <?php checked($is_vis); ?> <?php echo $is_def ? 'disabled' : ''; ?>>
+                                <span><?php echo esc_html(hprt_admin_t('sys.lang_visible')); ?></span>
+                            </label>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -173,22 +204,17 @@ function hprt_vn_render_system_settings_page(): void {
 
     <script>
     jQuery(function ($) {
-        var nextLangIdx = <?php echo count($s['lang_items']); ?>;
-        $('#hprtAddLangBtn').on('click', function () {
-            var idx = nextLangIdx++;
-            var html = '<div class="hprt-lang-row" style="display:grid;grid-template-columns:1fr 1.4fr auto auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;">' +
-                '<input type="text" name="lang_items[' + idx + '][label]" value="" placeholder="Tên hiển thị (vd: English)" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;">' +
-                '<input type="url" name="lang_items[' + idx + '][url]" value="" placeholder="https://..." style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;">' +
-                '<label style="display:flex;align-items:center;gap:5px;font-size:12.5px;white-space:nowrap;">' +
-                    '<input type="radio" name="lang_active_idx" value="' + idx + '">' +
-                    '<span>Mặc định</span>' +
-                '</label>' +
-                '<button type="button" class="button hprt-remove-lang" style="color:#dc2626;border-color:#fca5a5;">Xóa</button>' +
-            '</div>';
-            $('#hprtLangList').append(html);
-        });
-        $(document).on('click', '.hprt-remove-lang', function () {
-            $(this).closest('.hprt-lang-row').remove();
+        $(document).on('change', '.hprt-lang-def-radio', function () {
+            $('.hprt-lang-row').each(function () {
+                var $row = $(this);
+                var isDef = $row.find('.hprt-lang-def-radio').is(':checked');
+                var $chk = $row.find('.hprt-lang-vis-chk');
+                if (isDef) {
+                    $chk.prop('checked', true).prop('disabled', true);
+                } else {
+                    $chk.prop('disabled', false);
+                }
+            });
         });
     });
     </script>
@@ -223,34 +249,73 @@ add_action('admin_post_hprt_save_system_settings', function (): void {
     update_option('hprt_vn_footer_copyright', $copyright);
 
     $lang_enabled = isset($_POST['lang_enabled']) ? '1' : '0';
-    $lang_label   = sanitize_text_field(wp_unslash((string) ($_POST['lang_label'] ?? 'Tiếng Việt')));
     $admin_lang   = sanitize_text_field(wp_unslash((string) ($_POST['admin_lang'] ?? 'vi')));
     if (!in_array($admin_lang, ['vi', ''], true)) {
         $admin_lang = 'vi';
     }
 
-    $active_idx = isset($_POST['lang_active_idx']) ? (int) $_POST['lang_active_idx'] : -1;
+    $active_idx = isset($_POST['lang_active_idx']) ? (int) $_POST['lang_active_idx'] : 0;
     $raw_items  = isset($_POST['lang_items']) && is_array($_POST['lang_items']) ? $_POST['lang_items'] : [];
     $clean_items = [];
+    $hidden_langs = [];
+    $default_code = '';
     foreach ($raw_items as $idx => $item) {
         if (!is_array($item)) {
             continue;
         }
-        $lbl = sanitize_text_field(wp_unslash((string) ($item['label'] ?? '')));
-        $url = esc_url_raw(wp_unslash((string) ($item['url'] ?? '')));
-        if ($lbl !== '') {
+        $lbl  = sanitize_text_field(wp_unslash((string) ($item['label'] ?? '')));
+        $code = sanitize_title(wp_unslash((string) ($item['code'] ?? '')));
+        if ($lbl !== '' && $code !== '') {
+            $is_def = ((int) $idx === $active_idx);
+            if ($is_def) {
+                $default_code = $code;
+            }
+            $is_vis = ($is_def || !empty($item['visible']));
+            if (!$is_vis) {
+                $hidden_langs[] = $code;
+            }
             $clean_items[] = [
-                'label'  => $lbl,
-                'url'    => $url ?: home_url('/'),
-                'active' => ((int) $idx === $active_idx) ? '1' : '0',
+                'label'   => $lbl,
+                'code'    => $code,
+                'active'  => $is_def ? '1' : '0',
+                'visible' => $is_vis ? '1' : '0',
             ];
         }
     }
+    if ($default_code === '' && !empty($clean_items)) {
+        $clean_items[0]['active']  = '1';
+        $clean_items[0]['visible'] = '1';
+        $default_code = $clean_items[0]['code'];
+        $hidden_langs = array_values(array_diff($hidden_langs, [$default_code]));
+    }
 
     update_option('hprt_vn_lang_enabled', $lang_enabled);
-    update_option('hprt_vn_lang_label', $lang_label !== '' ? $lang_label : 'Tiếng Việt');
     update_option('WPLANG', $admin_lang);
+    update_user_meta(get_current_user_id(), 'locale', $admin_lang);
     update_option('hprt_vn_lang_items', $clean_items);
+    update_option('hprt_vn_lang_hidden', $hidden_langs);
+
+    // Sync labels and default language with Polylang (never delete languages)
+    if (function_exists('PLL') && isset(PLL()->model) && !empty($clean_items)) {
+        $existing = [];
+        foreach (PLL()->model->get_languages_list() as $pl) {
+            $existing[$pl->slug] = $pl;
+        }
+
+        foreach ($clean_items as $ci) {
+            $slug = $ci['code'];
+            if (isset($existing[$slug]) && $existing[$slug]->name !== $ci['label']) {
+                wp_update_term($existing[$slug]->term_id, 'language', ['name' => $ci['label']]);
+            }
+        }
+
+        if ($default_code !== '' && isset(PLL()->options)) {
+            PLL()->options['default_lang'] = $default_code;
+            PLL()->options->save();
+        }
+        PLL()->model->clean_languages_cache();
+        flush_rewrite_rules(false);
+    }
 
     wp_safe_redirect(admin_url('admin.php?page=hprt-system-settings&updated=1'));
     exit;

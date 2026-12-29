@@ -63,6 +63,7 @@ add_action('admin_menu', function (): void {
     remove_menu_page('elementor');
     remove_menu_page('edit.php?post_type=elementor_library');
     remove_menu_page('edit.php?post_type=acf-field-group');
+    remove_menu_page('mlang');
 
     foreach ($menu as $idx => $item) {
         $slug  = strtolower((string) ($item[2] ?? ''));
@@ -85,43 +86,43 @@ add_action('admin_menu', function (): void {
     }
 
     if (isset($menu[2][0])) {
-        $menu[2][0] = 'Tổng quan';
+        $menu[2][0] = hprt_admin_t('menu.dashboard');
     }
     if (isset($menu[5][0])) {
-        $menu[5][0] = 'Tin tức';
+        $menu[5][0] = hprt_admin_t('menu.news');
     }
     if (isset($submenu['edit.php'][5][0])) {
-        $submenu['edit.php'][5][0] = 'Tất cả tin tức';
+        $submenu['edit.php'][5][0] = hprt_admin_lang() === 'en' ? 'All News' : 'Tất cả tin tức';
     }
     if (isset($submenu['edit.php'][10][0])) {
-        $submenu['edit.php'][10][0] = 'Thêm tin tức';
+        $submenu['edit.php'][10][0] = hprt_admin_lang() === 'en' ? 'Add News' : 'Thêm tin tức';
     }
     if (isset($menu[10][0])) {
-        $menu[10][0] = 'Kho Media';
+        $menu[10][0] = hprt_admin_t('menu.media');
     }
     if (isset($menu[20][0])) {
-        $menu[20][0] = 'Trang';
+        $menu[20][0] = hprt_admin_lang() === 'en' ? 'Pages' : 'Trang';
     }
     if (isset($menu[70][0])) {
-        $menu[70][0] = 'Thành viên';
+        $menu[70][0] = hprt_admin_t('menu.users');
     }
     if (isset($menu[80][0])) {
-        $menu[80][0] = 'Cài đặt hệ thống';
+        $menu[80][0] = hprt_admin_t('menu.system_settings');
     }
 
     foreach ($menu as $idx => $item) {
         if (($item[2] ?? '') === 'edit.php?post_type=hprt_product') {
-            $menu[$idx][0] = 'Sản phẩm';
+            $menu[$idx][0] = hprt_admin_t('menu.products');
         }
     }
     if (isset($submenu['edit.php?post_type=hprt_product'][5][0])) {
-        $submenu['edit.php?post_type=hprt_product'][5][0] = 'Tất cả sản phẩm';
+        $submenu['edit.php?post_type=hprt_product'][5][0] = hprt_admin_lang() === 'en' ? 'All Products' : 'Tất cả sản phẩm';
     }
     if (isset($submenu['edit.php?post_type=hprt_product'][10][0])) {
-        $submenu['edit.php?post_type=hprt_product'][10][0] = 'Thêm sản phẩm mới';
+        $submenu['edit.php?post_type=hprt_product'][10][0] = hprt_admin_t('cpt.product_add');
     }
     if (isset($submenu['edit.php?post_type=hprt_solution'][5][0])) {
-        $submenu['edit.php?post_type=hprt_solution'][5][0] = 'Tất cả giải pháp';
+        $submenu['edit.php?post_type=hprt_solution'][5][0] = hprt_admin_lang() === 'en' ? 'All Solutions' : 'Tất cả giải pháp';
     }
 
     remove_menu_page('options-general.php');
@@ -131,8 +132,8 @@ add_action('admin_menu', function (): void {
     }
 
     add_menu_page(
-        'Danh mục sản phẩm',
-        'Danh mục',
+        hprt_admin_t('cpt.category'),
+        hprt_admin_t('menu.categories'),
         'edit_posts',
         'edit-tags.php?taxonomy=hprt_category&post_type=hprt_product',
         '',
@@ -141,8 +142,8 @@ add_action('admin_menu', function (): void {
     );
 
     add_menu_page(
-        'Ngành ứng dụng',
-        'Ngành ứng dụng',
+        hprt_admin_t('menu.industries'),
+        hprt_admin_t('menu.industries'),
         'edit_posts',
         'edit-tags.php?taxonomy=hprt_industry&post_type=hprt_product',
         '',
@@ -151,8 +152,8 @@ add_action('admin_menu', function (): void {
     );
 
     add_menu_page(
-        'Đăng xuất',
-        'Đăng xuất',
+        hprt_admin_t('common.logout'),
+        hprt_admin_t('common.logout'),
         'read',
         'hprt-logout',
         '__return_null',
@@ -203,7 +204,7 @@ add_action('adminmenu', function (): void {
             <span class="hprt-brand-badge" aria-hidden="true">H</span>
             <span class="hprt-brand-text">
                 <strong>VNHPRT</strong>
-                <small>Quản trị hệ thống</small>
+                <small><?php echo esc_html(hprt_admin_lang() === 'en' ? 'Admin System' : 'Quản trị hệ thống'); ?></small>
             </span>
         </a>
     </li>
@@ -262,6 +263,11 @@ add_action('admin_enqueue_scripts', function (string $hook): void {
     $js_path = HPRT_VN_CORE_PATH . 'assets/js/admin.js';
     $js_ver = file_exists($js_path) ? (string) filemtime($js_path) : HPRT_VN_CORE_VERSION;
     wp_enqueue_script('hprt-vn-admin-js', HPRT_VN_CORE_URL . 'assets/js/admin.js', ['jquery'], $js_ver, true);
+    wp_localize_script('hprt-vn-admin-js', 'hprtAdminI18n', [
+        'grpProducts' => hprt_admin_t('menu.grp_products'),
+        'grpContent'  => hprt_admin_t('menu.grp_content'),
+        'grpSystem'   => hprt_admin_t('menu.grp_system'),
+    ]);
 
     wp_dequeue_script('elementor-ai-media-library');
     wp_deregister_script('elementor-ai-media-library');
@@ -310,10 +316,10 @@ add_filter('post_row_actions', function (array $actions, WP_Post $post): array {
         return $actions;
     }
     if (isset($actions['edit'])) {
-        $actions['edit'] = preg_replace('/>[^<]*<\/a>/', '>Chỉnh sửa</a>', $actions['edit']);
+        $actions['edit'] = preg_replace('/>[^<]*<\/a>/', '>' . esc_html(hprt_admin_t('common.edit')) . '</a>', $actions['edit']);
     }
     if (isset($actions['trash'])) {
-        $actions['trash'] = preg_replace('/>[^<]*<\/a>/', '>Xóa</a>', $actions['trash']);
+        $actions['trash'] = preg_replace('/>[^<]*<\/a>/', '>' . esc_html(hprt_admin_t('common.delete')) . '</a>', $actions['trash']);
     }
     return $actions;
 }, 20, 2);

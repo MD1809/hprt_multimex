@@ -81,7 +81,7 @@ asort($os_opts);
         <div class="hprt-dl-filters">
             <div class="hprt-dl-select-wrap">
                 <select id="dl_filter_model" class="hprt-dl-select" aria-label="Lọc theo sản phẩm">
-                    <option value="">Tất cả Sản phẩm</option>
+                    <option value=""><?php echo esc_html(hprt_t('dl.all_products', 'Tất cả Sản phẩm')); ?></option>
                     <?php foreach ($model_opts as $mk => $ml) : ?>
                         <option value="<?php echo esc_attr($mk); ?>"><?php echo esc_html($ml); ?></option>
                     <?php endforeach; ?>
@@ -89,7 +89,7 @@ asort($os_opts);
             </div>
             <div class="hprt-dl-select-wrap">
                 <select id="dl_filter_type" class="hprt-dl-select" aria-label="Lọc theo loại tài liệu">
-                    <option value="">Tất cả Loại</option>
+                    <option value=""><?php echo esc_html(hprt_t('dl.all_types', 'Tất cả Loại')); ?></option>
                     <?php foreach ($type_opts as $tk => $tl) : ?>
                         <option value="<?php echo esc_attr($tk); ?>"><?php echo esc_html($tl); ?></option>
                     <?php endforeach; ?>
@@ -97,7 +97,7 @@ asort($os_opts);
             </div>
             <div class="hprt-dl-select-wrap">
                 <select id="dl_filter_os" class="hprt-dl-select" aria-label="Lọc theo hệ điều hành">
-                    <option value="">Tất cả Hệ điều hành</option>
+                    <option value=""><?php echo esc_html(hprt_t('dl.all_os', 'Tất cả Hệ điều hành')); ?></option>
                     <?php foreach ($os_opts as $ok => $ol) : ?>
                         <option value="<?php echo esc_attr($ok); ?>"><?php echo esc_html($ol); ?></option>
                     <?php endforeach; ?>
@@ -109,11 +109,11 @@ asort($os_opts);
             <table class="hprt-dl-table" id="hprtDlTable">
                 <thead>
                     <tr>
-                        <th style="width:44%;">Sản phẩm / Tài liệu</th>
-                        <th style="width:14%;">Loại</th>
-                        <th style="width:14%;">Hệ điều hành</th>
-                        <th style="width:12%;">Phiên bản</th>
-                        <th style="width:16%;">Tải xuống</th>
+                        <th style="width:44%;"><?php echo esc_html(hprt_t('dl.col_product')); ?></th>
+                        <th style="width:14%;"><?php echo esc_html(hprt_t('dl.col_category')); ?></th>
+                        <th style="width:14%;"><?php echo esc_html(hprt_t('dl.col_os')); ?></th>
+                        <th style="width:12%;"><?php echo esc_html(hprt_t('dl.col_version')); ?></th>
+                        <th style="width:16%;"><?php echo esc_html(hprt_t('dl.col_action')); ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -137,7 +137,7 @@ asort($os_opts);
                                    data-post-id="<?php echo esc_attr((string) $item['post_id']); ?>"
                                    data-dl-type="<?php echo esc_attr($item['type']); ?>">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                    Tải xuống
+                                    <?php echo esc_html(hprt_t('dl.btn_download')); ?>
                                 </a>
                             </td>
                         </tr>
@@ -147,8 +147,8 @@ asort($os_opts);
         </div>
 
         <div id="hprtDlEmpty" class="hprt-pf-empty" style="display:none;margin-top:20px;">
-            <p>Không tìm thấy tài liệu phù hợp với bộ lọc đã chọn.</p>
-            <button type="button" class="uc-btn orange" id="hprtDlReset">Đặt lại bộ lọc</button>
+            <p><?php echo esc_html(hprt_t('dl.empty', 'Không tìm thấy tài liệu phù hợp với bộ lọc đã chọn.')); ?></p>
+            <button type="button" class="uc-btn orange" id="hprtDlReset"><?php echo esc_html(hprt_t('prod.reset_filter', 'Đặt lại bộ lọc')); ?></button>
         </div>
 
         <div class="hprt-dl-pagination" id="hprtDlPagination"></div>

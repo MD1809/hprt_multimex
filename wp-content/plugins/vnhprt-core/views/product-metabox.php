@@ -6,68 +6,69 @@ if (!defined('ABSPATH')) {
 $specs     = is_array($m['specs'] ?? null) ? $m['specs'] : [];
 $downloads = is_array($m['downloads'] ?? null) ? $m['downloads'] : [];
 $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
+$is_en     = (hprt_admin_lang() === 'en');
 ?>
 <div class="hprt-prod-sections">
 
     <div class="hprt-form-section">
-        <h3 class="hprt-section-title">1. Thông tin định danh &amp; Điểm nổi bật</h3>
+        <h3 class="hprt-section-title"><?php echo $is_en ? '1. Product Identity &amp; Highlights' : '1. Thông tin định danh &amp; Điểm nổi bật'; ?></h3>
         <div class="hprt-sec1-layout">
             <div class="hprt-sec1-fields">
                 <div class="hprt-mb-field" id="hprt-title-slot">
-                    <label for="title">Tên sản phẩm <span style="color:#dc2626;">*</span></label>
+                    <label for="title"><?php echo $is_en ? 'Product Name' : 'Tên sản phẩm'; ?> <span style="color:#dc2626;">*</span></label>
                 </div>
 
                 <div class="hprt-row-slug-model">
                     <div class="hprt-mb-field" id="hprt-slug-slot">
-                        <label for="post_name">Đường dẫn (Slug)</label>
+                        <label for="post_name"><?php echo $is_en ? 'URL Slug' : 'Đường dẫn (Slug)'; ?></label>
                     </div>
                     <div class="hprt-mb-field">
-                        <label for="hprt_model_code">Mã Model</label>
-                        <input type="text" id="hprt_model_code" name="hprt_model_code" value="<?php echo esc_attr($m['model_code']); ?>" placeholder="Ví dụ: TP80K, N41...">
+                        <label for="hprt_model_code"><?php echo esc_html(hprt_admin_t('prod.model_code')); ?></label>
+                        <input type="text" id="hprt_model_code" name="hprt_model_code" value="<?php echo esc_attr($m['model_code']); ?>" placeholder="<?php echo $is_en ? 'e.g. TP80K, N41...' : 'Ví dụ: TP80K, N41...'; ?>">
                     </div>
                 </div>
 
                 <div class="hprt-mb-field">
-                    <label for="hprt_tagline">Mô tả ngắn chuẩn tiếng Việt</label>
-                    <input type="text" id="hprt_tagline" name="hprt_tagline" value="<?php echo esc_attr($m['short_tagline']); ?>" placeholder="Ví dụ: Máy in hóa đơn nhiệt tốc độ cao 80mm">
+                    <label for="hprt_tagline"><?php echo esc_html(hprt_admin_t('prod.tagline')); ?></label>
+                    <input type="text" id="hprt_tagline" name="hprt_tagline" value="<?php echo esc_attr($m['short_tagline']); ?>" placeholder="<?php echo $is_en ? 'e.g. High-speed 80mm thermal receipt printer' : 'Ví dụ: Máy in hóa đơn nhiệt tốc độ cao 80mm'; ?>">
                 </div>
 
                 <div class="hprt-row-meta3">
                     <div class="hprt-mb-field">
-                        <label for="hprt_badge">Nhãn nổi bật</label>
+                        <label for="hprt_badge"><?php echo esc_html(hprt_admin_t('prod.badge')); ?></label>
                         <select id="hprt_badge" name="hprt_badge">
-                            <option value="">Không có</option>
-                            <option value="Nổi bật" <?php selected($m['badge'], 'Nổi bật'); ?>>Nổi bật</option>
-                            <option value="Mới" <?php selected($m['badge'], 'Mới'); ?>>Mới</option>
-                            <option value="Bán chạy" <?php selected($m['badge'], 'Bán chạy'); ?>>Bán chạy</option>
+                            <option value=""><?php echo $is_en ? 'None' : 'Không có'; ?></option>
+                            <option value="Nổi bật" <?php selected($m['badge'], 'Nổi bật'); ?>><?php echo $is_en ? 'Featured' : 'Nổi bật'; ?></option>
+                            <option value="Mới" <?php selected($m['badge'], 'Mới'); ?>><?php echo $is_en ? 'New' : 'Mới'; ?></option>
+                            <option value="Bán chạy" <?php selected($m['badge'], 'Bán chạy'); ?>><?php echo $is_en ? 'Best Seller' : 'Bán chạy'; ?></option>
                         </select>
                     </div>
                     <div class="hprt-mb-field">
-                        <label for="hprt_warranty_months">Bảo hành tại Multimex (tháng)</label>
+                        <label for="hprt_warranty_months"><?php echo $is_en ? 'Multimex Warranty (months)' : 'Bảo hành tại Multimex (tháng)'; ?></label>
                         <input type="number" id="hprt_warranty_months" name="hprt_warranty_months" value="<?php echo esc_attr((string) $m['warranty_months']); ?>" min="0" max="60">
                     </div>
                     <div class="hprt-mb-field">
-                        <label for="hprt_multimex_url">Liên kết tham chiếu Multimex</label>
+                        <label for="hprt_multimex_url"><?php echo $is_en ? 'Multimex Reference URL' : 'Liên kết tham chiếu Multimex'; ?></label>
                         <input type="url" id="hprt_multimex_url" name="hprt_multimex_url" value="<?php echo esc_attr($m['multimex_url']); ?>" placeholder="https://multimex.com.vn/...">
                     </div>
                 </div>
 
                 <div class="hprt-mb-field">
-                    <label for="hprt_highlights">Điểm nổi bật</label>
-                    <textarea id="hprt_highlights" name="hprt_highlights" rows="4" placeholder="Nhập từng ưu điểm, mỗi dòng 1 ý..."><?php echo esc_textarea(implode("\n", $m['highlights'])); ?></textarea>
+                    <label for="hprt_highlights"><?php echo esc_html(hprt_admin_t('prod.highlights')); ?></label>
+                    <textarea id="hprt_highlights" name="hprt_highlights" rows="4" placeholder="<?php echo $is_en ? 'Enter one highlight per line...' : 'Nhập từng ưu điểm, mỗi dòng 1 ý...'; ?>"><?php echo esc_textarea(implode("\n", $m['highlights'])); ?></textarea>
                 </div>
 
                 <div class="hprt-mb-field hprt-mb-checkbox">
                     <label>
                         <input type="checkbox" name="hprt_featured" value="1" <?php checked($m['is_featured']); ?>>
-                        Hiển thị ở mục Sản phẩm nổi bật Trang chủ
+                        <?php echo $is_en ? 'Show in Homepage Featured Products' : 'Hiển thị ở mục Sản phẩm nổi bật Trang chủ'; ?>
                     </label>
                 </div>
             </div>
 
             <div class="hprt-sec1-thumb">
                 <div class="hprt-mb-field" id="hprt-featured-img-slot">
-                    <label>Ảnh đại diện chính</label>
+                    <label><?php echo $is_en ? 'Main Featured Image' : 'Ảnh đại diện chính'; ?></label>
                 </div>
             </div>
         </div>
@@ -75,8 +76,8 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
 
     <div class="hprt-form-section">
         <div class="hprt-section-head">
-            <h3 class="hprt-section-title">2. Thư viện ảnh sản phẩm</h3>
-            <button type="button" class="button hprt-btn-pick-gallery">+ Chọn ảnh thư viện</button>
+            <h3 class="hprt-section-title"><?php echo $is_en ? '2. Product Image Gallery' : '2. Thư viện ảnh sản phẩm'; ?></h3>
+            <button type="button" class="button hprt-btn-pick-gallery">+ <?php echo $is_en ? 'Select Gallery Images' : 'Chọn ảnh thư viện'; ?></button>
         </div>
         <input type="hidden" id="hprt_gallery_ids" name="hprt_gallery_ids" value="<?php echo esc_attr(implode(',', $gal_ids)); ?>">
         <div class="hprt-gallery-preview" id="hprt_gallery_preview">
@@ -96,8 +97,8 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
 
     <div class="hprt-form-section">
         <div class="hprt-section-head">
-            <h3 class="hprt-section-title">3. Bảng thông số kỹ thuật</h3>
-            <button type="button" class="button hprt-btn-add-spec">+ Thêm thông số</button>
+            <h3 class="hprt-section-title"><?php echo $is_en ? '3. Technical Specifications' : '3. Bảng thông số kỹ thuật'; ?></h3>
+            <button type="button" class="button hprt-btn-add-spec">+ <?php echo $is_en ? 'Add Spec' : 'Thêm thông số'; ?></button>
         </div>
         <?php
         $flat_specs = [];
@@ -123,27 +124,27 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
         <table class="hprt-repeat-table" id="hprt_specs_table">
             <thead>
                 <tr>
-                    <th style="width:24%;">Nhóm thông số</th>
-                    <th style="width:28%;">Tên thông số</th>
-                    <th>Giá trị</th>
+                    <th style="width:24%;"><?php echo $is_en ? 'Spec Group' : 'Nhóm thông số'; ?></th>
+                    <th style="width:28%;"><?php echo $is_en ? 'Spec Name' : 'Tên thông số'; ?></th>
+                    <th><?php echo $is_en ? 'Value' : 'Giá trị'; ?></th>
                     <th style="width:52px;"></th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($flat_specs)) : ?>
                     <tr>
-                        <td><input type="text" name="hprt_spec_groups[]" placeholder="Ví dụ: In ấn"></td>
-                        <td><input type="text" name="hprt_spec_keys[]" placeholder="Ví dụ: Độ phân giải"></td>
-                        <td><input type="text" name="hprt_spec_vals[]" placeholder="Ví dụ: 203 dpi"></td>
-                        <td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>
+                        <td><input type="text" name="hprt_spec_groups[]" placeholder="<?php echo $is_en ? 'e.g. Printing' : 'Ví dụ: In ấn'; ?>"></td>
+                        <td><input type="text" name="hprt_spec_keys[]" placeholder="<?php echo $is_en ? 'e.g. Resolution' : 'Ví dụ: Độ phân giải'; ?>"></td>
+                        <td><input type="text" name="hprt_spec_vals[]" placeholder="<?php echo $is_en ? 'e.g. 203 dpi' : 'Ví dụ: 203 dpi'; ?>"></td>
+                        <td><button type="button" class="hprt-row-remove" title="<?php echo $is_en ? 'Remove row' : 'Xóa dòng'; ?>">&times;</button></td>
                     </tr>
                 <?php else : ?>
                     <?php foreach ($flat_specs as $fs) : ?>
                         <tr>
-                            <td><input type="text" name="hprt_spec_groups[]" value="<?php echo esc_attr($fs['group']); ?>" placeholder="Nhóm (vd: In ấn)"></td>
-                            <td><input type="text" name="hprt_spec_keys[]" value="<?php echo esc_attr($fs['label']); ?>" placeholder="Tên thông số"></td>
-                            <td><input type="text" name="hprt_spec_vals[]" value="<?php echo esc_attr($fs['value']); ?>" placeholder="Giá trị"></td>
-                            <td><button type="button" class="hprt-row-remove" title="Xóa dòng">&times;</button></td>
+                            <td><input type="text" name="hprt_spec_groups[]" value="<?php echo esc_attr($fs['group']); ?>" placeholder="<?php echo $is_en ? 'Group (e.g. Printing)' : 'Nhóm (vd: In ấn)'; ?>"></td>
+                            <td><input type="text" name="hprt_spec_keys[]" value="<?php echo esc_attr($fs['label']); ?>" placeholder="<?php echo $is_en ? 'Spec name' : 'Tên thông số'; ?>"></td>
+                            <td><input type="text" name="hprt_spec_vals[]" value="<?php echo esc_attr($fs['value']); ?>" placeholder="<?php echo $is_en ? 'Value' : 'Giá trị'; ?>"></td>
+                            <td><button type="button" class="hprt-row-remove" title="<?php echo $is_en ? 'Remove row' : 'Xóa dòng'; ?>">&times;</button></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>
@@ -153,8 +154,8 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
 
     <div class="hprt-form-section">
         <div class="hprt-section-head">
-            <h3 class="hprt-section-title">4. Tài liệu &amp; Driver tải về</h3>
-            <button type="button" class="button hprt-btn-add-dl">+ Thêm tài liệu</button>
+            <h3 class="hprt-section-title"><?php echo $is_en ? '4. Downloads &amp; Drivers' : '4. Tài liệu &amp; Driver tải về'; ?></h3>
+            <button type="button" class="button hprt-btn-add-dl">+ <?php echo $is_en ? 'Add Document' : 'Thêm tài liệu'; ?></button>
         </div>
         <?php
         $dl_type_options = [
@@ -179,11 +180,11 @@ $gal_ids   = is_array($m['gallery_ids'] ?? null) ? $m['gallery_ids'] : [];
         <table class="hprt-repeat-table" id="hprt_downloads_table">
             <thead>
                 <tr>
-                    <th style="width:22%;">Tên tài liệu (tùy chọn)</th>
-                    <th style="width:16%;">Loại</th>
-                    <th style="width:14%;">Hệ điều hành</th>
-                    <th style="width:14%;">Phiên bản</th>
-                    <th>Đường dẫn tải (URL)</th>
+                    <th style="width:22%;"><?php echo $is_en ? 'Document Name (optional)' : 'Tên tài liệu (tùy chọn)'; ?></th>
+                    <th style="width:16%;"><?php echo $is_en ? 'Type' : 'Loại'; ?></th>
+                    <th style="width:14%;"><?php echo $is_en ? 'OS' : 'Hệ điều hành'; ?></th>
+                    <th style="width:14%;"><?php echo $is_en ? 'Version' : 'Phiên bản'; ?></th>
+                    <th><?php echo $is_en ? 'Download URL' : 'Đường dẫn tải (URL)'; ?></th>
                     <th style="width:52px;"></th>
                 </tr>
             </thead>

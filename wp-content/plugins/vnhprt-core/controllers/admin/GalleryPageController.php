@@ -69,8 +69,8 @@ function hprt_vn_get_gallery_videos(): array {
 
 add_action('admin_menu', function (): void {
     add_menu_page(
-        'Quản lý Thư viện ảnh & Video',
-        'Ảnh & Video',
+        hprt_admin_t('gal.title'),
+        hprt_admin_t('menu.gallery'),
         'edit_posts',
         'hprt-gallery',
         'hprt_vn_render_gallery_admin_page',

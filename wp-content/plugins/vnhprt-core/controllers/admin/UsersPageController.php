@@ -12,13 +12,14 @@ remove_action('admin_color_scheme_picker', 'admin_color_scheme_picker');
 add_action('admin_notices', function (): void {
     global $pagenow;
     if (in_array($pagenow, ['user-new.php', 'user-edit.php', 'profile.php'], true)) {
-        echo '<div class="hprt-back-bar"><a href="' . esc_url(admin_url('users.php')) . '" class="hprt-back-link">&larr; Quay lại danh sách thành viên</a></div>';
+        echo '<div class="hprt-back-bar"><a href="' . esc_url(admin_url('users.php')) . '" class="hprt-back-link">&larr; ' . esc_html(hprt_admin_lang() === 'en' ? 'Back to Users' : 'Quay lại danh sách thành viên') . '</a></div>';
     }
     if ($pagenow === 'users.php' && !empty($_GET['hprt_user_notice'])) {
+        $is_en = (hprt_admin_lang() === 'en');
         $msgs = [
-            'trashed'  => 'Đã chuyển thành viên vào thùng rác.',
-            'restored' => 'Đã khôi phục thành viên.',
-            'deleted'  => 'Đã xóa vĩnh viễn thành viên.',
+            'trashed'  => $is_en ? 'User moved to trash.' : 'Đã chuyển thành viên vào thùng rác.',
+            'restored' => $is_en ? 'User restored.' : 'Đã khôi phục thành viên.',
+            'deleted'  => $is_en ? 'User permanently deleted.' : 'Đã xóa vĩnh viễn thành viên.',
         ];
         $key = sanitize_key((string) $_GET['hprt_user_notice']);
         if (isset($msgs[$key])) {
@@ -68,9 +69,10 @@ add_filter('views_users', function (array $views): array {
         $views['all'] = str_replace('class="current"', '', $views['all']);
     }
     $views['hprt_trash'] = sprintf(
-        '<a href="%s" class="%s">Thùng rác <span class="count">(%d)</span></a>',
+        '<a href="%s" class="%s">%s <span class="count">(%d)</span></a>',
         esc_url(admin_url('users.php?hprt_trash=1')),
         $is_trash ? 'current' : '',
+        esc_html(hprt_admin_lang() === 'en' ? 'Trash' : 'Thùng rác'),
         $trashed_count
     );
     return $views;

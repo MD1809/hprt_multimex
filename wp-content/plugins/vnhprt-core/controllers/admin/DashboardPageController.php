@@ -17,7 +17,7 @@ add_action('wp_dashboard_setup', function (): void {
 
     wp_add_dashboard_widget(
         'hprt_vn_overview_widget',
-        'Tổng quan hệ thống VNHPRT',
+        hprt_admin_t('topbar.title'),
         'hprt_vn_render_overview_widget'
     );
 });

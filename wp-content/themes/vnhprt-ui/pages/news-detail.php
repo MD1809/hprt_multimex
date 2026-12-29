@@ -24,7 +24,7 @@ while (have_posts()) : the_post();
                     <?php if (!empty($cat_links)) : ?>
                         <?php echo implode(' ', $cat_links); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     <?php endif; ?>
-                    <span style="color:#888;font-size:13px;">Ngày đăng: <?php echo esc_html(get_the_date('d/m/Y')); ?></span>
+                    <span style="color:#888;font-size:13px;"><?php echo esc_html(hprt_t('common.published_at')); ?>: <?php echo esc_html(get_the_date('d/m/Y')); ?></span>
                 </div>
                 <h1 style="font-size:28px;color:#222;margin:12px 0 20px;line-height:1.35;"><?php the_title(); ?></h1>
                 <?php if ($thumb_url) : ?>
@@ -37,7 +37,7 @@ while (have_posts()) : the_post();
                 </div>
 
                 <div style="margin-top:36px;padding-top:24px;border-top:1px solid #eee;">
-                    <a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>" class="hprt-btn-outline">&larr; Quay lại Tin tức &amp; Sự kiện</a>
+                    <a href="<?php echo esc_url(hprt_url('/tin-tuc/')); ?>" class="hprt-btn-outline">&larr; <?php echo esc_html(hprt_t('news.back')); ?></a>
                 </div>
             </div>
         </div>
@@ -72,7 +72,7 @@ while (have_posts()) : the_post();
         ?>
             <div class="row" style="margin-top:48px;">
                 <div class="col-24" style="max-width:920px;margin:0 auto;">
-                    <h3 style="font-size:20px;font-weight:700;color:#222;margin-bottom:20px;">Bài viết liên quan</h3>
+                    <h3 style="font-size:20px;font-weight:700;color:#222;margin-bottom:20px;"><?php echo esc_html(hprt_t('news.related')); ?></h3>
                     <div class="row">
                         <?php while ($related->have_posts()) : $related->the_post();
                             $r_img = get_the_post_thumbnail_url(get_the_ID(), 'medium_large') ?: $fallback_imgs[$r_idx % 3];

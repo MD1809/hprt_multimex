@@ -6,8 +6,33 @@ $sys_settings = function_exists('hprt_vn_get_system_settings') ? hprt_vn_get_sys
 $logo_url     = trim((string) ($sys_settings['logo_url'] ?? ''));
 $site_name    = !empty($sys_settings['site_title']) ? $sys_settings['site_title'] : 'HPRT Việt Nam';
 $lang_enabled = ($sys_settings['lang_enabled'] ?? '1') === '1';
-$lang_label   = !empty($sys_settings['lang_label']) ? $sys_settings['lang_label'] : 'Tiếng Việt';
-$lang_items   = is_array($sys_settings['lang_items'] ?? null) ? $sys_settings['lang_items'] : [];
+
+$pll_langs = function_exists('pll_the_languages') ? pll_the_languages(['raw' => 1]) : [];
+$hidden_langs = get_option('hprt_vn_lang_hidden', []);
+if (!is_array($hidden_langs)) {
+    $hidden_langs = [];
+}
+$cur_lang_code = hprt_lang();
+$lang_label = $cur_lang_code === 'en' ? 'English' : 'Tiếng Việt';
+$lang_links = [];
+if (!empty($pll_langs) && is_array($pll_langs)) {
+    foreach ($pll_langs as $pl) {
+        $pl_slug = (string) ($pl['slug'] ?? '');
+        if (in_array($pl_slug, $hidden_langs, true) && empty($pl['current_lang'])) {
+            continue;
+        }
+        $lang_links[] = [
+            'label'  => (string) ($pl['name'] ?? ''),
+            'url'    => (string) ($pl['url'] ?? home_url('/')),
+            'active' => !empty($pl['current_lang']),
+        ];
+        if (!empty($pl['current_lang'])) {
+            $lang_label = (string) ($pl['name'] ?? $lang_label);
+        }
+    }
+} else {
+    $lang_links[] = ['label' => 'Tiếng Việt', 'url' => home_url('/'), 'active' => true];
+}
 $solutions = get_posts(['post_type' => 'hprt_solution', 'posts_per_page' => 6]);
 $is_home = is_front_page();
 $is_prod = is_post_type_archive('hprt_product') || is_tax('hprt_category') || is_singular('hprt_product');
@@ -39,85 +64,85 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
             <nav class="hprt-nav-main">
                 <ul class="hprt-nav-list">
                     <li class="hprt-nav-item">
-                        <a href="<?php echo esc_url(home_url('/')); ?>" class="hprt-nav-link <?php echo $is_home ? 'active' : ''; ?>">Trang chủ</a>
+                        <a href="<?php echo esc_url(hprt_url('/')); ?>" class="hprt-nav-link <?php echo $is_home ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.home')); ?></a>
                     </li>
 
                     <li class="hprt-nav-item has-hprt-nav-dropdown">
-                        <a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="hprt-nav-link <?php echo $is_prod ? 'active' : ''; ?>">Sản phẩm</a>
+                        <a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="hprt-nav-link <?php echo $is_prod ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.products')); ?></a>
                         <div class="hprt-nav-dropdown hprt-nav-mega-menu">
                             <div class="hprt-nav-mega-grid">
                                 <div class="hprt-nav-mega-col">
-                                    <h3>Máy in</h3>
+                                    <h3><?php echo esc_html(hprt_t('nav.printers')); ?></h3>
                                     <ul>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-hoa-don-pos/')); ?>">Máy in hóa đơn POS</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>">Máy in mã vạch / nhãn</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-di-dong/')); ?>">Máy in di động</a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-hoa-don-pos/')); ?>"><?php echo esc_html(hprt_t('cat.pos')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>"><?php echo esc_html(hprt_t('cat.label')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-di-dong/')); ?>"><?php echo esc_html(hprt_t('cat.mobile')); ?></a></li>
                                     </ul>
                                     <div class="hprt-nav-mega-col" style="padding-top:10px;">
-                                        <h3>Máy in công nghiệp</h3>
+                                        <h3><?php echo esc_html(hprt_t('nav.industrial_printers')); ?></h3>
                                         <ul>
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-det-ky-thuat-so/')); ?>">Máy in dệt kỹ thuật số</a></li>
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>">Máy in 3D công nghiệp / thương mại</a></li>
-                                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-truyen-nhiet-tto/')); ?>">Máy in TTO</a></li>
+                                            <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-det-ky-thuat-so/')); ?>"><?php echo esc_html(hprt_t('cat.textile')); ?></a></li>
+                                            <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>"><?php echo esc_html(hprt_t('cat.3d')); ?></a></li>
+                                            <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-truyen-nhiet-tto/')); ?>"><?php echo esc_html(hprt_t('cat.tto')); ?></a></li>
                                         </ul>
                                     </div>
                                 </div>
 
                                 <div class="hprt-nav-mega-col">
-                                    <h3>Điện tử tiêu dùng</h3>
+                                    <h3><?php echo esc_html(hprt_t('nav.consumer_elec')); ?></h3>
                                     <ul>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>">Máy ảnh lấy liền</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>">Máy in ảnh mini</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>">Máy in A4 di động</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>">Máy in nhãn bỏ túi</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>">Máy in 3D FDM</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>">Máy in đơn vận chuyển</a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('cat.instant_cam')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('cat.photo_printer')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('cat.portable_a4')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('cat.pocket_label')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>"><?php echo esc_html(hprt_t('cat.fdm_3d')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>"><?php echo esc_html(hprt_t('cat.shipping_label')); ?></a></li>
                                     </ul>
                                 </div>
 
                                 <div class="hprt-nav-mega-col">
-                                    <h3>Thiết bị thương mại</h3>
+                                    <h3><?php echo esc_html(hprt_t('nav.commercial_equip')); ?></h3>
                                     <ul>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>">Cân điện tử thương mại</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>">Máy cân và đóng gói</a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>"><?php echo esc_html(hprt_t('cat.scale')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>"><?php echo esc_html(hprt_t('cat.weigh_pack')); ?></a></li>
                                     </ul>
-                                    <h3 class="mt-4">Máy quét &amp; Đọc</h3>
+                                    <h3 class="mt-4"><?php echo esc_html(hprt_t('nav.scanners_pda')); ?></h3>
                                     <ul>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/may-quet-ma-vach/')); ?>">Máy quét mã vạch</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-kiem-kho-pda/')); ?>">Thiết bị PDA &amp; RFID</a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-quet-ma-vach/')); ?>"><?php echo esc_html(hprt_t('cat.scanner')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-kiem-kho-pda/')); ?>"><?php echo esc_html(hprt_t('cat.pda')); ?></a></li>
                                     </ul>
                                 </div>
 
                                 <div class="hprt-nav-mega-col">
-                                    <h3>Phân phối tại Việt Nam</h3>
+                                    <h3><?php echo esc_html(hprt_t('nav.products')); ?></h3>
                                     <ul>
-                                        <li><a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>">Tất cả sản phẩm (<?php echo (int) wp_count_posts('hprt_product')->publish; ?>)</a></li>
-                                        <li><a href="<?php echo esc_url(home_url('/lien-he/#bao-gia')); ?>">Tư vấn &amp; Báo giá Multimex</a></li>
+                                        <li><a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>"><?php echo esc_html(hprt_t('nav.all_products')); ?> (<?php echo (int) wp_count_posts('hprt_product')->publish; ?>)</a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/lien-he/')); ?>"><?php echo esc_html(hprt_t('prod.request_quote')); ?></a></li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
                     </li>
 
-                    <li class="hprt-nav-item"><a href="<?php echo esc_url(home_url('/thuong-hieu/')); ?>" class="hprt-nav-link <?php echo is_page('thuong-hieu') ? 'active' : ''; ?>">Thương hiệu</a></li>
+                    <li class="hprt-nav-item"><a href="<?php echo esc_url(hprt_url('/thuong-hieu/')); ?>" class="hprt-nav-link <?php echo is_page(['thuong-hieu', 'brands']) ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.brands')); ?></a></li>
 
                     <li class="hprt-nav-item has-hprt-nav-dropdown">
-                        <a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>" class="hprt-nav-link <?php echo is_page('ho-tro-tai-ve') ? 'active' : ''; ?>">Tải về</a>
+                        <a href="<?php echo esc_url(hprt_url('/ho-tro-tai-ve/')); ?>" class="hprt-nav-link <?php echo is_page(['ho-tro-tai-ve', 'downloads']) ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.downloads')); ?></a>
                         <ul class="hprt-nav-dropdown hprt-nav-simple-hprt-nav-dropdown">
-                            <li><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>">Tải về</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/tai-ung-dung/')); ?>">Tải ứng dụng</a></li>
-                            <li><a href="http://herelinkdownload.hprt.com.cn/?lang=en-US#/" target="_blank" rel="noopener">Phần mềm Herelink</a></li>
-                            <li><a href="https://www.hprt.com/LabelDesigner-Detail" target="_blank" rel="noopener">Phần mềm thiết kế tem nhãn</a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/ho-tro-tai-ve/')); ?>"><?php echo esc_html(hprt_t('nav.downloads')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/tai-ung-dung/')); ?>"><?php echo esc_html(hprt_t('nav.app_downloads')); ?></a></li>
+                            <li><a href="http://herelinkdownload.hprt.com.cn/?lang=en-US#/" target="_blank" rel="noopener">Herelink</a></li>
+                            <li><a href="https://www.hprt.com/LabelDesigner-Detail" target="_blank" rel="noopener"><?php echo esc_html(hprt_t('nav.label_designer')); ?></a></li>
                         </ul>
                     </li>
 
                     <li class="hprt-nav-item has-hprt-nav-dropdown">
-                        <a href="<?php echo esc_url(home_url('/giai-phap/')); ?>" class="hprt-nav-link <?php echo $is_sol ? 'active' : ''; ?>">Giải pháp</a>
+                        <a href="<?php echo esc_url(get_post_type_archive_link('hprt_solution')); ?>" class="hprt-nav-link <?php echo $is_sol ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.solutions')); ?></a>
                         <div class="hprt-nav-dropdown hprt-nav-mega-menu hprt-nav-solutions-menu">
                             <div class="hprt-nav-solutions-layout">
                                 <div class="hprt-nav-solutions-sidebar">
-                                    <div class="hprt-nav-sol-tab active" data-target="sol-industry">Theo ngành nghề</div>
-                                    <div class="hprt-nav-sol-tab" data-target="sol-application">Theo dòng thiết bị</div>
+                                    <div class="hprt-nav-sol-tab active" data-target="sol-industry"><?php echo esc_html(hprt_t('nav.by_industry')); ?></div>
+                                    <div class="hprt-nav-sol-tab" data-target="sol-application"><?php echo esc_html(hprt_t('nav.by_device')); ?></div>
                                 </div>
                                 <div class="hprt-nav-sol-content">
                                     <div id="sol-industry" class="hprt-nav-sol-panel active">
@@ -125,7 +150,6 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                                             <?php foreach ($solutions as $sol) : ?>
                                                 <li><a href="<?php echo esc_url(get_permalink($sol->ID)); ?>"><?php echo esc_html($sol->post_title); ?></a></li>
                                             <?php endforeach; ?>
-                                            <li><a href="<?php echo esc_url(home_url('/lien-he/')); ?>">Giải pháp tích hợp Multimex</a></li>
                                         </ul>
                                     </div>
                                     <div id="sol-application" class="hprt-nav-sol-panel">
@@ -148,19 +172,19 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                     </li>
 
                     <li class="hprt-nav-item">
-                        <a href="<?php echo esc_url(home_url('/lien-he/')); ?>" class="hprt-nav-link <?php echo is_page('lien-he') ? 'active' : ''; ?>">Liên hệ</a>
+                        <a href="<?php echo esc_url(hprt_url('/lien-he/')); ?>" class="hprt-nav-link <?php echo is_page(['lien-he', 'contact']) ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.contact')); ?></a>
                     </li>
 
                     <li class="hprt-nav-item has-hprt-nav-dropdown">
-                        <a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>" class="hprt-nav-link <?php echo (is_page(['gioi-thieu', 'thu-vien']) || is_home() || is_category() || is_singular('post')) ? 'active' : ''; ?>">Giới thiệu</a>
+                        <a href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>" class="hprt-nav-link <?php echo (is_page(['gioi-thieu', 'about', 'thu-vien', 'gallery']) || is_home() || is_category() || is_singular('post')) ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.about')); ?></a>
                         <ul class="hprt-nav-dropdown hprt-nav-simple-hprt-nav-dropdown">
-                            <li><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>">Về chúng tôi</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức &amp; Sự kiện</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/category/blog-huong-dan/')); ?>">Blog &amp; Hướng dẫn</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/category/bai-viet-noi-bat/')); ?>">Bài viết nổi bật</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/thu-vien/')); ?>">Thư viện ảnh &amp; Video</a></li>
-                            <li><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener">Video</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/chinh-sach/chinh-sach-an-toan-san-pham/')); ?>">Hỗ trợ</a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>"><?php echo esc_html(hprt_t('nav.about_us')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/tin-tuc/')); ?>"><?php echo esc_html(hprt_t('nav.news_events')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/category/blog-huong-dan/')); ?>"><?php echo esc_html(hprt_t('nav.blog_guides')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/category/bai-viet-noi-bat/')); ?>"><?php echo esc_html(hprt_t('nav.featured_articles')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/thu-vien/')); ?>"><?php echo esc_html(hprt_t('nav.gallery')); ?></a></li>
+                            <li><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener"><?php echo esc_html(hprt_t('nav.video')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/chinh-sach/chinh-sach-an-toan-san-pham/')); ?>"><?php echo esc_html(hprt_t('nav.support')); ?></a></li>
                         </ul>
                     </li>
                 </ul>
@@ -175,7 +199,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                 </button>
                 <?php if ($lang_enabled) : ?>
                 <div class="hprt-nav-lang-selector">
-                    <button class="hprt-nav-lang-btn">
+                    <button class="hprt-nav-lang-btn notranslate">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"></circle>
                             <line x1="2" y1="12" x2="22" y2="12"></line>
@@ -198,7 +222,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <input type="text" class="hprt-nav-search-input" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="Tìm kiếm sản phẩm, model hoặc tài liệu...">
+                    <input type="text" class="hprt-nav-search-input" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="<?php echo esc_attr(hprt_t('nav.search_placeholder')); ?>">
                     <button class="hprt-nav-search-close" aria-label="Close Search">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -215,14 +239,14 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
         <div class="hprt-nav-hprt-nav-lang-modal-wrap">
             <div class="hprt-nav-hprt-nav-lang-modal-content">
                 <div class="hprt-nav-modal-header">
-                    <h2>Chọn ngôn ngữ</h2>
+                    <h2><?php echo esc_html(hprt_t('nav.select_lang')); ?></h2>
                     <div class="hprt-nav-modal-search-container">
                         <div class="hprt-nav-modal-search-wrap">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hprt-nav-search-icon">
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                             </svg>
-                            <input type="text" placeholder="Tìm ngôn ngữ" class="hprt-nav-lang-input">
+                            <input type="text" placeholder="<?php echo esc_attr(hprt_t('nav.search_lang_ph')); ?>" class="hprt-nav-lang-input">
                         </div>
                     </div>
                     <button class="hprt-nav-close-modal" aria-label="Close">
@@ -233,18 +257,9 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                     </button>
                 </div>
                 <div class="hprt-nav-lang-grid">
-                    <?php if (!empty($lang_items)) : ?>
-                        <?php foreach ($lang_items as $li) :
-                            $l_lbl = (string) ($li['label'] ?? '');
-                            $l_url = (string) ($li['url'] ?? home_url('/'));
-                            $is_act = ($li['active'] ?? '') === '1';
-                            if ($l_lbl === '') continue;
-                        ?>
-                            <a href="<?php echo esc_url($l_url); ?>" class="hprt-nav-lang-option <?php echo $is_act ? 'active' : ''; ?>"><?php echo esc_html($l_lbl); ?></a>
-                        <?php endforeach; ?>
-                    <?php else : ?>
-                        <a href="<?php echo esc_url(home_url('/')); ?>" class="hprt-nav-lang-option active"><?php echo esc_html($lang_label); ?></a>
-                    <?php endif; ?>
+                    <?php foreach ($lang_links as $ll) : ?>
+                        <a href="<?php echo esc_url($ll['url']); ?>" class="hprt-nav-lang-option <?php echo !empty($ll['active']) ? 'active' : ''; ?>"><?php echo esc_html($ll['label']); ?></a>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </div>
@@ -335,16 +350,19 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                 <button class="hprt-nav-mob-search-btn">Tìm</button>
             </div>
             <ul class="hprt-nav-accordion">
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/')); ?>" class="hprt-nav-drawer-link">Trang chủ</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="hprt-nav-drawer-link">Tất cả sản phẩm</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/thuong-hieu/')); ?>" class="hprt-nav-drawer-link">Thương hiệu</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/giai-phap/')); ?>" class="hprt-nav-drawer-link">Giải pháp</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/ho-tro-tai-ve/')); ?>" class="hprt-nav-drawer-link">Tải về &amp; Driver</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>" class="hprt-nav-drawer-link">Tin tức &amp; Sự kiện</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>" class="hprt-nav-drawer-link">Về chúng tôi</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/thu-vien/')); ?>" class="hprt-nav-drawer-link">Thư viện ảnh &amp; Video</a></li>
-                <li class="hprt-nav-acc-item"><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener" class="hprt-nav-drawer-link">Video</a></li>
-                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(home_url('/lien-he/')); ?>" class="hprt-nav-drawer-link">Liên hệ</a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(hprt_url('/')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.home')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.all_products')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(hprt_url('/thuong-hieu/')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.brands')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(get_post_type_archive_link('hprt_solution')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.solutions')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(hprt_url('/ho-tro-tai-ve/')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.downloads')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(hprt_url('/tin-tuc/')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.news_events')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.about_us')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(hprt_url('/thu-vien/')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.gallery')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.video')); ?></a></li>
+                <li class="hprt-nav-acc-item"><a href="<?php echo esc_url(hprt_url('/lien-he/')); ?>" class="hprt-nav-drawer-link"><?php echo esc_html(hprt_t('nav.contact')); ?></a></li>
+                <?php if ($lang_enabled) : ?>
+                <li class="hprt-nav-acc-item"><a href="javascript:void(0)" class="hprt-nav-drawer-link hprt-nav-mob-lang-trigger"><?php echo esc_html(hprt_t('nav.lang_prefix')); ?>: <?php echo esc_html($lang_label); ?></a></li>
+                <?php endif; ?>
             </ul>
         </div>
     </div>

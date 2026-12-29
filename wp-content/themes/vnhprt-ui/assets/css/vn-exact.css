@@ -1595,3 +1595,45 @@ body:not(.home) .uc-productDetail-1-filter .crumbs {
         grid-template-columns: 1fr;
     }
 }
+
+/* Language Modal matching HPRT reference */
+.hprt-nav-lang-modal .hprt-nav-modal-header {
+    margin-bottom: 22px;
+}
+.hprt-nav-lang-modal .hprt-nav-modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+.hprt-nav-lang-modal .hprt-nav-lang-input {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    height: 40px;
+    font-size: 14px;
+}
+.hprt-nav-lang-modal .hprt-nav-lang-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 11px 10px;
+    font-size: 14px;
+    color: #374151;
+}
+.hprt-nav-lang-modal .hprt-nav-lang-option:hover {
+    border-color: #f36f2f;
+    color: #f36f2f;
+    background: #fff;
+}
+.hprt-nav-lang-modal .hprt-nav-lang-option.active {
+    background: #fff;
+    color: #f36f2f;
+    border-color: #f36f2f;
+    font-weight: 500;
+    box-shadow: none;
+}
+

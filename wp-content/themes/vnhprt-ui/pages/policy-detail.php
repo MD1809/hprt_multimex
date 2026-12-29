@@ -10,7 +10,7 @@ while (have_posts()) : the_post();
             <header class="hprt-legal-header">
                 <h1><?php the_title(); ?></h1>
                 <p class="hprt-legal-meta">
-                    Cập nhật lần cuối: <?php echo esc_html(get_the_modified_date('d/m/Y')); ?> &bull;
+                    <?php echo esc_html(hprt_t('common.updated_at')); ?>: <?php echo esc_html(get_the_modified_date('d/m/Y')); ?> &bull;
                     <strong>HPRT Việt Nam (Multimex Việt Nam)</strong>
                 </p>
             </header>

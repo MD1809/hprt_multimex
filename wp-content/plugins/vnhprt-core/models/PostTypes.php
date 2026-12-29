@@ -9,14 +9,14 @@ function hprt_vn_register_post_types(): void {
 
     register_taxonomy('hprt_category', ['hprt_product'], [
         'labels' => [
-            'name'          => 'Danh mục sản phẩm',
-            'singular_name' => 'Danh mục',
-            'search_items'  => 'Tìm danh mục',
-            'all_items'     => 'Tất cả danh mục',
-            'edit_item'     => 'Sửa danh mục',
-            'update_item'   => 'Cập nhật danh mục',
-            'add_new_item'  => 'Thêm danh mục mới',
-            'menu_name'     => 'Danh mục sản phẩm',
+            'name'          => hprt_admin_t('cpt.category'),
+            'singular_name' => hprt_admin_t('menu.categories'),
+            'search_items'  => hprt_admin_lang() === 'en' ? 'Search Categories' : 'Tìm danh mục',
+            'all_items'     => hprt_admin_lang() === 'en' ? 'All Categories' : 'Tất cả danh mục',
+            'edit_item'     => hprt_admin_lang() === 'en' ? 'Edit Category' : 'Sửa danh mục',
+            'update_item'   => hprt_admin_lang() === 'en' ? 'Update Category' : 'Cập nhật danh mục',
+            'add_new_item'  => hprt_admin_lang() === 'en' ? 'Add New Category' : 'Thêm danh mục mới',
+            'menu_name'     => hprt_admin_t('cpt.category'),
         ],
         'hierarchical'      => true,
         'show_ui'           => true,
@@ -27,17 +27,17 @@ function hprt_vn_register_post_types(): void {
 
     register_taxonomy('hprt_industry', ['hprt_product', 'hprt_solution'], [
         'labels' => [
-            'name'              => 'Ngành ứng dụng',
-            'singular_name'     => 'Ngành ứng dụng',
-            'all_items'         => 'Tất cả ngành',
-            'parent_item'       => 'Ngành cha',
-            'parent_item_colon' => 'Ngành cha:',
-            'edit_item'         => 'Sửa ngành ứng dụng',
-            'update_item'       => 'Cập nhật ngành ứng dụng',
-            'add_new_item'      => 'Thêm ngành ứng dụng',
-            'new_item_name'     => 'Tên ngành mới',
-            'search_items'      => 'Tìm ngành',
-            'menu_name'         => 'Ngành ứng dụng',
+            'name'              => hprt_admin_t('cpt.industry'),
+            'singular_name'     => hprt_admin_t('cpt.industry'),
+            'all_items'         => hprt_admin_lang() === 'en' ? 'All Industries' : 'Tất cả ngành',
+            'parent_item'       => hprt_admin_lang() === 'en' ? 'Parent Industry' : 'Ngành cha',
+            'parent_item_colon' => hprt_admin_lang() === 'en' ? 'Parent Industry:' : 'Ngành cha:',
+            'edit_item'         => hprt_admin_lang() === 'en' ? 'Edit Industry' : 'Sửa ngành ứng dụng',
+            'update_item'       => hprt_admin_lang() === 'en' ? 'Update Industry' : 'Cập nhật ngành ứng dụng',
+            'add_new_item'      => hprt_admin_lang() === 'en' ? 'Add New Industry' : 'Thêm ngành ứng dụng',
+            'new_item_name'     => hprt_admin_lang() === 'en' ? 'New Industry Name' : 'Tên ngành mới',
+            'search_items'      => hprt_admin_lang() === 'en' ? 'Search Industries' : 'Tìm ngành',
+            'menu_name'         => hprt_admin_t('cpt.industry'),
         ],
         'hierarchical'      => true,
         'show_ui'           => true,
@@ -48,16 +48,16 @@ function hprt_vn_register_post_types(): void {
 
     register_post_type('hprt_product', [
         'labels' => [
-            'name'               => 'Sản phẩm HPRT',
-            'singular_name'      => 'Sản phẩm',
-            'add_new'            => 'Thêm sản phẩm',
-            'add_new_item'       => 'Thêm sản phẩm HPRT mới',
-            'edit_item'          => 'Chỉnh sửa sản phẩm',
-            'new_item'           => 'Sản phẩm mới',
-            'view_item'          => 'Xem sản phẩm',
-            'search_items'       => 'Tìm kiếm sản phẩm',
-            'not_found'          => 'Không tìm thấy sản phẩm',
-            'menu_name'          => 'Sản phẩm HPRT',
+            'name'               => hprt_admin_t('cpt.product'),
+            'singular_name'      => hprt_admin_t('menu.products'),
+            'add_new'            => hprt_admin_t('common.add_new'),
+            'add_new_item'       => hprt_admin_t('cpt.product_add'),
+            'edit_item'          => hprt_admin_t('cpt.product_edit'),
+            'new_item'           => hprt_admin_t('cpt.product_add'),
+            'view_item'          => hprt_admin_lang() === 'en' ? 'View Product' : 'Xem sản phẩm',
+            'search_items'       => hprt_admin_lang() === 'en' ? 'Search Products' : 'Tìm kiếm sản phẩm',
+            'not_found'          => hprt_admin_lang() === 'en' ? 'No products found' : 'Không tìm thấy sản phẩm',
+            'menu_name'          => hprt_admin_t('cpt.product'),
         ],
         'public'             => true,
         'has_archive'        => 'san-pham',
@@ -71,12 +71,12 @@ function hprt_vn_register_post_types(): void {
 
     register_post_type('hprt_solution', [
         'labels' => [
-            'name'          => 'Giải pháp ngành',
-            'singular_name' => 'Giải pháp',
-            'add_new_item'  => 'Thêm giải pháp mới',
-            'edit_item'     => 'Chỉnh sửa giải pháp',
-            'search_items'  => 'Tìm giải pháp',
-            'menu_name'     => 'Giải pháp',
+            'name'          => hprt_admin_t('cpt.solution'),
+            'singular_name' => hprt_admin_t('cpt.solution'),
+            'add_new_item'  => hprt_admin_t('cpt.solution_add'),
+            'edit_item'     => hprt_admin_t('cpt.solution_edit'),
+            'search_items'  => hprt_admin_lang() === 'en' ? 'Search Solutions' : 'Tìm giải pháp',
+            'menu_name'     => hprt_admin_t('menu.solutions'),
         ],
         'public'        => true,
         'has_archive'   => 'giai-phap',
@@ -90,15 +90,15 @@ function hprt_vn_register_post_types(): void {
 
     register_post_type('hprt_brand', [
         'labels' => [
-            'name'          => 'Thương hiệu',
-            'singular_name' => 'Thương hiệu',
-            'add_new'       => 'Thêm thương hiệu',
-            'add_new_item'  => 'Thêm thương hiệu mới',
-            'edit_item'     => 'Chỉnh sửa thương hiệu',
-            'new_item'      => 'Thương hiệu mới',
-            'search_items'  => 'Tìm thương hiệu',
-            'not_found'     => 'Không tìm thấy thương hiệu',
-            'menu_name'     => 'Thương hiệu',
+            'name'          => hprt_admin_t('cpt.brand'),
+            'singular_name' => hprt_admin_t('cpt.brand'),
+            'add_new'       => hprt_admin_t('common.add_new'),
+            'add_new_item'  => hprt_admin_t('cpt.brand_add'),
+            'edit_item'     => hprt_admin_t('cpt.brand_edit'),
+            'new_item'      => hprt_admin_t('cpt.brand_add'),
+            'search_items'  => hprt_admin_lang() === 'en' ? 'Search Brands' : 'Tìm thương hiệu',
+            'not_found'     => hprt_admin_lang() === 'en' ? 'No brands found' : 'Không tìm thấy thương hiệu',
+            'menu_name'     => hprt_admin_t('menu.brands'),
         ],
         'public'        => false,
         'show_ui'       => true,
@@ -111,15 +111,15 @@ function hprt_vn_register_post_types(): void {
 
     register_post_type('hprt_policy', [
         'labels' => [
-            'name'          => 'Chính sách & Điều khoản',
-            'singular_name' => 'Chính sách',
-            'add_new'       => 'Thêm chính sách',
-            'add_new_item'  => 'Thêm chính sách mới',
-            'edit_item'     => 'Chỉnh sửa chính sách',
-            'new_item'      => 'Chính sách mới',
-            'search_items'  => 'Tìm chính sách',
-            'not_found'     => 'Không tìm thấy chính sách',
-            'menu_name'     => 'Chính sách',
+            'name'          => hprt_admin_t('cpt.policy'),
+            'singular_name' => hprt_admin_t('cpt.policy'),
+            'add_new'       => hprt_admin_t('common.add_new'),
+            'add_new_item'  => hprt_admin_t('cpt.policy_add'),
+            'edit_item'     => hprt_admin_t('cpt.policy_edit'),
+            'new_item'      => hprt_admin_t('cpt.policy_add'),
+            'search_items'  => hprt_admin_lang() === 'en' ? 'Search Policies' : 'Tìm chính sách',
+            'not_found'     => hprt_admin_lang() === 'en' ? 'No policies found' : 'Không tìm thấy chính sách',
+            'menu_name'     => hprt_admin_t('menu.policies'),
         ],
         'public'        => true,
         'has_archive'   => false,
@@ -132,10 +132,10 @@ function hprt_vn_register_post_types(): void {
 
     register_post_type('hprt_inquiry', [
         'labels' => [
-            'name'          => 'Yêu cầu khách hàng',
-            'singular_name' => 'Yêu cầu khách hàng',
-            'menu_name'     => 'Yêu cầu khách hàng',
-            'all_items'     => 'Danh sách yêu cầu',
+            'name'          => hprt_admin_t('inq.title'),
+            'singular_name' => hprt_admin_t('menu.inquiries'),
+            'menu_name'     => hprt_admin_t('menu.inquiries'),
+            'all_items'     => hprt_admin_t('inq.title'),
         ],
         'public'          => false,
         'show_ui'         => true,
@@ -152,11 +152,11 @@ add_filter('manage_hprt_product_posts_columns', function (array $cols): array {
     foreach ($cols as $k => $v) {
         $new[$k] = $v;
         if ($k === 'cb') {
-            $new['hprt_thumb'] = 'Hình ảnh';
+            $new['hprt_thumb'] = hprt_admin_t('prod.col_thumb');
         }
         if ($k === 'title') {
-            $new['hprt_model'] = 'Mã Model';
-            $new['hprt_badge'] = 'Nhãn';
+            $new['hprt_model'] = hprt_admin_t('prod.col_model');
+            $new['hprt_badge'] = hprt_admin_t('prod.badge');
         }
     }
     return $new;

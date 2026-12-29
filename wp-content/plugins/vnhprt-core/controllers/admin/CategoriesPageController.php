@@ -26,21 +26,23 @@ add_filter('parent_file', function (string $parent_file): string {
 });
 
 add_action('hprt_category_add_form_fields', function (): void {
+    $is_en = (hprt_admin_lang() === 'en');
     ?>
     <div class="form-field hprt-cat-banner-field">
-        <label for="hprt_cat_banner_image">Ảnh Banner danh mục</label>
-        <?php hprt_vn_render_banner_uploader('hprt_cat_banner_image', 'hprt_cat_banner_image', '', 'Để trống sẽ dùng lưới 4 ảnh sản phẩm mặc định'); ?>
+        <label for="hprt_cat_banner_image"><?php echo $is_en ? 'Category Banner Image' : 'Ảnh Banner danh mục'; ?></label>
+        <?php hprt_vn_render_banner_uploader('hprt_cat_banner_image', 'hprt_cat_banner_image', '', $is_en ? 'Leave empty to use default 4-product image grid' : 'Để trống sẽ dùng lưới 4 ảnh sản phẩm mặc định'); ?>
     </div>
     <?php
 });
 
 add_action('hprt_category_edit_form_fields', function (WP_Term $term): void {
     $img = hprt_vn_get_category_banner($term);
+    $is_en = (hprt_admin_lang() === 'en');
     ?>
     <tr class="form-field">
-        <th scope="row"><label for="hprt_cat_banner_image">Ảnh Banner danh mục</label></th>
+        <th scope="row"><label for="hprt_cat_banner_image"><?php echo $is_en ? 'Category Banner Image' : 'Ảnh Banner danh mục'; ?></label></th>
         <td>
-            <?php hprt_vn_render_banner_uploader('hprt_cat_banner_image', 'hprt_cat_banner_image', $img, 'Để trống sẽ dùng lưới 4 ảnh sản phẩm mặc định'); ?>
+            <?php hprt_vn_render_banner_uploader('hprt_cat_banner_image', 'hprt_cat_banner_image', $img, $is_en ? 'Leave empty to use default 4-product image grid' : 'Để trống sẽ dùng lưới 4 ảnh sản phẩm mặc định'); ?>
         </td>
     </tr>
     <?php
@@ -64,9 +66,9 @@ add_action('edited_hprt_category', $hprt_save_cat_banner);
 add_filter('manage_edit-hprt_category_columns', function (array $cols): array {
     $new = [];
     foreach ($cols as $k => $v) {
-        $new[$k] = $k === 'posts' ? 'Số sản phẩm' : $v;
+        $new[$k] = $k === 'posts' ? hprt_admin_t('cat.col_count') : $v;
         if ($k === 'cb') {
-            $new['hprt_cat_img'] = 'Hình ảnh';
+            $new['hprt_cat_img'] = hprt_admin_t('common.image');
         }
     }
     return $new;
@@ -74,7 +76,7 @@ add_filter('manage_edit-hprt_category_columns', function (array $cols): array {
 
 add_filter('manage_edit-hprt_industry_columns', function (array $cols): array {
     if (isset($cols['posts'])) {
-        $cols['posts'] = 'Số sản phẩm';
+        $cols['posts'] = hprt_admin_t('cat.col_count');
     }
     return $cols;
 });

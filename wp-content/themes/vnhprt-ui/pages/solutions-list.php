@@ -8,10 +8,10 @@ get_header();
         <div class="row">
             <div class="col-24">
                 <div class="g-title">
-                    <h2>Giải pháp</h2>
+                    <h2><?php echo esc_html(hprt_t('sol.title')); ?></h2>
                 </div>
                 <div class="con">
-                    HPRT và Multimex Việt Nam cung cấp giải pháp tổng thể từ máy in hóa đơn POS, máy in mã vạch/tem nhãn, máy in di động đến thiết bị kiểm kho PDA và hệ thống in công nghiệp cho doanh nghiệp Bán lẻ, F&amp;B, Kho vận – Logistics, Y tế và Sản xuất tại Việt Nam.
+                    <?php echo esc_html(hprt_t('sol.intro')); ?>
                 </div>
             </div>
         </div>
@@ -45,7 +45,7 @@ get_header();
                         <div class="part2">
                             <p><?php echo esc_html(get_the_excerpt() ?: wp_trim_words(wp_strip_all_tags(get_the_content()), 45)); ?></p>
                             <p style="margin-top:12px;margin-bottom:0;text-align:right;">
-                                <a href="<?php the_permalink(); ?>" class="hprt-sol-more-btn">Xem chi tiết giải pháp &rarr;</a>
+                                <a href="<?php the_permalink(); ?>" class="hprt-sol-more-btn"><?php echo esc_html(hprt_t('common.view_solution')); ?> &rarr;</a>
                             </p>
                         </div>
                     </div>

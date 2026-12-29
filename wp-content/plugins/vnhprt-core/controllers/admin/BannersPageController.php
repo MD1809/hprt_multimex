@@ -38,15 +38,15 @@ function hprt_vn_render_banner_uploader(string $id, string $name, string $value,
             <img src="<?php echo $has_img ? esc_url($value) : ''; ?>" class="hprt-banner-preview" data-preview="<?php echo esc_attr($id); ?>" alt="" <?php echo $has_img ? '' : 'style="display:none;"'; ?>>
             <div class="hprt-banner-placeholder" <?php echo $has_img ? 'style="display:none;"' : ''; ?>>
                 <span class="dashicons dashicons-cloud-upload"></span>
-                <span class="hprt-banner-placeholder-title">Nhấn để tải ảnh lên hoặc chọn từ Thư viện</span>
+                <span class="hprt-banner-placeholder-title"><?php echo esc_html(hprt_admin_lang() === 'en' ? 'Click to upload or select from Media Library' : 'Nhấn để tải ảnh lên hoặc chọn từ Thư viện'); ?></span>
                 <?php if ($hint !== '') : ?>
                     <span class="hprt-banner-placeholder-hint"><?php echo esc_html($hint); ?></span>
                 <?php endif; ?>
             </div>
         </div>
         <div class="hprt-banner-actions" <?php echo $has_img ? '' : 'style="display:none;"'; ?>>
-            <button type="button" class="button hprt-banner-pick" data-target="<?php echo esc_attr($id); ?>">Thay đổi ảnh</button>
-            <button type="button" class="button hprt-banner-clear" data-target="<?php echo esc_attr($id); ?>">Xóa ảnh</button>
+            <button type="button" class="button hprt-banner-pick" data-target="<?php echo esc_attr($id); ?>"><?php echo esc_html(hprt_admin_lang() === 'en' ? 'Change image' : 'Thay đổi ảnh'); ?></button>
+            <button type="button" class="button hprt-banner-clear" data-target="<?php echo esc_attr($id); ?>"><?php echo esc_html(hprt_admin_lang() === 'en' ? 'Remove image' : 'Xóa ảnh'); ?></button>
         </div>
     </div>
     <?php
@@ -55,8 +55,8 @@ function hprt_vn_render_banner_uploader(string $id, string $name, string $value,
 add_action('admin_menu', function (): void {
     add_submenu_page(
         'index.php',
-        'Banner Trang chủ',
-        'Banner Trang chủ',
+        hprt_admin_lang() === 'en' ? 'Homepage Banner' : 'Banner Trang chủ',
+        hprt_admin_lang() === 'en' ? 'Homepage Banner' : 'Banner Trang chủ',
         'edit_posts',
         'hprt-banner-home',
         function (): void {
@@ -68,8 +68,8 @@ add_action('admin_menu', function (): void {
 
     add_submenu_page(
         'edit.php?post_type=hprt_brand',
-        'Banner trang Thương hiệu',
-        'Banner trang Thương hiệu',
+        hprt_admin_lang() === 'en' ? 'Brands Banner' : 'Banner trang Thương hiệu',
+        hprt_admin_lang() === 'en' ? 'Brands Banner' : 'Banner trang Thương hiệu',
         'edit_posts',
         'hprt-banner-brands',
         function (): void {

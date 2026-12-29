@@ -19,6 +19,37 @@ define('HPRT_VN_CORE_VERSION', '1.0.0');
 define('HPRT_VN_CORE_PATH', plugin_dir_path(__FILE__));
 define('HPRT_VN_CORE_URL', plugin_dir_url(__FILE__));
 
+function hprt_admin_lang(): string {
+    $wplang = (string) get_option('WPLANG', 'vi');
+    if (function_exists('get_user_locale') && did_action('init')) {
+        $ul = (string) get_user_locale();
+        if ($ul !== '') {
+            return str_starts_with($ul, 'vi') ? 'vi' : 'en';
+        }
+    }
+    return ($wplang === '' || str_starts_with($wplang, 'en')) ? 'en' : 'vi';
+}
+
+function hprt_admin_t(string $key, string $fallback = ''): string {
+    static $dicts = [];
+    $lang = hprt_admin_lang();
+    if (!isset($dicts['vi'])) {
+        $vi_file = HPRT_VN_CORE_PATH . 'languages/vi.php';
+        $dicts['vi'] = file_exists($vi_file) ? (array) require $vi_file : [];
+    }
+    if (!isset($dicts[$lang])) {
+        $lang_file = HPRT_VN_CORE_PATH . 'languages/' . sanitize_file_name($lang) . '.php';
+        $dicts[$lang] = file_exists($lang_file) ? (array) require $lang_file : [];
+    }
+    if (isset($dicts[$lang][$key])) {
+        return (string) $dicts[$lang][$key];
+    }
+    if (isset($dicts['vi'][$key])) {
+        return (string) $dicts['vi'][$key];
+    }
+    return $fallback !== '' ? $fallback : $key;
+}
+
 require_once HPRT_VN_CORE_PATH . 'models/CompanyInfo.php';
 require_once HPRT_VN_CORE_PATH . 'models/PostTypes.php';
 require_once HPRT_VN_CORE_PATH . 'models/ProductMeta.php';
