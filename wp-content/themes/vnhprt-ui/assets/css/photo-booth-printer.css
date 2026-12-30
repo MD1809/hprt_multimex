@@ -1,0 +1,720 @@
+/* Photo Booth Printer (HC-L680) Landing Page - Scoped under .hprt-photobooth-page */
+.hprt-photobooth-page {
+    background-color: #fff;
+    color: #222;
+    font-family: 'Inter', 'Noto Sans', Arial, sans-serif;
+}
+
+.hprt-photobooth-page ul,
+.hprt-photobooth-page ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hprt-photobooth-page a {
+    text-decoration: none;
+}
+
+.hprt-photobooth-page .HPRT-BOOTH-TITLE h2 {
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 0;
+    color: #111;
+}
+
+.hprt-photobooth-page .HPRT-BOOTH-TITLE-CHOOSE {
+    width: 100%;
+}
+
+.hprt-photobooth-page .HPRT-BOOTH-TITLE-CHOOSE h2 {
+    padding: 50px 20px;
+    font-size: 2.2em;
+    font-weight: 700;
+    margin: 0;
+    color: #fff;
+    text-align: center;
+}
+
+.hprt-photobooth-page .HPRT-BOOTH {
+    width: 100%;
+}
+
+.hprt-photobooth-page .Booth-use {
+    margin-top: 60px;
+    padding-bottom: 40px;
+}
+
+.hprt-photobooth-page .Booth-choose {
+    width: 100%;
+    background-color: #111;
+    padding-bottom: 40px;
+}
+
+/* Banner */
+.hprt-photobooth-page .Booth-banner {
+    width: 100%;
+    background-image: url('../images/photo-booth-printer/banner-PC.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.hprt-photobooth-page .banner {
+    padding: 180px 50px;
+    width: 44%;
+    max-width: 680px;
+}
+
+.hprt-photobooth-page .banner-txt h1 {
+    font-size: 3.2rem;
+    color: #fff;
+    margin: 0 0 20px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.hprt-photobooth-page .banner-txt p {
+    font-size: 1.4rem;
+    color: #fff;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.hprt-photobooth-page .banner-contact {
+    margin-top: 80px;
+}
+
+.hprt-photobooth-page .banner-contact a {
+    display: inline-block;
+    padding: 14px 26px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    font-size: 20px;
+    color: #fff;
+    transition: 0.4s;
+}
+
+.hprt-photobooth-page .banner-contact a:hover {
+    background-color: #fff;
+    color: #111;
+}
+
+.hprt-photobooth-page .banner-contact-m {
+    display: none;
+}
+
+.hprt-photobooth-page .banner-contact-m a {
+    display: inline-block;
+    padding: 14px 24px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    font-size: 18px;
+    color: #fff;
+    transition: 0.4s;
+}
+
+.hprt-photobooth-page .banner-contact-m a:hover {
+    background-color: #fff;
+    color: #111;
+}
+
+@media screen and (max-width: 1280px) {
+    .hprt-photobooth-page .banner {
+        width: 55%;
+        padding: 140px 40px;
+    }
+    .hprt-photobooth-page .banner-txt h1 {
+        font-size: 32px;
+    }
+    .hprt-photobooth-page .banner-contact a {
+        padding: 10px 18px;
+        font-size: 18px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hprt-photobooth-page .Booth-banner {
+        background-image: url('../images/photo-booth-printer/banner-M.png');
+    }
+    .hprt-photobooth-page .banner {
+        padding: 100px 20px;
+        width: 100%;
+        max-width: none;
+    }
+    .hprt-photobooth-page .banner-contact {
+        display: none;
+    }
+    .hprt-photobooth-page .banner-txt {
+        text-align: center;
+    }
+    .hprt-photobooth-page .banner-txt h1 {
+        font-size: 1.8rem;
+    }
+    .hprt-photobooth-page .banner-txt p {
+        font-size: 16px;
+        color: #fff;
+    }
+    .hprt-photobooth-page .banner-contact-m {
+        display: block;
+        margin-top: 60px;
+        text-align: center;
+    }
+    .hprt-photobooth-page .banner-contact-m a {
+        padding: 10px 18px;
+        font-size: 16px;
+    }
+}
+
+/* About & Specs */
+.hprt-photobooth-page .Booth-about {
+    margin: 0;
+    background-color: #fefaf8;
+    padding: 0 0 50px;
+}
+
+.hprt-photobooth-page .Booth-about-TV {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    margin: 0 auto;
+    width: 85%;
+    max-width: 1200px;
+    padding: 20px 0;
+    align-items: center;
+}
+
+.hprt-photobooth-page .Booth-about-t {
+    width: 46%;
+}
+
+.hprt-photobooth-page .Booth-about-v {
+    width: 48%;
+    display: flex;
+    align-items: center;
+}
+
+.hprt-photobooth-page .Booth-about-v img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+.hprt-photobooth-page .Booth-about-v-2 img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.hprt-photobooth-page .Booth-about-t p {
+    margin: 0 0 20px;
+    line-height: 1.5;
+    font-size: 1.15rem;
+    color: #333;
+}
+
+.hprt-photobooth-page .Booth-about-t a {
+    display: inline-block;
+    padding: 10px 30px;
+    background: #fff;
+    font-size: 1.2em;
+    color: #f36f2f;
+    border: 2px solid #f36f2f;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background 0.15s ease, color 0.15s ease;
+    font-weight: 600;
+}
+
+.hprt-photobooth-page .Booth-about-t a:hover {
+    background-color: #f36f2f;
+    color: #fff;
+}
+
+.hprt-photobooth-page .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.hprt-photobooth-page .spec-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.hprt-photobooth-page .spec-table td:first-child {
+    font-weight: 700;
+    width: 34%;
+    color: #111;
+}
+
+.hprt-photobooth-page .spec-table td:nth-child(2) {
+    width: 66%;
+    color: #333;
+}
+
+@media screen and (max-width: 820px) {
+    .hprt-photobooth-page .Booth-about-TV {
+        flex-direction: column-reverse;
+        width: 92%;
+    }
+    .hprt-photobooth-page .Booth-about-t {
+        width: 100%;
+    }
+    .hprt-photobooth-page .Booth-about-v {
+        width: 100%;
+    }
+    .hprt-photobooth-page .Booth-about-v img {
+        display: none;
+    }
+    .hprt-photobooth-page .Booth-about-v-2 img {
+        display: block;
+    }
+}
+
+/* Key Features */
+.hprt-photobooth-page .features {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0 50px;
+}
+
+.hprt-photobooth-page .features-Layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.hprt-photobooth-page .Layout {
+    width: 30%;
+    line-height: 1.5;
+}
+
+.hprt-photobooth-page .Layout h3 {
+    font-size: 1.2em;
+    line-height: 1.4;
+    margin: 0 0 8px;
+    font-weight: 700;
+    color: #111;
+}
+
+.hprt-photobooth-page .Layout p {
+    font-size: 1em;
+    margin: 0;
+    color: #444;
+}
+
+.hprt-photobooth-page .Layout ul li {
+    margin-bottom: 40px;
+}
+
+.hprt-photobooth-page .Layout ul li:last-child {
+    margin-bottom: 0;
+}
+
+.hprt-photobooth-page .Layout-c {
+    width: 36%;
+}
+
+.hprt-photobooth-page .Layout-c img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+.hprt-photobooth-page .Layout-l {
+    text-align: right;
+}
+
+.hprt-photobooth-page .Layout-r {
+    text-align: left;
+}
+
+@media screen and (max-width: 1280px) {
+    .hprt-photobooth-page .features {
+        width: 92%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-photobooth-page .features-Layout {
+        flex-wrap: wrap;
+    }
+    .hprt-photobooth-page .Layout,
+    .hprt-photobooth-page .Layout-c {
+        width: 100%;
+    }
+    .hprt-photobooth-page .Layout-l {
+        text-align: left;
+    }
+    .hprt-photobooth-page .Layout ul li {
+        margin-bottom: 24px;
+    }
+}
+
+/* Why Choose */
+.hprt-photobooth-page .choose-ul-li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 20px auto 0;
+    width: 85%;
+    max-width: 1300px;
+    color: #fff;
+}
+
+.hprt-photobooth-page .choose-ul-li li {
+    width: 47%;
+    margin-bottom: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.hprt-photobooth-page .choose-num {
+    flex-shrink: 0;
+}
+
+.hprt-photobooth-page .choose-num p {
+    padding: 8px 14px;
+    margin: 6px 0;
+    font-size: 22px;
+    font-weight: 700;
+    border: 1px solid #f36f27;
+    border-radius: 5px;
+    color: #f36f2f;
+}
+
+.hprt-photobooth-page .cho-txt {
+    flex: 1;
+}
+
+.hprt-photobooth-page .choose-ul-li li .cho-txt p {
+    color: #ddd;
+    line-height: 1.5;
+    font-size: 16px;
+    margin: 0;
+}
+
+.hprt-photobooth-page .choose-ul-li li .cho-txt-top {
+    padding: 6px 0;
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.hprt-photobooth-page .choose-ul-li li .cho-txt-bottom {
+    padding: 0;
+}
+
+@media screen and (max-width: 1280px) {
+    .hprt-photobooth-page .choose-ul-li {
+        width: 92%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-photobooth-page .choose-ul-li {
+        width: 94%;
+    }
+    .hprt-photobooth-page .choose-ul-li li {
+        width: 100%;
+        margin: 0 auto 24px;
+    }
+}
+
+/* Partner */
+.hprt-photobooth-page .Code-hero {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #fefaf8;
+    color: #111;
+}
+
+.hprt-photobooth-page .Code-hero h2 {
+    font-size: 3.2em;
+    margin: 0 0 20px;
+    font-weight: 700;
+}
+
+.hprt-photobooth-page .Code-hero p {
+    font-size: 1.3em;
+    margin: 0 0 40px;
+    color: #333;
+}
+
+.hprt-photobooth-page .button {
+    display: inline-block;
+    padding: 12px 32px;
+    background: #fff;
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #f36f2f;
+    border: 2px solid #f36f2f;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hprt-photobooth-page .button:hover {
+    background-color: #f36f2f;
+    color: #fff;
+}
+
+/* Applications */
+.hprt-photobooth-page .use-ul-li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 20px auto 30px;
+    width: 85%;
+    max-width: 1300px;
+}
+
+.hprt-photobooth-page .use-ul-li li {
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.hprt-photobooth-page .use-ul-li .use-ul-li-50 {
+    width: calc(50% - 10px);
+}
+
+.hprt-photobooth-page .use-ul-li .use-ul-li-100 {
+    width: calc(33.333% - 13px);
+}
+
+.hprt-photobooth-page .use-ul-li li img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    filter: brightness(0.72);
+    display: block;
+}
+
+.hprt-photobooth-page .use-ul-li li h3 {
+    width: 84%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 12px 15px;
+    margin: 0;
+    text-align: center;
+    transition: opacity 0.4s ease;
+}
+
+.hprt-photobooth-page .use-ul-li li .use-txt-bottom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    z-index: 3;
+    transition: opacity 0.4s ease;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.hprt-photobooth-page .use-ul-li li .use-txt-bottom p {
+    margin: 0;
+}
+
+.hprt-photobooth-page .use-ul-li li:hover .use-txt-bottom {
+    opacity: 1;
+}
+
+.hprt-photobooth-page .use-ul-li li:hover h3 {
+    opacity: 0;
+}
+
+@media screen and (max-width: 1280px) {
+    .hprt-photobooth-page .use-ul-li {
+        width: 92%;
+    }
+    .hprt-photobooth-page .use-ul-li .use-ul-li-100 {
+        width: calc(50% - 10px);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-photobooth-page .use-ul-li .use-ul-li-50,
+    .hprt-photobooth-page .use-ul-li .use-ul-li-100 {
+        width: 100%;
+    }
+}
+
+/* FAQ */
+.hprt-photobooth-page .faq {
+    background-color: #fefaf8;
+    padding: 20px 0 60px;
+}
+
+.hprt-photobooth-page .FAQ-QA {
+    width: 65%;
+    margin: 0 auto;
+    max-width: 1100px;
+}
+
+.hprt-photobooth-page .faq-section {
+    margin-bottom: 12px;
+    background-color: #fff;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.2s ease;
+}
+
+.hprt-photobooth-page .faq-section:hover {
+    border-color: #f36f2f;
+}
+
+.hprt-photobooth-page .FAQ-QA .faq-title {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    padding: 16px 48px 16px 20px;
+    line-height: 1.45;
+    position: relative;
+    color: #111;
+    user-select: none;
+}
+
+.hprt-photobooth-page .faq-section .faq-title.open {
+    font-weight: 700;
+    color: #f36f2f;
+}
+
+.hprt-photobooth-page .faq-title .faq-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 700;
+    color: #f36f2f;
+    line-height: 1;
+}
+
+.hprt-photobooth-page .faq-content {
+    display: none;
+    padding: 0 20px 18px;
+}
+
+.hprt-photobooth-page .faq-content p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #333;
+    margin: 0;
+}
+
+@media screen and (max-width: 1280px) {
+    .hprt-photobooth-page .FAQ-QA {
+        width: 80%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-photobooth-page .FAQ-QA {
+        width: 92%;
+    }
+}
+
+/* Action */
+.hprt-photobooth-page .Booth-action {
+    background-color: #131029;
+}
+
+.hprt-photobooth-page .Booth-contact {
+    color: #fff;
+    width: 85%;
+    margin: 0 auto;
+    padding: 120px 0;
+    max-width: 1200px;
+}
+
+.hprt-photobooth-page .Booth-contact h3 {
+    font-size: 3rem;
+    margin: 0 0 24px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.hprt-photobooth-page .Booth-contact p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin: 0;
+}
+
+.hprt-photobooth-page .action-buttom {
+    margin: 40px 0 0;
+}
+
+.hprt-photobooth-page .action-buttom a {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    padding: 12px 26px;
+    border: 1px solid #f36f3f;
+    border-radius: 6px;
+    background-color: #f36f3f;
+    transition: 0.35s;
+}
+
+.hprt-photobooth-page .action-buttom a:hover {
+    color: #111;
+    border-color: #fff;
+    background-color: #fff;
+}
+
+@media screen and (max-width: 768px) {
+    .hprt-photobooth-page .HPRT-BOOTH-TITLE h2,
+    .hprt-photobooth-page .HPRT-BOOTH-TITLE-CHOOSE h2 {
+        font-size: 1.7rem;
+        padding: 36px 16px;
+    }
+    .hprt-photobooth-page .Code-hero h2 {
+        font-size: 2rem;
+    }
+    .hprt-photobooth-page .Booth-contact {
+        padding: 80px 0;
+        width: 90%;
+    }
+    .hprt-photobooth-page .Booth-contact h3 {
+        font-size: 2rem;
+    }
+}

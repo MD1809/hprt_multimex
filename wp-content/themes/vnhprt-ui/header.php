@@ -33,7 +33,7 @@ if (!empty($pll_langs) && is_array($pll_langs)) {
 } else {
     $lang_links[] = ['label' => 'Tiếng Việt', 'url' => home_url('/'), 'active' => true];
 }
-$solutions = get_posts(['post_type' => 'hprt_solution', 'posts_per_page' => 6]);
+$solutions = get_posts(['post_type' => 'hprt_solution', 'posts_per_page' => 6, 'orderby' => 'menu_order', 'order' => 'ASC']);
 $is_home = is_front_page();
 $is_prod = is_post_type_archive('hprt_product') || is_tax('hprt_category') || is_singular('hprt_product');
 $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution');
@@ -149,19 +149,35 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                                             <?php foreach ($solutions as $sol) : ?>
                                                 <li><a href="<?php echo esc_url(get_permalink($sol->ID)); ?>"><?php echo esc_html($sol->post_title); ?></a></li>
                                             <?php endforeach; ?>
+                                            <li><a href="<?php echo esc_url(hprt_url('/dich-vu-oem-odm/')); ?>"><?php echo esc_html((function_exists('hprt_lang') && hprt_lang() === 'en') ? 'OEM/ODM Solution' : 'Giải pháp OEM / ODM'); ?></a></li>
                                         </ul>
                                     </div>
                                     <div id="sol-application" class="hprt-nav-sol-panel">
                                         <ul class="hprt-nav-sub-grid">
                                             <?php
-                                            $sol_cats = function_exists('hprt_vn_get_categories') ? hprt_vn_get_categories() : [];
-                                            foreach ($sol_cats as $sc) :
-                                                $sc_link = get_term_link($sc);
-                                                if (is_wp_error($sc_link)) {
-                                                    continue;
-                                                }
-                                            ?>
-                                                <li><a href="<?php echo esc_url($sc_link); ?>"><?php echo esc_html($sc->name); ?></a></li>
+                                            $sol_is_en = (function_exists('hprt_lang') && hprt_lang() === 'en');
+                                            $da188_post = get_page_by_path('position-printing-machine-da188slpos', OBJECT, 'hprt_product');
+                                            $da188_url = hprt_url('/danh-muc/may-in-det-ky-thuat-so/');
+                                            if ($da188_post instanceof WP_Post) {
+                                                $da188_id = ($sol_is_en && function_exists('pll_get_post')) ? (pll_get_post($da188_post->ID, 'en') ?: $da188_post->ID) : $da188_post->ID;
+                                                $da188_url = (string) get_permalink($da188_id);
+                                            }
+                                            $sol_apps = [
+                                                ['label' => $sol_is_en ? 'Position Printing Machine' : 'Máy in định vị', 'url' => $da188_url],
+                                                ['label' => $sol_is_en ? 'Thermal Receipt Printer' : 'Máy in hóa đơn nhiệt', 'url' => hprt_url('/may-in-hoa-don-nhiet/')],
+                                                ['label' => $sol_is_en ? 'Additive Manufacturing' : 'Sản xuất bồi đắp (In 3D)', 'url' => hprt_url('/san-xuat-boi-dap-3d/')],
+                                                ['label' => $sol_is_en ? 'E-commerce Packaging' : 'Đóng gói thương mại điện tử', 'url' => hprt_url('/danh-muc/can-dien-tu-thuong-mai/')],
+                                                ['label' => $sol_is_en ? 'Thermal Label Printer' : 'Máy in tem nhãn nhiệt', 'url' => hprt_url('/may-in-tem-nhan-nhiet/')],
+                                                ['label' => $sol_is_en ? 'Thermal Printer Mechanism' : 'Cơ chế máy in nhiệt', 'url' => hprt_url('/co-che-may-in/')],
+                                                ['label' => $sol_is_en ? 'Name Tag Printer' : 'Máy in bảng tên', 'url' => hprt_url('/may-in-bang-ten/')],
+                                                ['label' => $sol_is_en ? 'Portable A4 Printer' : 'Máy in A4 di động', 'url' => hprt_url('/may-in-a4-di-dong/')],
+                                                ['label' => $sol_is_en ? 'Instant Camera' : 'Máy ảnh tức thời', 'url' => hprt_url('/may-anh-tuc-thoi/')],
+                                                ['label' => $sol_is_en ? 'Photo Booth Printer' : 'Máy in ảnh Photo Booth', 'url' => hprt_url('/may-in-anh-photo-booth/')],
+                                                ['label' => $sol_is_en ? 'Portable Photo Printer' : 'Máy in ảnh di động', 'url' => hprt_url('/may-in-anh-di-dong/')],
+                                                ['label' => $sol_is_en ? 'Automatic Cling Film Wrapping Machine' : 'Máy bọc màng thực phẩm tự động', 'url' => hprt_url('/may-can-va-dong-goi/')],
+                                            ];
+                                            foreach ($sol_apps as $sa) : ?>
+                                                <li><a href="<?php echo esc_url($sa['url']); ?>"><?php echo esc_html($sa['label']); ?></a></li>
                                             <?php endforeach; ?>
                                         </ul>
                                     </div>

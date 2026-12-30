@@ -1,0 +1,723 @@
+/* Thermal Receipt Printer Landing Page - Scoped under .hprt-receipt-page */
+.hprt-receipt-page {
+    background-color: #fff;
+    color: #222;
+    font-family: 'Inter', 'Noto Sans', Arial, sans-serif;
+}
+
+.hprt-receipt-page ul,
+.hprt-receipt-page ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hprt-receipt-page a {
+    text-decoration: none;
+}
+
+.hprt-receipt-page .max-width {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Banner */
+.hprt-receipt-page .banner {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hprt-receipt-page .banner img {
+    width: 100%;
+    display: block;
+    vertical-align: middle;
+}
+
+.hprt-receipt-page .banner img.banner-m {
+    display: none;
+}
+
+.hprt-receipt-page .banner-txt {
+    position: absolute;
+    top: 50%;
+    left: 6%;
+    transform: translateY(-50%);
+    color: #fff;
+    text-align: left;
+    width: 56%;
+    max-width: 700px;
+}
+
+.hprt-receipt-page .banner-txt h1 {
+    font-size: 3.4vw;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.15;
+    color: #fff;
+}
+
+.hprt-receipt-page .banner-txt p {
+    width: 100%;
+    font-size: 1.4vw;
+    margin: 20px 0 0;
+    color: #fff;
+    line-height: 1.45;
+}
+
+.hprt-receipt-page .banner-contact {
+    margin-top: 3vw;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hprt-receipt-page .banner-contact a span {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid #f36f2f;
+    background-color: #f36f2f;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: opacity 0.25s ease;
+}
+
+.hprt-receipt-page .banner-contact a.btn-dark span {
+    background-color: #111;
+    border-color: #111;
+}
+
+.hprt-receipt-page .banner-contact a:hover span {
+    opacity: 0.9;
+}
+
+@media screen and (max-width: 768px) {
+    .hprt-receipt-page .banner img.banner-p {
+        display: none;
+    }
+    .hprt-receipt-page .banner img.banner-m {
+        display: block;
+    }
+    .hprt-receipt-page .banner-txt {
+        width: 86%;
+    }
+    .hprt-receipt-page .banner-txt h1 {
+        font-size: 28px;
+    }
+    .hprt-receipt-page .banner-txt p {
+        font-size: 14px;
+        margin-top: 10px;
+    }
+    .hprt-receipt-page .banner-contact {
+        margin-top: 18px;
+    }
+    .hprt-receipt-page .banner-contact a span {
+        padding: 9px 16px;
+        font-size: 14px;
+    }
+}
+
+/* Section Titles */
+.hprt-receipt-page .title {
+    text-align: center;
+    margin: 54px auto 24px;
+    width: 84%;
+    max-width: 1200px;
+}
+
+.hprt-receipt-page .title h2 {
+    font-size: 32px;
+    color: #222;
+    font-weight: 700;
+    margin: 0;
+}
+
+.hprt-receipt-page .title i {
+    width: 75px;
+    height: 3px;
+    background: #f36f2f;
+    display: block;
+    margin: 16px auto 18px;
+}
+
+.hprt-receipt-page .title p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #555;
+    margin: 0 auto;
+    max-width: 960px;
+}
+
+.hprt-receipt-page .title-1 {
+    text-align: left;
+    margin: 50px auto 20px;
+}
+
+.hprt-receipt-page .title-1 h2 {
+    font-size: 28px;
+    color: #222;
+    font-weight: 700;
+    margin: 0;
+}
+
+.hprt-receipt-page .title-1 i {
+    width: 100%;
+    height: 1px;
+    background: #f36f2f;
+    display: block;
+    margin: 14px auto 16px;
+}
+
+.hprt-receipt-page .short-about p {
+    font-size: 17px;
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-receipt-page .title {
+        width: 92%;
+        margin: 36px auto 18px;
+    }
+    .hprt-receipt-page .title h2 {
+        font-size: 24px;
+    }
+    .hprt-receipt-page .title-1 h2 {
+        font-size: 22px;
+    }
+}
+
+/* Intro & Custom Receipt Printer 2-column blocks */
+.hprt-receipt-page .container_1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px 0;
+    width: 84%;
+    max-width: 1280px;
+    margin: 32px auto 0;
+    gap: 28px;
+}
+
+.hprt-receipt-page .container_1 .content {
+    width: calc(52% - 14px);
+}
+
+.hprt-receipt-page .container_1 .content h3 {
+    font-size: 26px;
+    color: #222;
+    font-weight: 700;
+    margin: 0 0 16px;
+    line-height: 1.3;
+}
+
+.hprt-receipt-page .container_1 .content p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.65;
+    margin: 0 0 14px;
+}
+
+.hprt-receipt-page .container_1 .content a {
+    color: #f36f2f;
+    font-weight: 700;
+}
+
+.hprt-receipt-page .container_1 .content a:hover {
+    text-decoration: underline;
+}
+
+.hprt-receipt-page .container_1 .image {
+    width: calc(48% - 14px);
+}
+
+.hprt-receipt-page .container_1 .image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+.hprt-receipt-page .contact-1 {
+    margin-top: 20px;
+}
+
+.hprt-receipt-page .container_1 .contact-1 a {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 2px solid #f36f2f;
+    font-size: 16px;
+    background-color: #f36f2f;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hprt-receipt-page .container_1 .contact-1 a:hover {
+    background-color: #fff;
+    color: #f36f2f;
+    text-decoration: none;
+}
+
+@media screen and (max-width: 820px) {
+    .hprt-receipt-page .container_1 {
+        width: 92%;
+    }
+    .hprt-receipt-page .container_1 .content,
+    .hprt-receipt-page .container_1 .image {
+        width: 100%;
+    }
+}
+
+/* Printer Grids (3-col & 4-col) */
+.hprt-receipt-page .printer-container {
+    width: 84%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid #eee;
+    border-left: 1px solid #eee;
+}
+
+.hprt-receipt-page .printer-item,
+.hprt-receipt-page .printer-item2 {
+    text-align: center;
+    padding: 20px 16px 24px;
+    box-sizing: border-box;
+    border-right: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #fff;
+    transition: box-shadow 0.25s ease;
+}
+
+.hprt-receipt-page .printer-item {
+    width: 33.3333%;
+}
+
+.hprt-receipt-page .printer-item2 {
+    width: 25%;
+}
+
+.hprt-receipt-page .printer-item:hover,
+.hprt-receipt-page .printer-item2:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.hprt-receipt-page .printer-item img,
+.hprt-receipt-page .printer-item2 img {
+    width: 100%;
+    max-width: 280px;
+    height: 210px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+    display: block;
+}
+
+.hprt-receipt-page .printer-item h2,
+.hprt-receipt-page .printer-item2 h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #222;
+    margin: 6px 0;
+    line-height: 1.35;
+}
+
+.hprt-receipt-page .printer-item2 h2.sub-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+}
+
+.hprt-receipt-page .printer-item .learn-btn,
+.hprt-receipt-page .printer-item2 .learn-btn {
+    display: inline-block;
+    background-color: #f36f2f;
+    color: #fff;
+    padding: 9px 22px;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.hprt-receipt-page .printer-item .learn-btn:hover,
+.hprt-receipt-page .printer-item2 .learn-btn:hover {
+    background-color: #c94e14;
+}
+
+@media screen and (max-width: 992px) {
+    .hprt-receipt-page .printer-container {
+        width: 92%;
+    }
+    .hprt-receipt-page .printer-item2 {
+        width: 50%;
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .hprt-receipt-page .printer-item,
+    .hprt-receipt-page .printer-item2 {
+        width: 100%;
+    }
+}
+
+/* Videos */
+.hprt-receipt-page .YTB {
+    margin: 24px auto 40px;
+    width: 84%;
+    max-width: 1280px;
+}
+
+.hprt-receipt-page .ytb ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.hprt-receipt-page .ytb ul li {
+    width: calc(33.333% - 12px);
+}
+
+.hprt-receipt-page .ytb ul li iframe {
+    width: 100%;
+    height: 260px;
+    border: 0;
+    border-radius: 8px;
+    display: block;
+}
+
+@media screen and (max-width: 820px) {
+    .hprt-receipt-page .YTB {
+        width: 92%;
+    }
+    .hprt-receipt-page .ytb ul li {
+        width: 100%;
+    }
+}
+
+/* Best Selling Horizontal Cards */
+.hprt-receipt-page .content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 20px;
+    width: 84%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.hprt-receipt-page .content-container a {
+    color: #f36f2f;
+    font-weight: 700;
+}
+
+.hprt-receipt-page .content-container a:hover {
+    text-decoration: underline;
+}
+
+.hprt-receipt-page .content-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    gap: 24px;
+}
+
+.hprt-receipt-page .content-item .text {
+    width: 62%;
+}
+
+.hprt-receipt-page .content-item .image {
+    width: 34%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hprt-receipt-page .content-item h2 {
+    font-size: 20px;
+    color: #f36f2f;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.hprt-receipt-page .content-item p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.hprt-receipt-page .content-item .image img {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+@media screen and (max-width: 820px) {
+    .hprt-receipt-page .content-container {
+        width: 92%;
+    }
+    .hprt-receipt-page .content-item {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+    .hprt-receipt-page .content-item .text,
+    .hprt-receipt-page .content-item .image {
+        width: 100%;
+    }
+}
+
+/* Why HPRT & Excellence Cards */
+.hprt-receipt-page .itt-Others {
+    width: 84%;
+    max-width: 1280px;
+    margin: 20px auto;
+}
+
+.hprt-receipt-page .itt-why {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.hprt-receipt-page .itt-whys-1 {
+    width: calc(33.333% - 12px);
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    padding: 22px 18px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.hprt-receipt-page .itt-whys {
+    width: calc(25% - 14px);
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    padding: 20px 16px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.hprt-receipt-page .itt-whys img {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+    margin: 0 auto 12px;
+    display: block;
+}
+
+.hprt-receipt-page .itt-whys-1 h3,
+.hprt-receipt-page .itt-whys h3 {
+    color: #f36f2f;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    text-align: center;
+    line-height: 1.35;
+}
+
+.hprt-receipt-page .itt-whys-1 p,
+.hprt-receipt-page .itt-whys p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #444;
+    margin: 6px 0;
+}
+
+@media screen and (max-width: 992px) {
+    .hprt-receipt-page .itt-Others {
+        width: 92%;
+    }
+    .hprt-receipt-page .itt-whys-1,
+    .hprt-receipt-page .itt-whys {
+        width: calc(50% - 10px);
+    }
+}
+
+@media screen and (max-width: 680px) {
+    .hprt-receipt-page .itt-whys-1,
+    .hprt-receipt-page .itt-whys {
+        width: 100%;
+    }
+}
+
+/* Facilities, Product Test & Certifications */
+.hprt-receipt-page .pt-Others,
+.hprt-receipt-page .Applications {
+    width: 84%;
+    max-width: 1280px;
+    margin: 24px auto;
+}
+
+.hprt-receipt-page .pt-other {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.hprt-receipt-page .pt-others {
+    width: calc(50% - 9px);
+    text-align: center;
+}
+
+.hprt-receipt-page .pt-others-1 {
+    width: calc(25% - 14px);
+    text-align: center;
+}
+
+.hprt-receipt-page .pt-others img,
+.hprt-receipt-page .pt-others-1 img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
+
+.hprt-receipt-page .applications {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.hprt-receipt-page .Applications-T {
+    width: calc(48% - 12px);
+}
+
+.hprt-receipt-page .Applications-TXT p {
+    margin: 0 0 18px;
+    line-height: 1.65;
+    font-size: 16px;
+    color: #444;
+}
+
+.hprt-receipt-page .applications-img {
+    width: calc(52% - 12px);
+}
+
+.hprt-receipt-page .applications-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-receipt-page .pt-Others,
+    .hprt-receipt-page .Applications {
+        width: 92%;
+    }
+    .hprt-receipt-page .pt-others,
+    .hprt-receipt-page .Applications-T,
+    .hprt-receipt-page .applications-img {
+        width: 100%;
+    }
+    .hprt-receipt-page .pt-others-1 {
+        width: calc(50% - 9px);
+    }
+}
+
+/* Inquiry Form */
+.hprt-receipt-page .hprt-rp-inquiry {
+    background: #f7f7f7;
+    padding: 50px 16px 60px;
+    margin-top: 40px;
+    border-top: 1px solid #eaeaea;
+}
+
+.hprt-receipt-page .hprt-rp-inquiry-box {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 36px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.hprt-receipt-page .hprt-rp-inquiry-box h2 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #f36f2f;
+    margin: 0 0 24px;
+}
+
+.hprt-receipt-page .hprt-rp-form-row {
+    margin-bottom: 16px;
+}
+
+.hprt-receipt-page .hprt-rp-form-row label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.hprt-receipt-page .hprt-rp-form-row input,
+.hprt-receipt-page .hprt-rp-form-row select,
+.hprt-receipt-page .hprt-rp-form-row textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d4d4d4;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.hprt-receipt-page .hprt-rp-form-row textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.hprt-receipt-page .hprt-rp-submit {
+    display: block;
+    width: 220px;
+    margin: 22px auto 0;
+    padding: 12px 24px;
+    background: #f36f2f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.hprt-receipt-page .hprt-rp-submit:hover {
+    background: #d85a1c;
+}
+
+@media screen and (max-width: 600px) {
+    .hprt-receipt-page .hprt-rp-inquiry-box {
+        padding: 24px 18px;
+    }
+}

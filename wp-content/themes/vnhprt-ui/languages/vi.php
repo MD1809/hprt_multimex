@@ -10,7 +10,7 @@ return [
     'nav.label_designer'      => 'Phần mềm thiết kế tem nhãn',
     'nav.solutions'           => 'Giải pháp',
     'nav.by_industry'         => 'Theo ngành nghề',
-    'nav.by_device'           => 'Theo dòng thiết bị',
+    'nav.by_device'           => 'Theo ứng dụng',
     'nav.contact'             => 'Liên hệ',
     'nav.about'               => 'Giới thiệu',
     'nav.about_us'            => 'Về chúng tôi',

@@ -1,0 +1,691 @@
+/* Instant Camera Landing Page - Scoped under .hprt-ic-page (matches hprt.com/Instant-Camera-Supplier/) */
+.hprt-ic-page {
+    background-color: #fff;
+    color: #222;
+    font-family: 'Inter', 'Noto Sans', Arial, sans-serif;
+}
+
+.hprt-ic-page ul,
+.hprt-ic-page ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hprt-ic-page a {
+    text-decoration: none;
+}
+
+.hprt-ic-page .INSTANT-CAMERA-TITLE h2 {
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #111;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.hprt-ic-page .INSTANT-CAMERA-TITLE-CHOOSE {
+    width: 100%;
+}
+
+.hprt-ic-page .INSTANT-CAMERA-TITLE-CHOOSE h2 {
+    padding: 50px 0;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.25;
+}
+
+/* 1. Banner */
+.hprt-ic-page .camera-banner {
+    width: 100%;
+    background-image: url('../images/instant-camera/banner-bg-04.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+.hprt-ic-page .camera-banner .banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 80%;
+    max-width: 1550px;
+    margin: 0 auto;
+    min-height: clamp(420px, 72vh, 760px);
+    padding: clamp(4rem, 9vw, 9rem) 0;
+    box-sizing: border-box;
+}
+
+.hprt-ic-page .camera-banner .banner-txt h1 {
+    font-size: clamp(1.75rem, 4.2vw, 3rem);
+    font-weight: bold;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hprt-ic-page .camera-banner .banner-desc {
+    margin: clamp(0.75rem, 1.6vw, 1.25rem) 0 0;
+    font-size: clamp(0.9375rem, 1.3vw, 1.1875rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 52ch;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hprt-ic-page .camera-banner .banner-contact {
+    display: block;
+    margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.hprt-ic-page .camera-banner .banner-contact a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    max-width: 100%;
+    padding: clamp(10px, 1.1vw, 15px) clamp(18px, 2.2vw, 28px);
+    font-size: clamp(0.9375rem, 1.6vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.25;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    color: #fff;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.hprt-ic-page .camera-banner .banner-contact a:hover {
+    background-color: #fff;
+    color: #111;
+    transform: translateY(-2px);
+}
+
+/* 2. About + Video */
+.hprt-ic-page .camera-about {
+    margin-top: 50px;
+}
+
+.hprt-ic-page .camera-about-TV {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 0 auto;
+    width: 80%;
+    max-width: 1550px;
+    padding: 50px 0;
+}
+
+.hprt-ic-page .camera-about-t {
+    width: 46%;
+}
+
+.hprt-ic-page .camera-about-t .INSTANT-CAMERA-TITLE-CHOOSE h2 {
+    padding: 20px 0;
+    color: #111;
+}
+
+.hprt-ic-page .camera-about-v {
+    width: 46%;
+    display: flex;
+    align-items: center;
+}
+
+.hprt-ic-page .camera-about-t p {
+    margin: 0 0 20px;
+    line-height: 1.5;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.hprt-ic-page .camera-about-t a {
+    color: #f36f2f;
+    font-weight: bold;
+}
+
+.hprt-ic-page .camera-about-t a:hover {
+    text-decoration: underline;
+}
+
+.hprt-ic-page .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background-image: url('../images/instant-camera/ytb-bg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.hprt-ic-page .video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 3. Best Selling Instant Cameras (3-column pastel grid) */
+.hprt-ic-page .product-ul-li {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin: 30px auto;
+    width: 80%;
+    max-width: 1550px;
+}
+
+.hprt-ic-page .product-ul-li li {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 70px;
+    box-sizing: border-box;
+}
+
+.hprt-ic-page .product-ul-li li .pro-img img {
+    width: 100%;
+    display: block;
+}
+
+.hprt-ic-page .product-ul-li li .pro-txt {
+    padding: 10px 0 50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hprt-ic-page .product-ul-li li .pro-txt p {
+    color: #636363;
+}
+
+.hprt-ic-page .product-ul-li li .pro-txt-top {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.hprt-ic-page .product-ul-li li .pro-txt-top h3 {
+    font-weight: bold;
+    font-size: 1.4rem;
+    color: #111;
+    margin: 10px 0 12px;
+}
+
+.hprt-ic-page .product-ul-li li .pro-txt-top p {
+    margin: 0 0 6px;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.hprt-ic-page .product-ul-li li .pro-txt-bottom {
+    padding: 20px 0;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.hprt-ic-page .product-ul-li li .pro-txt-bottom p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.hprt-ic-page .pro-learn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 20px;
+}
+
+.hprt-ic-page .pro-learn a {
+    color: #111;
+    padding: 10px 20px;
+    border: 1px solid #111;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: 20px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.hprt-ic-page .product-ul-li li:hover .pro-learn a {
+    padding: 10px 40px;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #111;
+}
+
+/* 4. Ideal Partners */
+.hprt-ic-page .section-partners {
+    padding: 86px 10px;
+    background: #f8fafc;
+}
+
+.hprt-ic-page .partners-container {
+    width: 80%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hprt-ic-page .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(255, 107, 74, 0.12);
+    color: #e55235;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+}
+
+.hprt-ic-page .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #ff6b4a;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+.hprt-ic-page .partners-container h2 {
+    font-size: 2.4rem;
+    color: #111;
+    margin: 0 0 12px;
+}
+
+.hprt-ic-page .partners-lead {
+    font-size: 19px;
+    color: #64748b;
+    max-width: 760px;
+    margin: 0 0 30px;
+    line-height: 1.55;
+}
+
+.hprt-ic-page .btn-partner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: 0.2s ease;
+    font-size: 15px;
+    background: #ff6b4a;
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(255, 107, 74, 0.26);
+}
+
+.hprt-ic-page .btn-partner:hover {
+    background: #e55235;
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+.hprt-ic-page .list-box {
+    display: grid;
+    gap: 12px;
+}
+
+.hprt-ic-page .list-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: #444;
+}
+
+.hprt-ic-page .list-row strong {
+    color: #111;
+}
+
+.hprt-ic-page .list-row .check {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 107, 74, 0.12);
+    color: #e55235;
+    font-weight: 900;
+    font-size: 13px;
+}
+
+/* 5. Why Choose Hanin Instant Camera? (Dark photo bg-1.jpg + white text + orange-bordered 01-04) */
+.hprt-ic-page .camera-choose {
+    width: 100%;
+    background-image: url('../images/instant-camera/bg-1.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 20px 0 40px;
+}
+
+.hprt-ic-page .camera-choose .INSTANT-CAMERA-TITLE-CHOOSE h2 {
+    color: #fff;
+}
+
+.hprt-ic-page .choose-ul-li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 30px auto 0;
+    width: 80%;
+    max-width: 1550px;
+    color: #fff;
+}
+
+.hprt-ic-page .choose-ul-li li {
+    width: 45%;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.hprt-ic-page .choose-num {
+    width: 10%;
+    flex-shrink: 0;
+}
+
+.hprt-ic-page .choose-num p {
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 22px;
+    border: 1px solid #f36f27;
+    border-radius: 5px;
+    color: #f36f2f;
+    text-align: center;
+}
+
+.hprt-ic-page .cho-txt {
+    width: 86%;
+}
+
+.hprt-ic-page .choose-ul-li li .cho-txt-top {
+    padding: 10px;
+    margin: 10px 0 0;
+    font-size: 22px;
+}
+
+.hprt-ic-page .choose-ul-li li .cho-txt-top h3 {
+    font-weight: bold;
+    color: #fff;
+    margin: 0;
+    font-size: 22px;
+}
+
+.hprt-ic-page .choose-ul-li li .cho-txt-bottom {
+    padding: 10px;
+}
+
+.hprt-ic-page .choose-ul-li li .cho-txt p {
+    color: #fff;
+    line-height: 1.45;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* 6. Use Cases (Capture Every Moment - #fefaf8, clean 3-column borderless photo cards) */
+.hprt-ic-page .camera-use {
+    background-color: #fefaf8;
+    padding-bottom: 30px;
+}
+
+.hprt-ic-page .use-ul-li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 30px auto;
+    width: 80%;
+    max-width: 1550px;
+}
+
+.hprt-ic-page .use-ul-li li {
+    width: 32%;
+    margin-bottom: 40px;
+}
+
+.hprt-ic-page .use-ul-li li img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+.hprt-ic-page .use-ul-li li .use-txt-top {
+    padding: 10px;
+    margin: 10px 0;
+    min-height: 65px;
+}
+
+.hprt-ic-page .use-ul-li li .use-txt-top h3 {
+    font-weight: bold;
+    color: #111;
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+.hprt-ic-page .use-ul-li li .use-txt-bottom {
+    padding: 10px;
+}
+
+.hprt-ic-page .use-ul-li li .use-txt p {
+    color: #636363;
+    font-size: 15.5px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 7. Retail Network CTA (#131029 deep navy, left-aligned) */
+.hprt-ic-page .camera-action {
+    background-color: #131029;
+}
+
+.hprt-ic-page .camera-contact {
+    color: #fff;
+    width: 80%;
+    margin: 0 auto;
+    padding: 100px 0;
+    max-width: 1550px;
+}
+
+.hprt-ic-page .camera-contact h3 {
+    font-size: 3.5rem;
+    margin: 0 0 36px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1.15;
+}
+
+.hprt-ic-page .camera-contact p {
+    font-size: 20px;
+    color: #fff;
+    margin: 0;
+}
+
+.hprt-ic-page .action-buttom {
+    margin: 50px 0 0;
+}
+
+.hprt-ic-page .action-buttom a {
+    font-size: 22px;
+    color: #fff;
+    padding: 10px 24px;
+    border: 1px solid #f36f3f;
+    border-radius: 5px;
+    background-color: #f36f3f;
+    transition: 0.5s;
+    display: inline-block;
+}
+
+.hprt-ic-page .action-buttom a:hover {
+    color: #111;
+    border: 1px solid #fff;
+    background-color: #fff;
+}
+
+/* 8. Inquiry Form */
+.hprt-ic-page .hprt-ic-inquiry {
+    background: #f5f6fa;
+    padding: 64px 24px;
+}
+
+.hprt-ic-page .hprt-ic-inquiry-box {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px 44px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.hprt-ic-page .hprt-ic-inquiry-box h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 28px;
+}
+
+.hprt-ic-page .hprt-ic-form-row {
+    margin-bottom: 18px;
+}
+
+.hprt-ic-page .hprt-ic-form-row label {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.hprt-ic-page .hprt-ic-form-row input,
+.hprt-ic-page .hprt-ic-form-row select,
+.hprt-ic-page .hprt-ic-form-row textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d8dce3;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #222;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.hprt-ic-page .hprt-ic-form-row textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.hprt-ic-page .hprt-ic-submit {
+    width: 100%;
+    padding: 13px 24px;
+    background-color: #f36f2f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+}
+
+.hprt-ic-page .hprt-ic-submit:hover {
+    opacity: 0.92;
+}
+
+/* Responsive */
+@media screen and (max-width: 1280px) {
+    .hprt-ic-page .camera-about-TV,
+    .hprt-ic-page .product-ul-li,
+    .hprt-ic-page .use-ul-li,
+    .hprt-ic-page .choose-ul-li,
+    .hprt-ic-page .camera-contact,
+    .hprt-ic-page .partners-container {
+        width: 90%;
+    }
+
+    .hprt-ic-page .product-ul-li {
+        grid-template-columns: 1fr;
+    }
+
+    .hprt-ic-page .choose-num {
+        width: 15%;
+    }
+
+    .hprt-ic-page .cho-txt {
+        width: 82%;
+    }
+}
+
+@media screen and (max-width: 980px) {
+    .hprt-ic-page .partners-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hprt-ic-page .camera-banner {
+        background-image: url('../images/instant-camera/banner-bg-04-m.png');
+    }
+
+    .hprt-ic-page .camera-banner .banner {
+        min-height: 360px;
+        width: 88%;
+    }
+
+    .hprt-ic-page .camera-about-t,
+    .hprt-ic-page .camera-about-v,
+    .hprt-ic-page .choose-ul-li li {
+        width: 100%;
+    }
+
+    .hprt-ic-page .use-ul-li {
+        width: 90%;
+    }
+
+    .hprt-ic-page .use-ul-li li {
+        width: 100%;
+    }
+
+    .hprt-ic-page .choose-num {
+        width: 20%;
+    }
+
+    .hprt-ic-page .cho-txt {
+        width: 76%;
+    }
+
+    .hprt-ic-page .INSTANT-CAMERA-TITLE h2,
+    .hprt-ic-page .INSTANT-CAMERA-TITLE-CHOOSE h2 {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    .hprt-ic-page .camera-contact h3 {
+        font-size: 2rem;
+    }
+
+    .hprt-ic-page .hprt-ic-inquiry-box {
+        padding: 28px 20px;
+    }
+}

@@ -1,0 +1,605 @@
+/* Additive Manufacturing Landing Page - Scoped under .hprt-am-page */
+.hprt-am-page {
+    background-color: #fff;
+    color: #222;
+    font-family: 'Inter', 'Noto Sans', Arial, sans-serif;
+}
+
+.hprt-am-page ul,
+.hprt-am-page ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hprt-am-page a {
+    text-decoration: none;
+}
+
+/* Banner */
+.hprt-am-page .banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hprt-am-page .banner img {
+    width: 100%;
+    display: block;
+}
+
+.hprt-am-page .banner img.img-2 {
+    display: none;
+}
+
+.hprt-am-page .banner h1 {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    margin: 0;
+    font-size: 3.4vw;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    max-width: 55%;
+    line-height: 1.15;
+}
+
+@media screen and (max-width: 768px) {
+    .hprt-am-page .banner img.img-1 {
+        display: none;
+    }
+
+    .hprt-am-page .banner img.img-2 {
+        display: block;
+    }
+
+    .hprt-am-page .banner h1 {
+        font-size: 28px;
+        max-width: 86%;
+        left: 7%;
+    }
+}
+
+/* Shared Section Title */
+.hprt-am-page .title-h2 {
+    text-align: center;
+    margin: 56px auto 28px;
+    padding: 0 20px;
+    max-width: 1200px;
+}
+
+.hprt-am-page .title-h2 h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.hprt-am-page .title-h2 i {
+    display: inline-block;
+    width: 110px;
+    height: 4px;
+    background-color: #f36f2f;
+    margin-top: 12px;
+}
+
+.hprt-am-page .title-h2 p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #555;
+    max-width: 900px;
+    margin: 14px auto 0;
+}
+
+/* Intro Service Text */
+.hprt-am-page .service {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.hprt-am-page .service-txt p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #333;
+    text-align: justify;
+    margin: 0 0 16px;
+}
+
+/* Classification Tabs */
+.hprt-am-page .Classification {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1240px;
+    margin: 32px auto 36px;
+    padding: 12px 24px;
+    background: #fff;
+    z-index: 20;
+}
+
+.hprt-am-page .Classification button.btn {
+    border: 1.5px solid #d9dce3;
+    background: #f7f8fa;
+    color: #222;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hprt-am-page .Classification button.btn:hover {
+    border-color: #f36f2f;
+    color: #f36f2f;
+}
+
+.hprt-am-page .Classification button.btn.selected {
+    background: #f36f2f;
+    border-color: #f36f2f;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(243, 111, 47, 0.25);
+}
+
+/* Category Panels */
+.hprt-am-page .category {
+    display: none;
+    max-width: 1240px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+}
+
+.hprt-am-page .category.active {
+    display: block;
+}
+
+/* Single Featured Product Card */
+.hprt-am-page .product-single {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: #f8f9fb;
+    border: 1px solid #eceef2;
+    border-radius: 16px;
+    padding: 36px 40px;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.hprt-am-page .product-single:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.hprt-am-page .product-single .product-img {
+    flex: 1 1 50%;
+    text-align: center;
+}
+
+.hprt-am-page .product-single .product-img img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.hprt-am-page .product-single .product-id {
+    flex: 1 1 50%;
+}
+
+.hprt-am-page .product-single h3,
+.hprt-am-page .product-2 h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111;
+    margin: 0 0 12px;
+}
+
+.hprt-am-page .product-single p,
+.hprt-am-page .product-2 p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #444;
+    margin: 0 0 22px;
+}
+
+.hprt-am-page .more span {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 1.5px solid #f36f2f;
+    color: #f36f2f;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.hprt-am-page a:hover .more span {
+    background: #f36f2f;
+    color: #fff;
+}
+
+/* 2-Column Product Cards */
+.hprt-am-page .Product-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.hprt-am-page .product-2 {
+    background: #f8f9fb;
+    border: 1px solid #eceef2;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.hprt-am-page .product-2:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.hprt-am-page .product-2 .product-img img {
+    width: 100%;
+    max-width: 360px;
+    height: 280px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+/* YouTube 2x2 Grid */
+.hprt-am-page .YTB {
+    max-width: 1240px;
+    margin: 56px auto;
+    padding: 0 24px;
+}
+
+.hprt-am-page .ytb ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.hprt-am-page .ytb ul li {
+    position: relative;
+    padding-bottom: 56.25%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.hprt-am-page .ytb ul li iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 3D Printing Technology & Application Scenarios (4-column image cards) */
+.hprt-am-page .technics {
+    max-width: 1240px;
+    margin: 48px auto;
+    padding: 0 24px;
+}
+
+.hprt-am-page .software-iot .iot {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.hprt-am-page .iot-only {
+    background: #f9f9fb;
+    border: 1px solid #eceef2;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hprt-am-page .iot-only:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+}
+
+.hprt-am-page .iot-only .only-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hprt-am-page .iot-only .only-txt {
+    padding: 18px 16px;
+}
+
+.hprt-am-page .iot-only .only-title h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 8px;
+    line-height: 1.35;
+}
+
+.hprt-am-page .iot-only .only-title p,
+.hprt-am-page .iot-only .only-p p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #555;
+    margin: 0;
+}
+
+/* Service Process */
+.hprt-am-page .Service-3d {
+    background: #f7f8fa;
+    padding: 24px 0 56px;
+    margin-top: 40px;
+}
+
+.hprt-am-page .service-h3,
+.hprt-am-page .software-h3 {
+    text-align: center;
+    margin: 32px auto 24px;
+    max-width: 900px;
+}
+
+.hprt-am-page .service-h3 h3,
+.hprt-am-page .software-h3 h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+}
+
+.hprt-am-page .service-h3 i,
+.hprt-am-page .software-h3 i {
+    display: inline-block;
+    width: 80px;
+    height: 3px;
+    background: #f36f2f;
+    margin-top: 10px;
+}
+
+.hprt-am-page .software-h3 p {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #444;
+    margin: 14px auto 0;
+}
+
+.hprt-am-page .service-process-img {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.hprt-am-page .service-process-img img {
+    width: 100%;
+    max-width: 1120px;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* Software Section */
+.hprt-am-page .Software-3d {
+    padding: 20px 24px 40px;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.hprt-am-page .software {
+    margin-bottom: 56px;
+}
+
+.hprt-am-page .software-bottom {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: #f9f9fb;
+    border: 1px solid #eceef2;
+    border-radius: 16px;
+    padding: 32px 36px;
+}
+
+.hprt-am-page .software-bottom .left {
+    flex: 1 1 50%;
+}
+
+.hprt-am-page .software-bottom .right {
+    flex: 1 1 50%;
+    text-align: center;
+}
+
+.hprt-am-page .software-bottom .software-img img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.hprt-am-page .software-bottom .left-txt h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 8px;
+}
+
+.hprt-am-page .software-bottom .left-txt p {
+    font-size: 15px;
+    color: #555;
+    margin: 0 0 22px;
+}
+
+.hprt-am-page .advantage {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.hprt-am-page .advantage-only {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #ececef;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.hprt-am-page .advantage-img img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+}
+
+.hprt-am-page .advantage-title h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+}
+
+.hprt-am-page .advantage-title p {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+}
+
+/* About 3D */
+.hprt-am-page .About-3d {
+    max-width: 1240px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+}
+
+.hprt-am-page .About-3d .about {
+    background: #f8f9fb;
+    border: 1px solid #eceef2;
+    border-radius: 16px;
+    padding: 36px 40px;
+}
+
+.hprt-am-page .About-3d .about-text p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #333;
+    text-align: justify;
+    margin: 0 0 16px;
+}
+
+.hprt-am-page .About-3d .about-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Inquiry Form */
+.hprt-am-page .hprt-am-inquiry {
+    background: #f5f6fa;
+    padding: 64px 24px;
+    margin-top: 24px;
+}
+
+.hprt-am-page .hprt-am-inquiry-box {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px 44px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.hprt-am-page .hprt-am-inquiry-box h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 28px;
+}
+
+.hprt-am-page .hprt-am-form-row {
+    margin-bottom: 18px;
+}
+
+.hprt-am-page .hprt-am-form-row label {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.hprt-am-page .hprt-am-form-row input,
+.hprt-am-page .hprt-am-form-row select,
+.hprt-am-page .hprt-am-form-row textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d8dce3;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #222;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.hprt-am-page .hprt-am-form-row textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.hprt-am-page .hprt-am-submit {
+    width: 100%;
+    padding: 13px 24px;
+    background-color: #f36f2f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+}
+
+.hprt-am-page .hprt-am-submit:hover {
+    opacity: 0.92;
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+    .hprt-am-page .product-single,
+    .hprt-am-page .software-bottom {
+        flex-direction: column;
+    }
+
+    .hprt-am-page .software-iot .iot {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hprt-am-page .title-h2 h2 {
+        font-size: 24px;
+    }
+
+    .hprt-am-page .Product-2,
+    .hprt-am-page .ytb ul,
+    .hprt-am-page .software-iot .iot,
+    .hprt-am-page .advantage {
+        grid-template-columns: 1fr;
+    }
+
+    .hprt-am-page .product-single,
+    .hprt-am-page .software-bottom,
+    .hprt-am-page .About-3d .about,
+    .hprt-am-page .hprt-am-inquiry-box {
+        padding: 24px 18px;
+    }
+}
