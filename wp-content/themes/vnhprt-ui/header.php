@@ -131,7 +131,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                             <li><a href="<?php echo esc_url(hprt_url('/ho-tro-tai-ve/')); ?>"><?php echo esc_html(hprt_t('nav.downloads')); ?></a></li>
                             <li><a href="<?php echo esc_url(hprt_url('/tai-ung-dung/')); ?>"><?php echo esc_html(hprt_t('nav.app_downloads')); ?></a></li>
                             <li><a href="http://herelinkdownload.hprt.com.cn/?lang=en-US#/" target="_blank" rel="noopener">Herelink</a></li>
-                            <li><a href="https://www.hprt.com/LabelDesigner-Detail" target="_blank" rel="noopener"><?php echo esc_html(hprt_t('nav.label_designer')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/phan-mem-thiet-ke-tem-nhan/')); ?>"><?php echo esc_html(hprt_t('nav.label_designer')); ?></a></li>
                         </ul>
                     </li>
 

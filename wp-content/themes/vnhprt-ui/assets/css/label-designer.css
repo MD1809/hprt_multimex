@@ -1,0 +1,96 @@
+/* Scoped styles for Label Designer page */
+.hprt-label-designer-page {
+    background: #fff;
+    margin-top: 70px;
+}
+
+.hprt-label-designer-page .img-box {
+    line-height: 0;
+    width: 100%;
+}
+
+.hprt-label-designer-page .img-box > img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hprt-label-designer-page .image1 {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hprt-label-designer-page .image1 > img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hprt-label-designer-page .image1 .image-info {
+    position: absolute;
+    top: 44%;
+    left: 6%;
+    transform: translateY(-50%);
+    width: 46%;
+    max-width: 720px;
+    z-index: 1;
+    line-height: 1.35;
+    color: #fff;
+}
+
+.hprt-label-designer-page .image1 .image-info h1 {
+    font-size: clamp(24px, 4.2vw, 70px);
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    color: #fff;
+    line-height: 1.15;
+}
+
+.hprt-label-designer-page .image1 .image-info .info {
+    font-size: clamp(13px, 1.75vw, 28px);
+    color: #fff;
+    margin-top: 18px;
+    line-height: 1.4;
+}
+
+.hprt-label-designer-page .image1 .image-info .info a {
+    color: #fff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.2s ease;
+}
+
+.hprt-label-designer-page .image1 .image-info .info a:hover {
+    opacity: 0.85;
+    text-decoration: underline;
+}
+
+.hprt-label-designer-page .image1 .image-info .info a img {
+    width: clamp(16px, 1.6vw, 25px);
+    height: clamp(16px, 1.6vw, 25px);
+    flex-shrink: 0;
+}
+
+.hprt-label-designer-page .image1 .image-info .info-note {
+    margin-top: 16px;
+    font-size: clamp(11px, 1.15vw, 20px);
+    color: rgba(255, 255, 255, 0.92);
+}
+
+@media screen and (max-width: 991px) {
+    .hprt-label-designer-page {
+        margin-top: 56px;
+    }
+    .hprt-label-designer-page .image1 > img {
+        min-height: 240px;
+        object-fit: cover;
+        object-position: right center;
+    }
+    .hprt-label-designer-page .image1 .image-info {
+        width: 82%;
+        top: 50%;
+    }
+}

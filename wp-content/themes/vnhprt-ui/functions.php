@@ -211,6 +211,33 @@ function hprt_product_url(string $vi_slug, string $fallback_vi_path = '/san-pham
     return hprt_url($fallback_vi_path);
 }
 
+/**
+ * Route legacy hprt_category archive URLs to their dedicated upgraded landing pages.
+ */
+add_filter('term_link', function ($url, $term, $taxonomy) {
+    if ($taxonomy !== 'hprt_category' || !($term instanceof WP_Term)) {
+        return $url;
+    }
+    if (in_array($term->slug, ['thiet-bi-in-tieu-dung', 'consumer-printers'], true)) {
+        return hprt_url('/dien-tu-tieu-dung/');
+    }
+    if (in_array($term->slug, ['may-in-det-ky-thuat-so', 'digital-textile-printers'], true)) {
+        return hprt_url('/may-in-det-ky-thuat-so/');
+    }
+    return $url;
+}, 10, 3);
+
+add_action('template_redirect', function () {
+    if (is_tax('hprt_category', ['thiet-bi-in-tieu-dung', 'consumer-printers'])) {
+        wp_safe_redirect(hprt_url('/dien-tu-tieu-dung/'), 301);
+        exit;
+    }
+    if (is_tax('hprt_category', ['may-in-det-ky-thuat-so', 'digital-textile-printers'])) {
+        wp_safe_redirect(hprt_url('/may-in-det-ky-thuat-so/'), 301);
+        exit;
+    }
+});
+
 function hprt_vn_site_asset(string $filename): string {
     $theme_path = HPRT_THEME_DIR . '/assets/images/' . $filename;
     if (file_exists($theme_path)) {
