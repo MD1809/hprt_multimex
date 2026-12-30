@@ -214,6 +214,31 @@ function hprt_vn_get_categories(): array {
     return $terms;
 }
 
+function hprt_vn_render_branch_options(bool $with_address = true): void {
+    $company  = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : [];
+    $branches = is_array($company['branches'] ?? null) ? $company['branches'] : [];
+    if (empty($branches)) {
+        echo '<option value="Trụ sở chính">Trụ sở chính</option>';
+        return;
+    }
+    foreach ($branches as $br) {
+        $region  = trim((string) ($br['region'] ?? ''));
+        $address = trim((string) ($br['address'] ?? ''));
+        $phone   = trim((string) ($br['phone'] ?? ''));
+        if ($region === '') {
+            continue;
+        }
+        $label = $region;
+        if ($with_address && $address !== '') {
+            $label .= ' – ' . $address;
+        }
+        if ($phone !== '') {
+            $label .= ' (' . $phone . ')';
+        }
+        echo '<option value="' . esc_attr($region) . '">' . esc_html($label) . '</option>';
+    }
+}
+
 function hprt_vn_breadcrumbs(): void {
     echo '<div class="crumbs" style="font-size: 14px; margin: 12px auto; max-width: 1440px; padding: 0 15px;">';
     echo '<span style="color: #f36f2f;"><a href="' . esc_url(hprt_url('/')) . '">' . esc_html(hprt_t('crumb.home')) . '</a> &nbsp;&gt;&nbsp;</span>';

@@ -345,9 +345,7 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
                         <li>
                             <span class="txt"><?php echo esc_html(hprt_t('contact.branch')); ?>: <i class="uc-orange">*</i></span>
                             <select class="uc-select" name="branch">
-                                <option value="Hà Nội"><?php echo esc_html(hprt_t('contact.branch_hn', 'Hà Nội – Lô 18 KĐT Định Công (0243.9949.888)')); ?></option>
-                                <option value="Đà Nẵng"><?php echo esc_html(hprt_t('contact.branch_dn_opt', 'Đà Nẵng – 276/5 Hải Phòng')); ?></option>
-                                <option value="TP. Hồ Chí Minh"><?php echo esc_html(hprt_t('contact.branch_hcm_opt', 'TP.HCM – 159/43/12 Bạch Đằng (0283.8826.668)')); ?></option>
+                                <?php hprt_vn_render_branch_options(true); ?>
                             </select>
                         </li>
                         <li>

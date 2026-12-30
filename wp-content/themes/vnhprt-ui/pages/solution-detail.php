@@ -91,9 +91,7 @@ if (!empty($sol_prods)) : ?>
                         <li><span class="txt"><?php echo esc_html(hprt_t('contact.email')); ?>:</span><input class="uc-input" name="email" type="email"></li>
                         <li><span class="txt"><?php echo esc_html(hprt_t('contact.branch')); ?>:</span>
                             <select class="uc-select" name="branch">
-                                <option value="Hà Nội"><?php echo esc_html(hprt_t('contact.branch_hn', 'Hà Nội (0243.9949.888)')); ?></option>
-                                <option value="Đà Nẵng"><?php echo esc_html(hprt_t('contact.branch_dn_opt', 'Đà Nẵng')); ?></option>
-                                <option value="TP. Hồ Chí Minh"><?php echo esc_html(hprt_t('contact.branch_hcm_opt', 'TP.HCM (0283.8826.668)')); ?></option>
+                                <?php hprt_vn_render_branch_options(false); ?>
                             </select>
                         </li>
                         <li><span class="txt"><?php echo esc_html(hprt_t('contact.message')); ?>: <i class="uc-orange">*</i></span><textarea class="uc-textarea" name="message" rows="5" required></textarea></li>

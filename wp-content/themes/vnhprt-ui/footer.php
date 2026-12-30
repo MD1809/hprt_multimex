@@ -159,9 +159,7 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
                     <li><input type="email" name="email" class="meInput" placeholder="<?php echo esc_attr(hprt_t('float.email_ph')); ?>"></li>
                     <li>
                         <select name="branch" class="meInput">
-                            <option value="Hà Nội">Hà Nội (0243.9949.888)</option>
-                            <option value="Đà Nẵng">Đà Nẵng</option>
-                            <option value="TP. Hồ Chí Minh">TP.HCM (0283.8826.668)</option>
+                            <?php hprt_vn_render_branch_options(false); ?>
                         </select>
                     </li>
                     <li><textarea name="message" class="meText" placeholder="<?php echo esc_attr(hprt_t('float.msg_ph')); ?>" required></textarea></li>
