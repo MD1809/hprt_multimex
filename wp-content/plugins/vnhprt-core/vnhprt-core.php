@@ -76,3 +76,42 @@ register_activation_hook(__FILE__, function () {
     hprt_vn_register_post_types();
     flush_rewrite_rules();
 });
+
+// Rewrite hardcoded localhost:8088 URLs when accessed via Cloudflare Tunnel / external host
+function hprt_vn_rewrite_local_urls($value) {
+    if (empty($_SERVER['HTTP_HOST'])) {
+        return $value;
+    }
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+    $origin = $scheme . $_SERVER['HTTP_HOST'];
+    if ($origin === 'http://localhost:8088') {
+        return $value;
+    }
+    if (is_string($value)) {
+        return str_replace(['http://localhost:8088', 'https://localhost:8088'], $origin, $value);
+    }
+    if (is_array($value)) {
+        foreach ($value as $k => $v) {
+            $value[$k] = hprt_vn_rewrite_local_urls($v);
+        }
+    }
+    return $value;
+}
+
+if (!empty($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] !== 'localhost:8088') {
+    foreach ([
+        'wp_get_attachment_url',
+        'the_content',
+        'style_loader_src',
+        'script_loader_src',
+        'option_hprt_vn_banners',
+        'option_hprt_vn_site_logo',
+        'option_hprt_vn_site_favicon',
+        'option_hprt_vn_apps_hero',
+        'option_hprt_vn_apps',
+        'option_hprt_vn_gallery_albums',
+        'option_hprt_vn_gallery_videos',
+    ] as $hprt_hook) {
+        add_filter($hprt_hook, 'hprt_vn_rewrite_local_urls', 99);
+    }
+}

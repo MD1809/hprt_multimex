@@ -53,15 +53,35 @@ $company = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : []
             </div>
 
             <div class="col-24 col-sm-7 item2" style="padding-bottom: 2rem;">
-                <?php $ft_en = (function_exists('hprt_lang') && hprt_lang() === 'en'); ?>
+                <?php
+                $ft_en = (function_exists('hprt_lang') && hprt_lang() === 'en');
+                $ft_branches = is_array($company['branches'] ?? null) ? $company['branches'] : [];
+                $ft_phones = [];
+                foreach ($ft_branches as $br) {
+                    $p = trim((string) ($br['phone'] ?? ''));
+                    if ($p !== '' && !in_array($p, $ft_phones, true)) {
+                        $ft_phones[] = $p;
+                    }
+                }
+                ?>
                 <div class="title"><?php echo esc_html(hprt_t('footer.contact_title')); ?></div>
-                <div class="txt"><?php echo esc_html($ft_en ? 'Multimex Vietnam General Trading & Service Co., Ltd.' : ($company['company_name'] ?? 'Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam')); ?></div>
-                <div class="txt3"><?php echo esc_html(hprt_t('contact.tax_id')); ?>: <?php echo esc_html($company['mst'] ?? '0107267493'); ?></div>
-                <div class="txt3"><?php echo $ft_en ? 'HN: Lot 18 Dinh Cong Urban Area, Hoang Mai Dist., Hanoi' : 'HN: Lô 18 Khu Đô Thị Định Công, Q. Hoàng Mai, Hà Nội'; ?></div>
-                <div class="txt3"><?php echo $ft_en ? 'DN: 276/5 Hai Phong St., Thanh Khe Dist., Da Nang' : 'ĐN: Số 276/5 đường Hải Phòng, Q. Thanh Khê, Đà Nẵng'; ?></div>
-                <div class="txt3"><?php echo $ft_en ? 'HCM: 159/43/12 Bach Dang St., Ward 2, Tan Binh Dist., HCMC' : 'HCM: Số 159/43/12 Bạch Đằng, P.2, Q. Tân Bình, TP.HCM'; ?></div>
-                <div class="txt" style="margin-top:8px;"><?php echo esc_html(hprt_t('contact.hotline')); ?>:</div>
-                <div class="txt3">(HN) 0243.9949.888 / (HCM) 0283.8826.668</div>
+                <?php if (!empty($company['company_name'])) : ?>
+                    <div class="txt"><?php echo esc_html($company['company_name']); ?></div>
+                <?php endif; ?>
+                <?php if (!empty($company['mst'])) : ?>
+                    <div class="txt3"><?php echo esc_html(hprt_t('contact.tax_id')); ?>: <?php echo esc_html($company['mst']); ?></div>
+                <?php endif; ?>
+                <?php foreach ($ft_branches as $br) :
+                    $br_reg  = trim((string) ($br['region'] ?? ''));
+                    $br_addr = trim((string) ($br['address'] ?? ''));
+                    if ($br_reg === '' && $br_addr === '') continue;
+                ?>
+                    <div class="txt3"><?php echo esc_html($br_reg !== '' ? ($br_reg . ': ' . $br_addr) : $br_addr); ?></div>
+                <?php endforeach; ?>
+                <?php if (!empty($ft_phones)) : ?>
+                    <div class="txt" style="margin-top:8px;"><?php echo esc_html(hprt_t('contact.hotline')); ?>:</div>
+                    <div class="txt3"><?php echo esc_html(implode(' / ', $ft_phones)); ?></div>
+                <?php endif; ?>
                 <div class="con">
                     <a class="share-item" href="https://www.linkedin.com/company/hanin-official/" target="_blank" rel="noopener">
                         <img src="<?php echo esc_url(hprt_image_url('icons/linkedin.png')); ?>" alt="LinkedIn">
