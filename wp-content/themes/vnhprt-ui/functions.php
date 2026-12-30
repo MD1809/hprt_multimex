@@ -182,8 +182,33 @@ function hprt_url(string $vi_path): string {
                 return (string) get_permalink($tr_id);
             }
         }
+    } elseif (strpos($clean, 'san-pham/') === 0) {
+        $slug = substr($clean, strlen('san-pham/'));
+        $p = get_page_by_path($slug, OBJECT, 'hprt_product');
+        if ($p instanceof WP_Post) {
+            $tr_id = pll_get_post($p->ID, $lang);
+            if ($tr_id) {
+                return (string) get_permalink($tr_id);
+            }
+        }
     }
     return home_url('/' . $lang . '/' . $clean . '/');
+}
+
+function hprt_product_url(string $vi_slug, string $fallback_vi_path = '/san-pham/'): string {
+    $lang = hprt_lang();
+    $clean = trim($vi_slug, '/');
+    $p = get_page_by_path($clean, OBJECT, 'hprt_product');
+    if ($p instanceof WP_Post) {
+        if ($lang !== 'vi' && function_exists('pll_get_post')) {
+            $tr_id = pll_get_post($p->ID, $lang);
+            if ($tr_id) {
+                return (string) get_permalink($tr_id);
+            }
+        }
+        return (string) get_permalink($p->ID);
+    }
+    return hprt_url($fallback_vi_path);
 }
 
 function hprt_vn_site_asset(string $filename): string {

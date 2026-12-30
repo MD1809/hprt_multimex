@@ -22,10 +22,10 @@ return [
     'nav.support'             => 'Hỗ trợ',
     'nav.printers'            => 'Máy in',
     'nav.industrial_printers' => 'Máy in công nghiệp',
-    'nav.consumer_elec'       => 'Thiết bị tiêu dùng',
+    'nav.consumer_elec'       => 'Điện tử tiêu dùng',
     'nav.commercial_equip'    => 'Thiết bị thương mại',
     'nav.scanners_pda'        => 'Máy quét & PDA',
-    'nav.mechanisms'          => 'Cơ cấu & Mô-đun',
+    'nav.mechanisms'          => 'Cơ chế & Mô-đun',
     'nav.search_placeholder'  => 'Tìm kiếm sản phẩm, model hoặc tài liệu...',
     'nav.search_mob_ph'       => 'Tìm sản phẩm...',
     'nav.search_btn'          => 'Tìm',
@@ -50,7 +50,7 @@ return [
     'cat.weigh_pack'          => 'Máy cân và đóng gói',
     'cat.scanner'             => 'Máy quét mã vạch',
     'cat.pda'                 => 'Thiết bị PDA',
-    'cat.mechanism'           => 'Cơ cấu đầu in nhiệt',
+    'cat.mechanism'           => 'Cơ chế máy in',
 
     // Footer & Floating
     'footer.about_title'      => 'Về HPRT Việt Nam',

@@ -314,7 +314,7 @@ body:not(.home) .uc-productDetail-1-filter .crumbs {
     margin-top: 60px;
     margin-bottom: 0 !important;
     background: linear-gradient(120deg, #e7ded3 0%, #f5efe7 55%, #f2ebe1 100%);
-    min-height: 360px;
+    min-height: 440px;
     display: flex;
     align-items: center;
     padding: 64px 0 !important;
@@ -322,19 +322,19 @@ body:not(.home) .uc-productDetail-1-filter .crumbs {
 }
 .hprt-cat-banner.has-custom-banner {
     background-size: cover;
-    background-position: center;
+    background-position: center bottom;
     background-repeat: no-repeat;
-    min-height: 400px;
+    min-height: 540px;
     display: flex;
     align-items: flex-start;
-    padding: 64px 0 !important;
+    padding: 72px 0 !important;
     position: relative;
 }
 .hprt-cat-banner.has-custom-banner::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(247, 243, 237, 0.88) 0%, rgba(247, 243, 237, 0.45) 45%, rgba(247, 243, 237, 0) 75%);
+    background: linear-gradient(90deg, rgba(247, 243, 237, 0.45) 0%, rgba(247, 243, 237, 0.18) 32%, rgba(247, 243, 237, 0) 52%);
     pointer-events: none;
 }
 .hprt-cat-banner.has-custom-banner .container {
@@ -589,6 +589,7 @@ body:not(.home) .uc-productDetail-1-filter .crumbs {
 }
 @media (max-width: 767px) {
     .hprt-cat-banner { padding: 28px 0 !important; min-height: auto; }
+    .hprt-cat-banner.has-custom-banner { min-height: 280px; padding: 36px 0 !important; }
     .hprt-cat-banner-copy h1 { font-size: 26px; }
     .hprt-cat-banner-media { grid-template-columns: repeat(2, 1fr); }
     .hprt-pf-row { flex-direction: column; gap: 6px; }
@@ -1642,4 +1643,558 @@ body:not(.home) .uc-productDetail-1-filter .crumbs {
     font-weight: 500;
     box-shadow: none;
 }
+
+/* =========================================================
+   Printer Mechanism Landing Page (/co-che-may-in/)
+   Scoped under .hprt-mech-page
+   ========================================================= */
+.hprt-mech-page {
+    background: #ffffff;
+    color: #333333;
+    padding-bottom: 60px;
+}
+.hprt-mech-page ul,
+.hprt-mech-page ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.hprt-mech-page a {
+    text-decoration: none;
+}
+.hprt-mech-page .banner {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    margin-top: 60px;
+}
+.hprt-mech-page .banner img {
+    width: 100%;
+    height: auto;
+    vertical-align: middle;
+    display: block;
+}
+.hprt-mech-page .banner img.banner-m {
+    display: none;
+}
+.hprt-mech-page .banner-txt {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    color: #ffffff;
+    text-align: left;
+    width: 80%;
+}
+.hprt-mech-page .banner h1 {
+    font-size: clamp(24px, 3.6vw, 52px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    color: #ffffff;
+}
+.hprt-mech-page .banner p {
+    width: 60%;
+    font-size: clamp(14px, 1.8vw, 24px);
+    margin-top: 20px;
+    color: #ffffff;
+    line-height: 1.4;
+}
+.hprt-mech-page .banner-contact {
+    margin-top: 3.5vw;
+}
+.hprt-mech-page .banner-txt a span {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid #bb0007;
+    background-color: #bb0007;
+    color: #ffffff;
+    font-size: clamp(14px, 1.3vw, 20px);
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+.hprt-mech-page .banner-txt a:hover span {
+    background-color: #990006;
+    border-color: #990006;
+}
+.hprt-mech-page .title {
+    text-align: center;
+    width: 80%;
+    max-width: 1350px;
+    margin: 0 auto;
+}
+.hprt-mech-page .title h2 {
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 600;
+    margin-top: 50px;
+    color: #bb0007;
+}
+.hprt-mech-page .title p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 10px auto 20px;
+    color: #444444;
+}
+.hprt-mech-page .title i {
+    width: 75px;
+    height: 2px;
+    background: #bb0007;
+    display: block;
+    margin: 16px auto 20px;
+}
+.hprt-mech-page .title-Product {
+    text-align: center;
+    width: 80%;
+    max-width: 1350px;
+    margin: 0 auto;
+}
+.hprt-mech-page .title-Product h2 {
+    font-size: clamp(24px, 2.5vw, 38px);
+    color: #222222;
+    font-weight: 700;
+    margin-top: 50px;
+    margin-bottom: 16px;
+}
+.hprt-mech-page .title-Product i {
+    width: 75px;
+    height: 2px;
+    background: #bb0007;
+    display: block;
+    margin: 14px auto 20px;
+}
+.hprt-mech-page .short-about p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #444444;
+    margin: 0 0 18px;
+}
+.hprt-mech-page .title-1 {
+    text-align: left;
+    margin: 20px auto;
+}
+.hprt-mech-page .title-1 h2 {
+    font-size: clamp(20px, 1.9vw, 28px);
+    color: #222222;
+    font-weight: 600;
+    margin-top: 40px;
+}
+.hprt-mech-page .title-1 i {
+    width: 100%;
+    height: 1px;
+    background: #bb0007;
+    display: block;
+    margin: 14px auto 20px;
+}
+.hprt-mech-page .container_1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #ffffff;
+    padding: 28px;
+    width: 80%;
+    margin: 16px auto 0;
+    max-width: 1350px;
+    align-items: center;
+    border: 2px solid #f5f5f5;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+.hprt-mech-page .Product .container_1 {
+    flex-direction: row-reverse;
+}
+.hprt-mech-page .content {
+    width: 52%;
+    padding-right: 20px;
+    box-sizing: border-box;
+}
+.hprt-mech-page .content h3 {
+    font-size: 26px;
+    color: #bb0007;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+.hprt-mech-page .content p {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+.hprt-mech-page .content ul li {
+    font-size: 15.5px;
+    color: #333333;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.5;
+}
+.hprt-mech-page .content ul li::before {
+    content: "●";
+    color: #111111;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+.hprt-mech-page .container_1 a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #bb0007;
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    border: 2px solid #bb0007;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+.hprt-mech-page .container_1 a:hover {
+    background-color: #ffffff;
+    color: #bb0007;
+}
+.hprt-mech-page .image {
+    width: 42%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+.hprt-mech-page .image-oem {
+    width: 36%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+.hprt-mech-page .image img,
+.hprt-mech-page .image-oem img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+.hprt-mech-page .itt-Others {
+    width: 80%;
+    max-width: 1350px;
+    margin: 20px auto 0;
+}
+.hprt-mech-page .itt-Why {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1350px;
+}
+.hprt-mech-page .itt-why {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.hprt-mech-page .itt-whys {
+    width: 31%;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    background: #ffffff;
+}
+.hprt-mech-page .itt-whys img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    display: block;
+}
+.hprt-mech-page .itt-whys h3 {
+    color: #bb0007;
+    font-size: 18px;
+    margin: 12px 14px 8px;
+    text-align: left;
+}
+.hprt-mech-page .itt-whys p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 14px 10px;
+    color: #444444;
+}
+.hprt-mech-page .itt-whys-1 {
+    width: 48%;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+.hprt-mech-page .itt-whys-1 img {
+    width: 100%;
+    height: auto;
+}
+.hprt-mech-page .itt-whys-1 h3 {
+    color: #bb0007;
+    font-size: 18px;
+    margin: 8px 0 10px;
+    text-align: left;
+}
+.hprt-mech-page .itt-whys-1 p {
+    font-size: 15.5px;
+    line-height: 1.55;
+    margin: 0 0 8px;
+    color: #444444;
+}
+.hprt-mech-page .itt-whys2 {
+    width: 24%;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #ffffff;
+}
+.hprt-mech-page .itt-whys2 img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    display: block;
+}
+.hprt-mech-page .itt-whys2 h3 {
+    color: #bb0007;
+    font-size: 17px;
+    margin: 12px 10px;
+    text-align: center;
+}
+.hprt-mech-page .pt-Others {
+    width: 80%;
+    margin: 0 auto;
+    max-width: 1350px;
+}
+.hprt-mech-page .pt-other {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 16px;
+}
+.hprt-mech-page .pt-others {
+    width: 31%;
+    text-align: center;
+}
+.hprt-mech-page .pt-others-1 {
+    width: 22%;
+    text-align: center;
+}
+.hprt-mech-page .pt-others img,
+.hprt-mech-page .pt-others-1 img {
+    width: 100%;
+    height: auto;
+    margin-top: 3%;
+    border-radius: 10px;
+    display: block;
+}
+.hprt-mech-page .pt-others h3,
+.hprt-mech-page .pt-others-1 h3 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    color: #222222;
+}
+.hprt-mech-page .pt-others p,
+.hprt-mech-page .pt-others-1 p {
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-size: 15px;
+    color: #555555;
+}
+.hprt-mech-page .Applications {
+    width: 80%;
+    margin: 0 auto;
+    max-width: 1350px;
+}
+.hprt-mech-page .applications {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+.hprt-mech-page .Applications-T {
+    width: 45%;
+}
+.hprt-mech-page .Applications-TXT p {
+    margin: 16px auto;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #444444;
+}
+.hprt-mech-page .applications-img {
+    width: 50%;
+}
+.hprt-mech-page .applications-img img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+    display: block;
+    margin: 0 auto;
+}
+.hprt-mech-page .FAQ-QA {
+    width: 65%;
+    margin: 24px auto 48px;
+    max-width: 1250px;
+}
+.hprt-mech-page .FAQ-QA h2 {
+    margin: 20px auto;
+    font-size: clamp(22px, 2vw, 30px);
+    color: #222222;
+}
+.hprt-mech-page .faq-section {
+    margin-bottom: 14px;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+.hprt-mech-page .faq-section:hover {
+    background-color: #f7f7f7;
+}
+.hprt-mech-page .faq-title {
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 16px;
+    color: #222222;
+}
+.hprt-mech-page .faq-title i.fa::before {
+    color: #002fa7;
+    content: "\f067";
+    font-family: "Font Awesome 5 Free", FontAwesome, sans-serif;
+    font-weight: 900;
+    font-style: normal;
+}
+.hprt-mech-page .faq-title.open i.fa::before {
+    color: #002fa7;
+    content: "\f068";
+}
+.hprt-mech-page .faq-content {
+    display: none;
+    width: 92%;
+    margin: 0 auto 16px;
+}
+.hprt-mech-page .faq-content p {
+    margin: 8px 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #444444;
+}
+.hprt-mech-page .hprt-mech-inquiry {
+    width: 80%;
+    max-width: 1100px;
+    margin: 48px auto 0;
+    padding: 36px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+}
+.hprt-mech-page .hprt-mech-inquiry h2 {
+    text-align: center;
+    color: #bb0007;
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+.hprt-mech-page .hprt-mech-inquiry-sub {
+    text-align: center;
+    color: #555555;
+    font-size: 15px;
+    margin: 0 0 24px;
+}
+.hprt-mech-page .hprt-mech-inquiry .hprt-quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.hprt-mech-page .hprt-mech-inquiry .hprt-quote-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.hprt-mech-page .hprt-mech-inquiry .hprt-quote-field.full {
+    grid-column: 1 / -1;
+}
+.hprt-mech-page .hprt-mech-inquiry label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+.hprt-mech-page .hprt-mech-inquiry input,
+.hprt-mech-page .hprt-mech-inquiry select,
+.hprt-mech-page .hprt-mech-inquiry textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+.hprt-mech-page .hprt-mech-inquiry button[type="submit"] {
+    background: #bb0007;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.hprt-mech-page .hprt-mech-inquiry button[type="submit"]:hover {
+    background: #990006;
+}
+@media screen and (max-width: 768px) {
+    .hprt-mech-page .banner {
+        margin-top: 50px;
+    }
+    .hprt-mech-page .banner img.banner-p {
+        display: none;
+    }
+    .hprt-mech-page .banner img.banner-m {
+        display: block;
+    }
+    .hprt-mech-page .banner p {
+        width: 75%;
+        margin-top: 10px;
+    }
+    .hprt-mech-page .title,
+    .hprt-mech-page .title-Product,
+    .hprt-mech-page .container_1,
+    .hprt-mech-page .itt-Others,
+    .hprt-mech-page .pt-Others,
+    .hprt-mech-page .Applications,
+    .hprt-mech-page .hprt-mech-inquiry {
+        width: 92%;
+    }
+    .hprt-mech-page .container_1 {
+        padding: 16px;
+    }
+    .hprt-mech-page .content,
+    .hprt-mech-page .image,
+    .hprt-mech-page .image-oem,
+    .hprt-mech-page .Applications-T,
+    .hprt-mech-page .applications-img {
+        width: 100%;
+        padding-right: 0;
+    }
+    .hprt-mech-page .itt-whys,
+    .hprt-mech-page .itt-whys-1,
+    .hprt-mech-page .itt-whys2 {
+        width: 100%;
+    }
+    .hprt-mech-page .pt-others,
+    .hprt-mech-page .pt-others-1 {
+        width: 47%;
+    }
+    .hprt-mech-page .FAQ-QA {
+        width: 92%;
+    }
+    .hprt-mech-page .hprt-mech-inquiry {
+        padding: 20px;
+    }
+    .hprt-mech-page .hprt-mech-inquiry .hprt-quote-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 

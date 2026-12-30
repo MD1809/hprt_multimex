@@ -1,0 +1,756 @@
+/* Scoped styles for OEM/ODM Manufacturer page */
+.hprt-oem-page {
+    background: #fff;
+    color: #111;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.hprt-oem-page *,
+.hprt-oem-page *::before,
+.hprt-oem-page *::after {
+    box-sizing: border-box;
+}
+
+.hprt-oem-page ul,
+.hprt-oem-page ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hprt-oem-page a {
+    text-decoration: none;
+}
+
+/* Banner */
+.hprt-oem-page .banner {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    margin-top: 60px;
+    overflow: hidden;
+}
+
+.hprt-oem-page .banner-img img {
+    width: 100%;
+    height: auto;
+    vertical-align: middle;
+    display: block;
+}
+
+.hprt-oem-page .banner h1,
+.hprt-oem-page .banner h3,
+.hprt-oem-page .banner p {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    width: 86%;
+    margin: 0;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hprt-oem-page .banner h1 {
+    top: 20%;
+    font-size: clamp(24px, 4.2vw, 60px);
+    font-weight: 800;
+}
+
+.hprt-oem-page .banner h3 {
+    top: 40%;
+    font-size: clamp(16px, 2.8vw, 40px);
+    font-weight: 700;
+}
+
+.hprt-oem-page .banner p {
+    top: 53%;
+    font-size: clamp(12px, 1.8vw, 24px);
+    font-weight: 400;
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-oem-page .banner {
+        margin-top: 50px;
+    }
+    .hprt-oem-page .banner-img img {
+        min-height: 220px;
+        object-fit: cover;
+    }
+    .hprt-oem-page .banner h1 { top: 18%; }
+    .hprt-oem-page .banner h3 { top: 42%; }
+    .hprt-oem-page .banner p { top: 60%; }
+}
+
+/* Titles */
+.hprt-oem-page .title {
+    text-align: center;
+    margin: 20px auto;
+}
+
+.hprt-oem-page .title-1 {
+    text-align: left;
+    margin: 20px auto;
+}
+
+.hprt-oem-page .title h2 {
+    font-size: clamp(24px, 2.6vw, 40px);
+    color: #333;
+    font-weight: 700;
+    margin-top: 50px;
+}
+
+.hprt-oem-page .title-1 h2 {
+    font-size: clamp(20px, 2vw, 30px);
+    color: #333;
+    font-weight: 700;
+    margin-top: 40px;
+}
+
+.hprt-oem-page .text-product p,
+.hprt-oem-page .short-about p {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #444;
+    margin: 0 auto 12px;
+}
+
+.hprt-oem-page .title i {
+    width: 75px;
+    height: 2px;
+    background: #f36f2f;
+    display: block;
+    margin: 18px auto 20px;
+}
+
+.hprt-oem-page .title-1 i {
+    width: 100%;
+    height: 1px;
+    background: #f36f2f;
+    display: block;
+    margin: 18px auto 20px;
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-oem-page .title h2 {
+        font-size: 24px;
+        margin-top: 24px;
+    }
+    .hprt-oem-page .text-product p,
+    .hprt-oem-page .short-about p {
+        font-size: 15px;
+    }
+    .hprt-oem-page .title-1 h2 {
+        font-size: 20px;
+        margin-top: 30px;
+    }
+}
+
+/* Leading Manufacturer 5-card grid */
+.hprt-oem-page .about-index {
+    width: 80%;
+    max-width: 1300px;
+    margin: 30px auto;
+}
+
+.hprt-oem-page .about-img {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.hprt-oem-page .about-img a {
+    color: #111;
+    display: block;
+}
+
+.hprt-oem-page .about-img li {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+    padding: 10px;
+    background: #fff;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hprt-oem-page .about-img li:hover {
+    transform: translateY(-4px);
+    border-color: #f36f2f;
+}
+
+.hprt-oem-page .about-img li img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 6px;
+}
+
+.hprt-oem-page .about-img .text p {
+    font-size: 17px;
+    margin: 12px 0 4px;
+    text-align: center;
+    color: #111;
+}
+
+.hprt-oem-page .Flower-learn {
+    text-align: center;
+    width: 220px;
+    border: 1px solid #f36f2f;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 32px auto;
+    font-size: 16px;
+    background-color: #f36f2f;
+    transition: all 0.2s ease;
+}
+
+.hprt-oem-page .Flower-learn a {
+    color: #fff;
+    display: block;
+}
+
+.hprt-oem-page .Flower-learn:hover {
+    background-color: #fff;
+}
+
+.hprt-oem-page .Flower-learn:hover a {
+    color: #f36f2f;
+}
+
+@media screen and (max-width: 992px) {
+    .hprt-oem-page .about-index { width: 92%; }
+    .hprt-oem-page .about-img { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media screen and (max-width: 640px) {
+    .hprt-oem-page .about-img { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Video & Trusted By */
+.hprt-oem-page .video {
+    background-color: #eee;
+    padding: 20px 0 10px;
+}
+
+.hprt-oem-page .video-ytb {
+    width: 80%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.hprt-oem-page .about-youtube {
+    width: 80%;
+    margin: 30px auto;
+}
+
+.hprt-oem-page .youtube iframe {
+    width: 100%;
+    height: 550px;
+    border: none;
+    border-radius: 10px;
+    display: block;
+}
+
+.hprt-oem-page .Trusted {
+    background-color: #eee;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 16px 30px;
+    gap: 16px;
+}
+
+.hprt-oem-page .Trusted-img {
+    width: 48px;
+    display: flex;
+    align-items: center;
+}
+
+.hprt-oem-page .Trusted-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hprt-oem-page .trusted {
+    width: 55%;
+    max-width: 760px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.hprt-oem-page .trusted li {
+    font-size: 18px;
+    color: #222;
+}
+
+@media screen and (max-width: 767px) {
+    .hprt-oem-page .video-ytb { width: 92%; }
+    .hprt-oem-page .about-youtube { width: 100%; }
+    .hprt-oem-page .youtube iframe { height: 260px; }
+    .hprt-oem-page .trusted { width: 100%; justify-content: center; }
+    .hprt-oem-page .trusted li { font-size: 15px; }
+}
+
+/* 6-Step OEM/ODM Service & Why Choose Us */
+.hprt-oem-page .itt-Others {
+    width: 80%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+.hprt-oem-page .itt-other {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.hprt-oem-page .itt-others {
+    border: 1px solid #f36f2f;
+    border-radius: 10px;
+    padding: 16px;
+    background: #fff;
+}
+
+.hprt-oem-page .itt-Other h3,
+.hprt-oem-page .itt-others h3 {
+    color: #f36f2f;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 6px 0 10px;
+}
+
+.hprt-oem-page .itt-others p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #333;
+    margin: 0;
+}
+
+.hprt-oem-page .itt-Why {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.hprt-oem-page .itt-why {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.hprt-oem-page .itt-whys {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding-bottom: 16px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.hprt-oem-page .itt-whys img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hprt-oem-page .itt-whys h3 {
+    color: #f36f2f;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 12px 12px 8px;
+    text-align: center;
+    min-height: 48px;
+}
+
+.hprt-oem-page .itt-whys p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 4px 14px;
+    color: #444;
+}
+
+@media screen and (max-width: 992px) {
+    .hprt-oem-page .itt-Others { width: 92%; }
+    .hprt-oem-page .itt-other { grid-template-columns: repeat(2, 1fr); }
+    .hprt-oem-page .itt-why { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media screen and (max-width: 640px) {
+    .hprt-oem-page .itt-other,
+    .hprt-oem-page .itt-why { grid-template-columns: 1fr; }
+}
+
+/* Full Line of Printers (9-card grid) */
+.hprt-oem-page .about-index-product {
+    width: 80%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+.hprt-oem-page .about-img-FULL {
+    width: 100%;
+    margin: 24px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.hprt-oem-page .about-img-FULL a {
+    color: #111;
+    display: block;
+}
+
+.hprt-oem-page .about-img-FULL li {
+    overflow: hidden;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 15px;
+    background: #fff;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hprt-oem-page .about-img-FULL li:hover {
+    border-color: #f36f2f;
+    transform: translateY(-3px);
+}
+
+.hprt-oem-page .about-img-FULL li:hover a {
+    color: #f36f2f;
+}
+
+.hprt-oem-page .about-img-FULL li img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.hprt-oem-page .about-img-FULL .text h3 {
+    margin: 14px 0 4px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+@media screen and (max-width: 992px) {
+    .hprt-oem-page .about-index-product { width: 92%; }
+    .hprt-oem-page .about-img-FULL { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media screen and (max-width: 640px) {
+    .hprt-oem-page .about-img-FULL { grid-template-columns: 1fr; }
+}
+
+/* Partner CTA */
+.hprt-oem-page .Contact-us {
+    width: 80%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+.hprt-oem-page .contact {
+    width: 100%;
+    margin: 20px auto 0;
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    color: #fff;
+    text-align: center;
+    padding: 56px 24px;
+    border-radius: 16px;
+}
+
+.hprt-oem-page .contact h2 {
+    font-size: clamp(22px, 2.5vw, 36px);
+    font-weight: 700;
+    margin: 0;
+    color: #fff;
+}
+
+.hprt-oem-page .contact-us {
+    width: 240px;
+    margin: 28px auto 0;
+    background-color: #f36f2f;
+    border-radius: 10px;
+    border: 2px solid #f36f2f;
+    transition: all 0.2s ease;
+}
+
+.hprt-oem-page .contact-us a {
+    display: block;
+    padding: 12px 20px;
+    color: #fff;
+    font-size: 18px;
+}
+
+.hprt-oem-page .contact-us:hover {
+    background-color: #fff;
+}
+
+.hprt-oem-page .contact-us:hover a {
+    color: #f36f2f;
+}
+
+@media screen and (max-width: 992px) {
+    .hprt-oem-page .Contact-us { width: 92%; }
+}
+
+/* FAQ Accordion */
+.hprt-oem-page .hprt-faq {
+    padding: 48px 0;
+    max-width: 1300px;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.hprt-oem-page .hprt-faq-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    background: #fff;
+    transition: border-color 0.25s ease;
+}
+
+.hprt-oem-page .hprt-faq-item.active {
+    border-color: #f97316;
+}
+
+.hprt-oem-page .hprt-faq-question {
+    width: 100%;
+    padding: 18px 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #f97316;
+    text-align: left;
+}
+
+.hprt-oem-page .hprt-faq-icon {
+    font-size: 22px;
+    transition: transform 0.35s ease;
+    margin-left: 12px;
+    flex-shrink: 0;
+}
+
+.hprt-oem-page .hprt-faq-item.active .hprt-faq-icon {
+    transform: rotate(45deg);
+}
+
+.hprt-oem-page .hprt-faq-answer-wrapper {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.35s ease;
+}
+
+.hprt-oem-page .hprt-faq-answer {
+    padding: 0 20px 18px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hprt-oem-page .hprt-faq-item.active .hprt-faq-answer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hprt-oem-page .hprt-faq-answer p,
+.hprt-oem-page .hprt-faq-answer li {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #374151;
+    margin: 0 0 8px;
+}
+
+@media (max-width: 992px) {
+    .hprt-oem-page .hprt-faq { width: 92%; }
+}
+
+/* Facilities, Product Test, Certification */
+.hprt-oem-page .pt-Others {
+    width: 80%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+.hprt-oem-page .pt-other {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hprt-oem-page .pt-others {
+    width: calc(50% - 10px);
+    text-align: center;
+}
+
+.hprt-oem-page .pt-others-1 {
+    width: calc(25% - 15px);
+    text-align: center;
+}
+
+.hprt-oem-page .pt-others img,
+.hprt-oem-page .pt-others-1 img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
+
+@media screen and (max-width: 992px) {
+    .hprt-oem-page .pt-Others { width: 92%; }
+    .hprt-oem-page .pt-others-1 { width: calc(50% - 10px); }
+}
+
+@media screen and (max-width: 640px) {
+    .hprt-oem-page .pt-others { width: 100%; }
+}
+
+/* Quality Control Procedure */
+.hprt-oem-page .Applications {
+    width: 80%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+.hprt-oem-page .applications {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.hprt-oem-page .Applications-T {
+    width: 45%;
+}
+
+.hprt-oem-page .Applications-TXT p {
+    margin: 18px auto;
+    line-height: 1.65;
+    font-size: 16px;
+    color: #333;
+}
+
+.hprt-oem-page .applications-img {
+    width: 50%;
+}
+
+.hprt-oem-page .applications-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+@media screen and (max-width: 992px) {
+    .hprt-oem-page .Applications { width: 92%; }
+    .hprt-oem-page .Applications-T,
+    .hprt-oem-page .applications-img { width: 100%; }
+}
+
+/* Dynamic Inquiry Form */
+.hprt-oem-inquiry {
+    background: #fff;
+    padding: 64px 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.hprt-oem-inquiry-card {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+}
+
+.hprt-oem-inquiry-card h2 {
+    margin: 0 0 8px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.hprt-oem-inquiry-sub {
+    margin: 0 0 26px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.hprt-oem-inquiry .hprt-quote-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.hprt-oem-inquiry .hprt-quote-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.hprt-oem-inquiry .hprt-quote-field.full {
+    grid-column: 1 / -1;
+}
+
+.hprt-oem-inquiry .hprt-quote-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.hprt-oem-inquiry .hprt-quote-field input,
+.hprt-oem-inquiry .hprt-quote-field select,
+.hprt-oem-inquiry .hprt-quote-field textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    background: #fff;
+    color: #111827;
+}
+
+.hprt-oem-inquiry .hprt-quote-field input:focus,
+.hprt-oem-inquiry .hprt-quote-field select:focus,
+.hprt-oem-inquiry .hprt-quote-field textarea:focus {
+    outline: none;
+    border-color: #f36f2f;
+    box-shadow: 0 0 0 3px rgba(243, 111, 47, 0.16);
+}
+
+.hprt-oem-inquiry button[type="submit"] {
+    background: #f36f2f;
+    color: #fff;
+    border: none;
+    border-radius: 9999px;
+    padding: 12px 36px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.hprt-oem-inquiry button[type="submit"]:hover {
+    background: #d65a1e;
+}
+
+@media (max-width: 640px) {
+    .hprt-oem-inquiry-card { padding: 24px 18px; }
+    .hprt-oem-inquiry .hprt-quote-grid { grid-template-columns: 1fr; }
+}

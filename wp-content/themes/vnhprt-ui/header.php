@@ -81,7 +81,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                                     <div class="hprt-nav-mega-col" style="padding-top:10px;">
                                         <h3><?php echo esc_html(hprt_t('nav.industrial_printers')); ?></h3>
                                         <ul>
-                                            <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-det-ky-thuat-so/')); ?>"><?php echo esc_html(hprt_t('cat.textile')); ?></a></li>
+                                            <li><a href="<?php echo esc_url(hprt_url('/may-in-det-ky-thuat-so/')); ?>"><?php echo esc_html(hprt_t('cat.textile')); ?></a></li>
                                             <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>"><?php echo esc_html(hprt_t('cat.3d')); ?></a></li>
                                             <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-truyen-nhiet-tto/')); ?>"><?php echo esc_html(hprt_t('cat.tto')); ?></a></li>
                                         </ul>
@@ -91,12 +91,12 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                                 <div class="hprt-nav-mega-col">
                                     <h3><?php echo esc_html(hprt_t('nav.consumer_elec')); ?></h3>
                                     <ul>
-                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('cat.instant_cam')); ?></a></li>
-                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('cat.photo_printer')); ?></a></li>
-                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('cat.portable_a4')); ?></a></li>
-                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('cat.pocket_label')); ?></a></li>
-                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>"><?php echo esc_html(hprt_t('cat.fdm_3d')); ?></a></li>
-                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>"><?php echo esc_html(hprt_t('cat.shipping_label')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/dien-tu-tieu-dung/') . '#instant-camera'); ?>"><?php echo esc_html(hprt_t('cat.instant_cam')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/dien-tu-tieu-dung/') . '#photo-printers'); ?>"><?php echo esc_html(hprt_t('cat.photo_printer')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/dien-tu-tieu-dung/') . '#document-printers'); ?>"><?php echo esc_html(hprt_t('cat.portable_a4')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/dien-tu-tieu-dung/') . '#portable-label-printers'); ?>"><?php echo esc_html(hprt_t('cat.pocket_label')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/dien-tu-tieu-dung/') . '#commercial-3d-printers'); ?>"><?php echo esc_html(hprt_t('cat.fdm_3d')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/dien-tu-tieu-dung/') . '#logistics-label-printers'); ?>"><?php echo esc_html(hprt_t('cat.shipping_label')); ?></a></li>
                                     </ul>
                                 </div>
 
@@ -104,7 +104,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                                     <h3><?php echo esc_html(hprt_t('nav.commercial_equip')); ?></h3>
                                     <ul>
                                         <li><a href="<?php echo esc_url(hprt_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>"><?php echo esc_html(hprt_t('cat.scale')); ?></a></li>
-                                        <li><a href="<?php echo esc_url(hprt_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>"><?php echo esc_html(hprt_t('cat.weigh_pack')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/may-can-va-dong-goi/')); ?>"><?php echo esc_html(hprt_t('cat.weigh_pack')); ?></a></li>
                                     </ul>
                                     <h3 class="mt-4"><?php echo esc_html(hprt_t('nav.scanners_pda')); ?></h3>
                                     <ul>
@@ -114,10 +114,9 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                                 </div>
 
                                 <div class="hprt-nav-mega-col">
-                                    <h3><?php echo esc_html(hprt_t('nav.products')); ?></h3>
+                                    <h3><?php echo esc_html(hprt_t('nav.mechanisms')); ?></h3>
                                     <ul>
-                                        <li><a href="<?php echo esc_url(get_post_type_archive_link('hprt_product')); ?>"><?php echo esc_html(hprt_t('nav.all_products')); ?> (<?php echo (int) wp_count_posts('hprt_product')->publish; ?>)</a></li>
-                                        <li><a href="<?php echo esc_url(hprt_url('/lien-he/')); ?>"><?php echo esc_html(hprt_t('prod.request_quote')); ?></a></li>
+                                        <li><a href="<?php echo esc_url(hprt_url('/co-che-may-in/')); ?>"><?php echo esc_html(hprt_t('cat.mechanism')); ?></a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -313,7 +312,7 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                             <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-hoa-don-pos/')); ?>">Máy in hóa đơn POS</a></li>
                             <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-ma-vach-tem-nhan/')); ?>">Máy in mã vạch / nhãn</a></li>
                             <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-di-dong/')); ?>">Máy in di động</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-det-ky-thuat-so/')); ?>">Máy in dệt kỹ thuật số</a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/may-in-det-ky-thuat-so/')); ?>">Máy in dệt kỹ thuật số</a></li>
                             <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-3d-cong-nghiep/')); ?>">Máy in 3D công nghiệp</a></li>
                             <li><a href="<?php echo esc_url(home_url('/danh-muc/may-in-truyen-nhiet-tto/')); ?>">Máy in TTO</a></li>
                         </ul>
@@ -326,7 +325,8 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                             <li><a href="<?php echo esc_url(home_url('/danh-muc/may-quet-ma-vach/')); ?>">Máy quét mã vạch</a></li>
                             <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-kiem-kho-pda/')); ?>">Thiết bị PDA &amp; RFID</a></li>
                             <li><a href="<?php echo esc_url(home_url('/danh-muc/can-dien-tu-thuong-mai/')); ?>">Cân thương mại</a></li>
-                            <li><a href="<?php echo esc_url(home_url('/danh-muc/thiet-bi-in-tieu-dung/')); ?>">Máy in ảnh &amp; Tiêu dùng</a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/may-can-va-dong-goi/')); ?>"><?php echo esc_html(hprt_t('cat.weigh_pack')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/dien-tu-tieu-dung/')); ?>"><?php echo esc_html(hprt_t('nav.consumer_elec')); ?></a></li>
                         </ul>
                     </div>
                 </li>
