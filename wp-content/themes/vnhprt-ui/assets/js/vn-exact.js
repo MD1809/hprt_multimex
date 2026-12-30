@@ -118,13 +118,13 @@ jQuery(function ($) {
         e.preventDefault();
         $('#onlineService').stop(true, true).slideDown(220);
         $('#floatShow').hide();
-        $('#floatHide').show();
+        $('#floatHide').css('display', 'flex');
     });
     $('#floatHide').on('click', function (e) {
         e.preventDefault();
         $('#onlineService').stop(true, true).slideUp(220);
         $('#floatHide').hide();
-        $('#floatShow').show();
+        $('#floatShow').css('display', 'flex');
     });
 
     if (localStorage.getItem('hprt_vn_cookie_ok') === '1') {
