@@ -81,6 +81,17 @@ add_filter('manage_edit-hprt_industry_columns', function (array $cols): array {
     return $cols;
 });
 
+foreach (['hprt_category', 'hprt_industry'] as $hprt_col_tax) {
+    add_filter('manage_edit-' . $hprt_col_tax . '_columns', function (array $cols): array {
+        foreach (array_keys($cols) as $k) {
+            if (strpos((string) $k, 'language_') === 0) {
+                unset($cols[$k]);
+            }
+        }
+        return $cols;
+    }, 999);
+}
+
 add_filter('manage_hprt_category_custom_column', function (string $content, string $col, int $term_id): string {
     if ($col !== 'hprt_cat_img') {
         return $content;
@@ -114,6 +125,10 @@ add_action('pre_get_terms', function (WP_Term_Query $query): void {
     $in_tax_screen = is_admin() && $pagenow === 'edit-tags.php';
     $is_list_query = $in_tax_screen && empty($query->query_vars['hprt_is_dropdown']);
 
+    if ($is_list_query && !isset($_GET['lang']) && empty($query->query_vars['lang']) && function_exists('hprt_admin_lang')) {
+        $query->query_vars['lang'] = hprt_admin_lang();
+    }
+
     $meta_query = (array) ($query->query_vars['meta_query'] ?? []);
     if ($is_list_query && hprt_vn_is_viewing_tax_trash()) {
         $meta_query[] = [
@@ -140,16 +155,19 @@ add_action('admin_notices', function (): void {
         return;
     }
 
+    $admin_lang = function_exists('hprt_admin_lang') ? hprt_admin_lang() : 'vi';
     $all_terms = get_terms([
         'taxonomy'               => $taxonomy,
         'hide_empty'             => false,
         'hprt_skip_trash_filter' => true,
+        'lang'                   => $admin_lang,
         'fields'                 => 'ids',
     ]);
     $trashed_terms = get_terms([
         'taxonomy'               => $taxonomy,
         'hide_empty'             => false,
         'hprt_skip_trash_filter' => true,
+        'lang'                   => $admin_lang,
         'meta_key'               => '_hprt_trashed',
         'meta_value'             => '1',
         'fields'                 => 'ids',
@@ -307,7 +325,7 @@ add_action('wp_ajax_hprt_get_term', function (): void {
     }
 
     wp_send_json_success([
-        'term_id'      => $term->term_id,
+        'term_id'      => (int) $term->term_id,
         'name'         => html_entity_decode($term->name, ENT_QUOTES, 'UTF-8'),
         'slug'         => $term->slug,
         'parent'       => (int) $term->parent,
@@ -365,8 +383,9 @@ add_action('admin_footer', function (): void {
     if (!in_array($taxonomy, hprt_vn_managed_taxonomies(), true)) {
         return;
     }
-    $is_cat = $taxonomy === 'hprt_category';
-    $title  = $is_cat ? 'Chỉnh sửa danh mục sản phẩm' : 'Chỉnh sửa ngành ứng dụng';
+    $is_cat     = $taxonomy === 'hprt_category';
+    $title      = $is_cat ? 'Chỉnh sửa danh mục sản phẩm' : 'Chỉnh sửa ngành ứng dụng';
+    $admin_lang = function_exists('hprt_admin_lang') ? hprt_admin_lang() : 'vi';
     ?>
     <div id="hprt-edit-term-modal" class="hprt-term-modal" aria-hidden="true">
         <div class="hprt-term-modal-dialog <?php echo $is_cat ? 'is-wide' : ''; ?>">
@@ -380,16 +399,16 @@ add_action('admin_footer', function (): void {
                 <div class="<?php echo $is_cat ? 'hprt-edit-term-grid' : ''; ?>">
                     <div class="hprt-edit-term-fields">
                         <div class="form-field">
-                            <label for="hprt-edit-term-name">Tên</label>
+                            <label for="hprt-edit-term-name"><?php echo $admin_lang === 'en' ? 'Name' : 'Tên'; ?></label>
                             <input type="text" id="hprt-edit-term-name" name="name" required>
                         </div>
                         <div class="form-field">
-                            <label for="hprt-edit-term-slug">Đường dẫn</label>
+                            <label for="hprt-edit-term-slug"><?php echo $admin_lang === 'en' ? 'Slug' : 'Đường dẫn'; ?></label>
                             <input type="text" id="hprt-edit-term-slug" name="slug">
                         </div>
                         <?php if ($is_cat) : ?>
                             <div class="form-field">
-                                <label for="hprt-edit-term-parent">Danh mục cha</label>
+                                <label for="hprt-edit-term-parent"><?php echo $admin_lang === 'en' ? 'Parent Category' : 'Danh mục cha'; ?></label>
                                 <?php
                                 wp_dropdown_categories([
                                     'taxonomy'          => 'hprt_category',
@@ -398,28 +417,29 @@ add_action('admin_footer', function (): void {
                                     'id'                => 'hprt-edit-term-parent',
                                     'orderby'           => 'name',
                                     'hierarchical'      => 1,
-                                    'show_option_none'  => 'Trống',
+                                    'show_option_none'  => $admin_lang === 'en' ? 'None' : 'Trống',
                                     'option_none_value' => '0',
+                                    'lang'              => $admin_lang,
                                 ]);
                                 ?>
                             </div>
                         <?php endif; ?>
                         <div class="form-field">
-                            <label for="hprt-edit-term-desc">Mô tả</label>
+                            <label for="hprt-edit-term-desc"><?php echo $admin_lang === 'en' ? 'Description' : 'Mô tả'; ?></label>
                             <textarea id="hprt-edit-term-desc" name="description" rows="4"></textarea>
                         </div>
                     </div>
                     <?php if ($is_cat) : ?>
                         <div class="form-field hprt-cat-banner-field">
-                            <label for="hprt_edit_cat_banner_image">Ảnh Banner danh mục</label>
-                            <?php hprt_vn_render_banner_uploader('hprt_edit_cat_banner_image', 'hprt_cat_banner_image', '', 'Để trống sẽ dùng lưới 4 ảnh sản phẩm mặc định'); ?>
+                            <label for="hprt_edit_cat_banner_image"><?php echo $admin_lang === 'en' ? 'Category Banner Image' : 'Ảnh Banner danh mục'; ?></label>
+                            <?php hprt_vn_render_banner_uploader('hprt_edit_cat_banner_image', 'hprt_cat_banner_image', '', $admin_lang === 'en' ? 'Leave blank to use default 4-product grid' : 'Để trống sẽ dùng lưới 4 ảnh sản phẩm mặc định'); ?>
                         </div>
                     <?php endif; ?>
                 </div>
                 <p class="submit hprt-edit-term-submit">
                     <span class="hprt-edit-term-msg" id="hprt-edit-term-msg"></span>
-                    <button type="button" class="button" id="hprt-edit-term-cancel">Hủy</button>
-                    <button type="submit" class="button button-primary" id="hprt-edit-term-save">Cập nhật</button>
+                    <button type="button" class="button" id="hprt-edit-term-cancel"><?php echo $admin_lang === 'en' ? 'Cancel' : 'Hủy'; ?></button>
+                    <button type="submit" class="button button-primary" id="hprt-edit-term-save"><?php echo $admin_lang === 'en' ? 'Update' : 'Cập nhật'; ?></button>
                 </p>
             </form>
         </div>

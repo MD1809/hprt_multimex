@@ -50,6 +50,78 @@ function hprt_admin_t(string $key, string $fallback = ''): string {
     return $fallback !== '' ? $fallback : $key;
 }
 
+add_action('admin_post_hprt_switch_admin_lang', function (): void {
+    if (!current_user_can('edit_posts')) {
+        wp_die('Không có quyền thực hiện.');
+    }
+    check_admin_referer('hprt_switch_admin_lang');
+
+    $target  = (($_GET['lang'] ?? '') === 'en') ? 'en' : 'vi';
+    $user_id = get_current_user_id();
+    if ($user_id > 0) {
+        update_user_meta($user_id, 'locale', $target === 'en' ? 'en_US' : 'vi');
+        update_user_meta($user_id, 'pll_filter_content', $target);
+    }
+
+    $redirect = isset($_GET['redirect_to']) ? esc_url_raw(wp_unslash((string) $_GET['redirect_to'])) : admin_url();
+    if ($redirect === '') {
+        $redirect = admin_url();
+    }
+    wp_safe_redirect($redirect);
+    exit;
+});
+
+add_action('init', function (): void {
+    if (!is_admin() || wp_doing_ajax() || isset($_GET['lang'])) {
+        return;
+    }
+    $uid = get_current_user_id();
+    if ($uid > 0) {
+        $target = hprt_admin_lang();
+        if (get_user_meta($uid, 'pll_filter_content', true) !== $target) {
+            update_user_meta($uid, 'pll_filter_content', $target);
+        }
+    }
+}, 1);
+
+add_action('pre_get_posts', function (\WP_Query $query): void {
+    global $pagenow;
+    if (!is_admin() || !$query->is_main_query() || $pagenow !== 'edit.php') {
+        return;
+    }
+    $pt = (string) $query->get('post_type');
+    if ($pt === '') {
+        $pt = 'post';
+    }
+    $polylang_pts = ['post', 'hprt_product', 'hprt_solution', 'hprt_brand', 'hprt_policy'];
+    if (in_array($pt, $polylang_pts, true) && !isset($_GET['lang']) && (string) $query->get('lang') === '') {
+        $query->set('lang', hprt_admin_lang());
+    }
+});
+
+$hprt_strip_pll_cols = function (array $cols): array {
+    foreach (array_keys($cols) as $k) {
+        if (strpos((string) $k, 'language_') === 0) {
+            unset($cols[$k]);
+        }
+    }
+    return $cols;
+};
+add_filter('manage_posts_columns', $hprt_strip_pll_cols, PHP_INT_MAX);
+foreach (['post', 'hprt_product', 'hprt_solution', 'hprt_brand', 'hprt_policy'] as $hprt_pl_pt) {
+    add_filter('manage_' . $hprt_pl_pt . '_posts_columns', $hprt_strip_pll_cols, PHP_INT_MAX);
+    add_filter('manage_edit-' . $hprt_pl_pt . '_columns', $hprt_strip_pll_cols, PHP_INT_MAX);
+    add_filter('views_edit-' . $hprt_pl_pt, function (array $views): array {
+        $lang = hprt_admin_lang();
+        $lang_view = $views[$lang] ?? ($views['pll_' . $lang] ?? '');
+        if (isset($views['all']) && $lang_view !== '' && preg_match('/<span class="count">\([^)]+\)<\/span>/', $lang_view, $m)) {
+            $views['all'] = preg_replace('/<span class="count">\([^)]+\)<\/span>/', $m[0], $views['all'], 1);
+        }
+        unset($views['vi'], $views['en'], $views['pll_vi'], $views['pll_en']);
+        return $views;
+    }, PHP_INT_MAX);
+}
+
 require_once HPRT_VN_CORE_PATH . 'models/CompanyInfo.php';
 require_once HPRT_VN_CORE_PATH . 'models/PostTypes.php';
 require_once HPRT_VN_CORE_PATH . 'models/ProductMeta.php';

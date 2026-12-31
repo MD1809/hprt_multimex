@@ -9,16 +9,17 @@ add_action('wp_ajax_nopriv_hprt_submit_quote', 'hprt_vn_handle_quote_submission'
 function hprt_vn_handle_quote_submission(): void {
     check_ajax_referer('hprt_vn_quote_nonce', 'nonce');
 
-    $name    = sanitize_text_field($_POST['full_name'] ?? '');
-    $phone   = sanitize_text_field($_POST['phone'] ?? '');
-    $email   = sanitize_email($_POST['email'] ?? '');
-    $company = sanitize_text_field($_POST['company'] ?? '');
-    $topic   = sanitize_text_field($_POST['topic'] ?? 'Yêu cầu báo giá sản phẩm');
-    $product = sanitize_text_field($_POST['product_name'] ?? '');
-    $branch  = sanitize_text_field($_POST['branch'] ?? 'Hà Nội');
-    $message = sanitize_textarea_field($_POST['message'] ?? '');
+    $name      = sanitize_text_field($_POST['full_name'] ?? '');
+    $phone     = sanitize_text_field($_POST['phone'] ?? '');
+    $raw_email = trim(wp_unslash((string) ($_POST['email'] ?? '')));
+    $email     = sanitize_email($raw_email);
+    $company   = sanitize_text_field($_POST['company'] ?? '');
+    $topic     = sanitize_text_field($_POST['topic'] ?? 'Yêu cầu báo giá sản phẩm');
+    $product   = sanitize_text_field($_POST['product_name'] ?? '');
+    $branch    = sanitize_text_field($_POST['branch'] ?? 'Hà Nội');
+    $message   = trim(sanitize_textarea_field($_POST['message'] ?? ''));
 
-    if ($name === '' || ($phone === '' && $email === '')) {
+    if ($name === '' || ($phone === '' && $raw_email === '')) {
         wp_send_json_error(['message' => 'Vui lòng nhập họ tên và số điện thoại hoặc email liên hệ.'], 400);
     }
 
@@ -26,8 +27,12 @@ function hprt_vn_handle_quote_submission(): void {
         wp_send_json_error(['message' => 'Số điện thoại không hợp lệ. Vui lòng nhập 8–15 chữ số.'], 400);
     }
 
-    if ($email !== '' && !is_email($email)) {
+    if ($raw_email !== '' && (!is_email($raw_email) || $email === '')) {
         wp_send_json_error(['message' => 'Địa chỉ email không hợp lệ.'], 400);
+    }
+
+    if ($message === '') {
+        wp_send_json_error(['message' => 'Vui lòng nhập nội dung yêu cầu.'], 400);
     }
 
     $title = sprintf('[%s] %s - %s', $branch, $name, $product ?: $topic);
