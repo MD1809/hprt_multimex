@@ -1,0 +1,507 @@
+/* About HPRT Page - Scoped under .hprt-about-page */
+.hprt-about-page {
+    background-color: #fff;
+    color: #222;
+    font-family: 'Inter', 'Noto Sans', Arial, sans-serif;
+}
+
+.hprt-about-page a {
+    text-decoration: none;
+}
+
+.hprt-about-page .g-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.hprt-about-page .g-title h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: inherit;
+    text-transform: uppercase;
+}
+
+.hprt-about-page .g-title p {
+    font-size: 1.05rem;
+    color: inherit;
+    opacity: 0.85;
+    margin: 0;
+}
+
+/* Banner & Sub-navigation Bar */
+.hprt-about-page .g-bannerBoxLink {
+    height: 400px;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.hprt-about-page .g-bannerBoxLink .menu {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    padding: 0.65rem 1rem;
+    line-height: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
+}
+
+.hprt-about-page .g-bannerBoxLink .menu a {
+    color: #fff;
+    padding: 0.25rem 1.25rem;
+    font-size: 15px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hprt-about-page .g-bannerBoxLink .menu a:hover,
+.hprt-about-page .g-bannerBoxLink .menu a.on {
+    color: #f36f2f;
+    font-weight: 700;
+    border-bottom-color: #f36f2f;
+}
+
+/* 1. WHO ARE WE */
+.hprt-about-page .uc-about-1 {
+    background: #f5f6f8;
+    padding: 3rem 1.5rem;
+}
+
+.hprt-about-page .uc-about-1 .about-card {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 2.5rem 3.5rem 4rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+}
+
+.hprt-about-page .uc-about-1 .logo {
+    width: 10rem;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.hprt-about-page .uc-about-1 .intro {
+    font-size: 1rem;
+    line-height: 1.85;
+    text-align: justify;
+    color: #333;
+}
+
+.hprt-about-page .uc-about-1 .intro p {
+    margin: 0 0 14px;
+}
+
+.hprt-about-page .uc-about-1 .intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* 2. Video */
+.hprt-about-page .uc-about-7 {
+    background: #0d0f14;
+    padding: 3.5rem 1.5rem;
+    color: #fff;
+}
+
+.hprt-about-page .uc-about-7 .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hprt-about-page .uc-about-7 .g-title {
+    color: #fff;
+}
+
+.hprt-about-page .uc-about-7 .video-frame {
+    position: relative;
+    width: 100%;
+    padding-bottom: 50%;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hprt-about-page .uc-about-7 .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 3. WHY HPRT */
+.hprt-about-page .uc-index-4 {
+    background: #f8f9fb;
+    padding: 3.5rem 1.5rem;
+}
+
+.hprt-about-page .uc-index-4 .about-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.hprt-about-page .uc-index-4 .list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.hprt-about-page .uc-index-4 .item {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.hprt-about-page .uc-index-4 .item .img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.hprt-about-page .uc-index-4 .item .img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hprt-about-page .uc-index-4 .item h3 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #f36f2f;
+    margin: 18px 0 8px;
+}
+
+.hprt-about-page .uc-index-4 .item .info {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #444;
+    padding: 0 16px;
+}
+
+/* 4. Manufacturing */
+.hprt-about-page .uc-about-3 {
+    background: #fff;
+    padding: 3.5rem 1.5rem;
+}
+
+.hprt-about-page .uc-about-3 .mfg-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.hprt-about-page .uc-about-3 .title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 12px;
+}
+
+.hprt-about-page .uc-about-3 .title .txt {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    color: #222;
+}
+
+.hprt-about-page .uc-about-3 .title i {
+    background: linear-gradient(to right, rgba(243, 111, 47, 0.65) 0%, #f36f2f 100%);
+    width: 5rem;
+    height: 5rem;
+    border-radius: 100%;
+    display: block;
+    color: #fff;
+    line-height: 5rem;
+    font-size: 2rem;
+    font-style: normal;
+    margin: 0 -0.4rem;
+    opacity: 0.9;
+}
+
+.hprt-about-page .uc-about-3 table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.hprt-about-page .uc-about-3 th {
+    background-color: #cccccc;
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+    border: #fff 1px solid;
+    padding: 0.75rem;
+}
+
+.hprt-about-page .uc-about-3 td {
+    height: 2.5rem;
+    text-align: center;
+    padding: 0.65rem;
+    color: #333;
+    border-bottom: #cccccc 1px solid;
+    border-left: #eee 1px solid;
+    font-weight: bold;
+}
+
+.hprt-about-page .uc-about-3 tr td:first-child {
+    border-left: none;
+    text-align: left;
+    padding-left: 12px;
+    font-weight: normal;
+}
+
+.hprt-about-page .uc-about-3 .img img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+/* 5. Company Culture */
+.hprt-about-page .uc-about-4 {
+    background: #f5f6f8;
+    padding: 3.5rem 1.5rem;
+}
+
+.hprt-about-page .uc-about-4 .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hprt-about-page .uc-about-4 .list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.hprt-about-page .uc-about-4 .list .item {
+    text-align: center;
+    line-height: 1.6;
+    background: #fff;
+    padding: 32px 24px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.hprt-about-page .uc-about-4 .list img {
+    display: block;
+    margin: 0 auto;
+    width: 5rem;
+    height: auto;
+}
+
+.hprt-about-page .uc-about-4 .list h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 1rem 0 0.6rem;
+    margin: 0;
+    color: #111;
+}
+
+.hprt-about-page .uc-about-4 .list p {
+    font-size: 15px;
+    color: #444;
+    margin: 0;
+}
+
+/* 6. Core Value */
+.hprt-about-page .uc-about-5 {
+    background: #fff;
+}
+
+.hprt-about-page .uc-about-5 .split-grid {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    align-items: stretch;
+}
+
+.hprt-about-page .uc-about-5 .img-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hprt-about-page .uc-about-5 .intro {
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 3rem 3.5rem;
+}
+
+.hprt-about-page .uc-about-5 .list .item {
+    margin-top: 1.75rem;
+    padding-left: 2rem;
+}
+
+.hprt-about-page .uc-about-5 .list .item:first-child {
+    margin-top: 0;
+}
+
+.hprt-about-page .uc-about-5 .list h3 {
+    font-size: 1.35rem;
+    font-weight: bold;
+    margin: 0 0 0.4rem;
+    position: relative;
+    color: #f36f2f;
+    text-decoration: underline;
+}
+
+.hprt-about-page .uc-about-5 .list h3::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    margin-top: -4px;
+    background-color: #f36f2f;
+    border-radius: 100%;
+}
+
+.hprt-about-page .uc-about-5 .list p {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #444;
+    margin: 0;
+}
+
+/* 7. Organization */
+.hprt-about-page .uc-about-6 {
+    background: #f5f6f8;
+}
+
+.hprt-about-page .uc-about-6 .split-grid {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: stretch;
+}
+
+.hprt-about-page .uc-about-6 .intro {
+    background-color: #fff;
+    padding: 3rem 3.5rem;
+    position: relative;
+}
+
+.hprt-about-page .uc-about-6 .list .item {
+    margin-top: 1.75rem;
+    padding-left: 2rem;
+}
+
+.hprt-about-page .uc-about-6 .list .item:first-child {
+    margin-top: 0;
+}
+
+.hprt-about-page .uc-about-6 .list h3 {
+    font-size: 1.35rem;
+    font-weight: bold;
+    margin: 0 0 0.4rem;
+    position: relative;
+    color: #111;
+}
+
+.hprt-about-page .uc-about-6 .list h3::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    margin-top: -4px;
+    background-color: #999;
+    border-radius: 100%;
+}
+
+.hprt-about-page .uc-about-6 .list p {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #444;
+    margin: 0;
+}
+
+.hprt-about-page .uc-about-6 .tag-box {
+    margin-top: 2rem;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 100%;
+}
+
+.hprt-about-page .uc-about-6 .tag-box .uc-tag {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    line-height: 1.6;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 0.85rem 1.25rem;
+    background-color: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    border-left: 4px solid #f36f2f;
+}
+
+.hprt-about-page .uc-about-6 .img-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+    .hprt-about-page .uc-index-4 .list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hprt-about-page .uc-about-3 .mfg-grid,
+    .hprt-about-page .uc-about-5 .split-grid,
+    .hprt-about-page .uc-about-6 .split-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hprt-about-page .g-bannerBoxLink {
+        height: 280px;
+    }
+
+    .hprt-about-page .uc-about-1 .about-card,
+    .hprt-about-page .uc-about-5 .intro,
+    .hprt-about-page .uc-about-6 .intro {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .hprt-about-page .uc-index-4 .list,
+    .hprt-about-page .uc-about-4 .list {
+        grid-template-columns: 1fr;
+    }
+
+    .hprt-about-page .g-title h2 {
+        font-size: 1.75rem;
+    }
+}

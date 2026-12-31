@@ -424,33 +424,12 @@ $pairs = $is_en ? array(
     </section>
 
     <!-- Section 9: Dynamic Quote Form -->
-    <section id="inquiry-form" class="container-fluid uc-contact-1">
-        <div class="container">
-            <div class="row">
-                <div class="col-24 mail-box">
-                    <form class="hprt-ajax-quote-form" method="post">
-                        <input type="hidden" name="action" value="hprt_submit_quote">
-                        <input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('hprt_vn_quote_nonce')); ?>">
-                        <input type="hidden" name="product_name" value="DA188SL POS - Position Printing Machine">
-                        <h3><?php echo esc_html($is_en ? 'SEND INQUIRY NOW' : 'GỬI YÊU CẦU TƯ VẤN & BÁO GIÁ'); ?></h3>
-                        <ul>
-                            <li><span class="txt"><?php echo esc_html(hprt_t('contact.fullname')); ?>: <i class="uc-orange">*</i></span><input class="uc-input" name="full_name" type="text" required></li>
-                            <li><span class="txt"><?php echo esc_html(hprt_t('contact.phone')); ?>: <i class="uc-orange">*</i></span><input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" required></li>
-                            <li><span class="txt"><?php echo esc_html(hprt_t('contact.email')); ?>:</span><input class="uc-input" name="email" type="email"></li>
-                            <li><span class="txt"><?php echo esc_html(hprt_t('contact.branch')); ?>:</span>
-                                <select class="uc-select" name="branch">
-                                    <?php hprt_vn_render_branch_options(false); ?>
-                                </select>
-                            </li>
-                            <li><span class="txt"><?php echo esc_html(hprt_t('contact.message')); ?>: <i class="uc-orange">*</i></span><textarea class="uc-textarea" name="message" rows="5" required></textarea></li>
-                            <li><span class="txt">&nbsp;</span><input type="submit" value="<?php echo esc_attr(hprt_t('contact.submit')); ?>" class="uc-btn orange"></li>
-                        </ul>
-                        <div class="hprt-ajax-feedback"></div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+    <?php
+    get_template_part('template-parts/inquiry-form', null, array(
+        'section_id'      => 'inquiry-form',
+        'default_product' => 'DA188SL POS - Position Printing Machine',
+    ));
+    ?>
 </main>
 
 <script>

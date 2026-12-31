@@ -325,59 +325,10 @@ if ($current_term && function_exists('hprt_vn_get_category_banner')) {
     </div>
 </section>
 
-<section class="container-fluid uc-contact-1">
-    <div class="container">
-        <div class="row">
-            <div class="col-24 col-sm-24 mail-box">
-                <form class="hprt-ajax-quote-form" method="post">
-                    <input type="hidden" name="action" value="hprt_submit_quote">
-                    <input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('hprt_vn_quote_nonce')); ?>">
-                    <h3><?php echo esc_html(hprt_t('sol.quote_title', 'Gửi yêu cầu tư vấn & báo giá tại Việt Nam')); ?></h3>
-                    <ul>
-                        <li>
-                            <span class="txt"><?php echo esc_html(hprt_t('contact.req_type')); ?>: <i class="uc-orange">*</i></span>
-                            <select class="uc-select" name="topic">
-                                <option value="Yêu cầu báo giá sản phẩm"><?php echo esc_html(hprt_t('contact.topic_quote', 'Yêu cầu báo giá sản phẩm')); ?></option>
-                                <option value="Trở thành đại lý Multimex"><?php echo esc_html(hprt_t('contact.topic_dealer', 'Đăng ký đại lý phân phối')); ?></option>
-                                <option value="Hỗ trợ kỹ thuật"><?php echo esc_html(hprt_t('contact.topic_support', 'Hỗ trợ kỹ thuật & Bảo hành')); ?></option>
-                            </select>
-                        </li>
-                        <li>
-                            <span class="txt"><?php echo esc_html(hprt_t('contact.branch')); ?>: <i class="uc-orange">*</i></span>
-                            <select class="uc-select" name="branch">
-                                <?php hprt_vn_render_branch_options(true); ?>
-                            </select>
-                        </li>
-                        <li>
-                            <span class="txt"><?php echo esc_html(hprt_t('contact.fullname')); ?>: <i class="uc-orange">*</i></span>
-                            <input class="uc-input" name="full_name" type="text" required placeholder="<?php echo esc_attr(hprt_t('contact.fullname_ph', 'Nhập họ tên của bạn')); ?>">
-                        </li>
-                        <li>
-                            <span class="txt"><?php echo esc_html(hprt_t('contact.phone')); ?>: <i class="uc-orange">*</i></span>
-                            <input class="uc-input" name="phone" type="tel" pattern="[0-9+\-\s\(\).]{8,15}" title="<?php echo esc_attr(hprt_t('contact.phone_title', 'Vui lòng nhập số điện thoại hợp lệ (8-15 chữ số)')); ?>" required placeholder="<?php echo esc_attr(hprt_t('contact.phone_ph', 'Số điện thoại liên hệ')); ?>">
-                        </li>
-                        <li>
-                            <span class="txt"><?php echo esc_html(hprt_t('contact.email')); ?>:</span>
-                            <input class="uc-input" name="email" type="email" placeholder="<?php echo esc_attr(hprt_t('contact.email_ph', 'Email công việc')); ?>">
-                        </li>
-                        <li>
-                            <span class="txt"><?php echo esc_html(hprt_t('contact.company')); ?>:</span>
-                            <input class="uc-input" name="company" type="text" placeholder="<?php echo esc_attr(hprt_t('contact.company_ph', 'Tên doanh nghiệp')); ?>">
-                        </li>
-                        <li>
-                            <span class="txt"><?php echo esc_html(hprt_t('contact.message')); ?>: <i class="uc-orange">*</i></span>
-                            <textarea class="uc-textarea" name="message" cols="30" rows="6" required placeholder="<?php echo esc_attr(hprt_t('contact.message_ph', 'Model quan tâm, số lượng và yêu cầu chi tiết...')); ?>"></textarea>
-                        </li>
-                        <li>
-                            <span class="txt">&nbsp;</span>
-                            <input type="submit" value="<?php echo esc_attr(hprt_t('contact.submit')); ?>" class="uc-btn orange">
-                        </li>
-                    </ul>
-                    <div class="hprt-ajax-feedback"></div>
-                </form>
-            </div>
-        </div>
-    </div>
-</section>
+<?php
+get_template_part('template-parts/inquiry-form', null, array(
+    'title' => hprt_t('sol.quote_title', 'Gửi yêu cầu tư vấn & báo giá tại Việt Nam'),
+));
+?>
 
 <?php get_footer(); ?>

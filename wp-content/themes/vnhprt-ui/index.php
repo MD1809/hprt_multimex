@@ -1,3 +1,3 @@
-﻿<?php
-require __DIR__ . '/pages/news-list.php';
+<?php
+require __DIR__ . '/pages/page-news.php';
 

@@ -1,0 +1,315 @@
+/* Scoped CSS for HPRT Gallery Page */
+.hprt-gallery-page {
+    background-color: #f5f5f5;
+    color: #222;
+    font-family: inherit;
+}
+
+.hprt-gallery-page * {
+    box-sizing: border-box;
+}
+
+/* Shared Banner & Sub-navigation Bar (matching About / Events) */
+.hprt-gallery-page .g-bannerBoxLink {
+    height: 400px;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.hprt-gallery-page .g-bannerBoxLink .menu {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    padding: 0.65rem 1rem;
+    line-height: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
+}
+
+.hprt-gallery-page .g-bannerBoxLink .menu a {
+    color: #fff;
+    padding: 0.25rem 1.25rem;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hprt-gallery-page .g-bannerBoxLink .menu a:hover,
+.hprt-gallery-page .g-bannerBoxLink .menu a.on {
+    color: #f36f2f;
+    font-weight: 700;
+    border-bottom-color: #f36f2f;
+}
+
+/* Gallery Grid Section (.uc-gallery-1) */
+.hprt-gallery-page .uc-gallery-1 {
+    background-color: #f5f5f5;
+    padding: 2rem 0 4.5rem;
+}
+
+.hprt-gallery-page .uc-gallery-1 .gallery-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.hprt-gallery-page .uc-gallery-1 .gallery-section {
+    margin-top: 2.5rem;
+}
+
+.hprt-gallery-page .uc-gallery-1 .gallery-section:first-child {
+    margin-top: 0;
+}
+
+.hprt-gallery-page .uc-gallery-1 .g-titleLine {
+    position: relative;
+    font-size: 24px;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e2e2;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.hprt-gallery-page .uc-gallery-1 .g-titleLine::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    height: 10px;
+    background-color: #ef6d22;
+}
+
+.hprt-gallery-page .uc-gallery-1 .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.hprt-gallery-page .uc-gallery-1 .item {
+    min-width: 0;
+}
+
+.hprt-gallery-page .uc-gallery-1 .img-box {
+    position: relative;
+    border: 5px solid #fff;
+    overflow: hidden;
+    background-color: #fff;
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hprt-gallery-page .uc-gallery-1 .img-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.hprt-gallery-page .uc-gallery-1 .img-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.32);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hprt-gallery-page .uc-gallery-1 .img-box::after {
+    content: "+";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #ef6d22;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 44px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hprt-gallery-page .uc-gallery-1 .img-box:hover img {
+    transform: scale(1.08);
+}
+
+.hprt-gallery-page .uc-gallery-1 .img-box:hover::before {
+    opacity: 1;
+}
+
+.hprt-gallery-page .uc-gallery-1 .img-box:hover::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Lightbox Modal (.uc-alert-imgGallery) */
+.hprt-gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.hprt-gallery-lightbox.is-open {
+    display: flex;
+}
+
+.hprt-gallery-lightbox__box {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    max-height: 82vh;
+    background: #111;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hprt-gallery-lightbox__stage {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    max-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+}
+
+.hprt-gallery-lightbox__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.hprt-gallery-lightbox__close {
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 10;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 22px;
+    line-height: 36px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.hprt-gallery-lightbox__close:hover {
+    background: rgba(243, 111, 47, 0.85);
+}
+
+.hprt-gallery-lightbox__prev,
+.hprt-gallery-lightbox__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 3px;
+    background: rgba(153, 153, 153, 0.5);
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 5;
+    transition: background-color 0.2s ease;
+}
+
+.hprt-gallery-lightbox__prev {
+    left: 12px;
+}
+
+.hprt-gallery-lightbox__next {
+    right: 12px;
+}
+
+.hprt-gallery-lightbox__prev:hover,
+.hprt-gallery-lightbox__next:hover {
+    background: rgba(153, 153, 153, 0.9);
+}
+
+.hprt-gallery-lightbox__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.hprt-gallery-lightbox__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(153, 153, 153, 0.55);
+    cursor: pointer;
+    padding: 0;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.hprt-gallery-lightbox__dot.is-active {
+    width: 24px;
+    background: #f36f2f;
+}
+
+@media (max-width: 991px) {
+    .hprt-gallery-page .uc-gallery-1 .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hprt-gallery-page .g-bannerBoxLink {
+        height: 280px;
+    }
+
+    .hprt-gallery-page .uc-gallery-1 .gallery-container {
+        padding: 0 14px;
+    }
+
+    .hprt-gallery-page .uc-gallery-1 .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hprt-gallery-page .uc-gallery-1 .g-titleLine {
+        font-size: 20px;
+    }
+
+    .hprt-gallery-lightbox__stage {
+        height: 55vh;
+    }
+}

@@ -387,60 +387,12 @@ $img_base = get_template_directory_uri() . '/assets/images/wm1/';
     <?php endif; ?>
 
     <!-- Dynamic Inquiry Form -->
-    <section id="inquiry-form" class="hprt-wm1-inquiry">
-        <div class="hprt-wm1-inquiry-card">
-            <h2><?php echo $is_en ? 'Send an Inquiry Now' : 'Gửi yêu cầu ngay'; ?></h2>
-            <p class="hprt-wm1-inquiry-sub"><?php echo $is_en
-                ? 'Leave your project or WM1 machine inquiry and our Vietnam team will respond promptly.'
-                : 'Vui lòng để lại thông tin yêu cầu báo giá máy WM1, đội ngũ HPRT Việt Nam sẽ liên hệ tư vấn sớm nhất.'; ?></p>
-
-            <form class="hprt-ajax-quote-form" method="post">
-                <input type="hidden" name="action" value="hprt_submit_quote">
-                <input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('hprt_vn_quote_nonce')); ?>">
-                <input type="hidden" name="topic" value="<?php echo esc_attr($is_en ? 'WM1 Wrapping Machine Inquiry' : 'Yêu cầu tư vấn Máy cân và đóng gói WM1'); ?>">
-
-                <div class="hprt-quote-grid">
-                    <div class="hprt-quote-field">
-                        <label for="wm1-fullname"><?php echo $is_en ? 'Full Name *' : 'Họ và tên *'; ?></label>
-                        <input id="wm1-fullname" type="text" name="full_name" required placeholder="<?php echo esc_attr($is_en ? 'Enter your name' : 'Nhập họ và tên'); ?>">
-                    </div>
-
-                    <div class="hprt-quote-field">
-                        <label for="wm1-phone"><?php echo $is_en ? 'Phone Number *' : 'Số điện thoại *'; ?></label>
-                        <input id="wm1-phone" type="tel" name="phone" required placeholder="<?php echo esc_attr($is_en ? 'Enter phone number' : 'Nhập số điện thoại'); ?>">
-                    </div>
-
-                    <div class="hprt-quote-field">
-                        <label for="wm1-email">Email *</label>
-                        <input id="wm1-email" type="email" name="email" required placeholder="<?php echo esc_attr($is_en ? 'Enter email address' : 'Nhập địa chỉ email'); ?>">
-                    </div>
-
-                    <div class="hprt-quote-field">
-                        <label for="wm1-company"><?php echo $is_en ? 'Company Name' : 'Tên công ty'; ?></label>
-                        <input id="wm1-company" type="text" name="company" placeholder="<?php echo esc_attr($is_en ? 'Optional' : 'Không bắt buộc'); ?>">
-                    </div>
-
-                    <div class="hprt-quote-field full">
-                        <label for="wm1-branch"><?php echo $is_en ? 'Support Branch *' : 'Chi nhánh tiếp nhận *'; ?></label>
-                        <select id="wm1-branch" name="branch" required>
-                            <?php if (function_exists('hprt_vn_render_branch_options')) { hprt_vn_render_branch_options(true); } ?>
-                        </select>
-                    </div>
-
-                    <div class="hprt-quote-field full">
-                        <label for="wm1-message"><?php echo $is_en ? 'Message / Requirements *' : 'Nội dung yêu cầu *'; ?></label>
-                        <textarea id="wm1-message" name="message" rows="4" required placeholder="<?php echo esc_attr($is_en ? 'Enter your requirements...' : 'Nhập nội dung yêu cầu của bạn...'); ?>"></textarea>
-                    </div>
-
-                    <div class="hprt-quote-field full" style="align-items: center; margin-top: 6px;">
-                        <button type="submit"><?php echo $is_en ? 'Submit' : 'Gửi yêu cầu'; ?></button>
-                    </div>
-                </div>
-
-                <div class="hprt-ajax-feedback" style="margin-top: 14px; text-align: center;"></div>
-            </form>
-        </div>
-    </section>
+    <?php
+    get_template_part('template-parts/inquiry-form', null, array(
+        'section_id'      => 'inquiry-form',
+        'default_product' => $is_en ? 'Weighing & Packaging Machine' : 'Máy cân & đóng gói',
+    ));
+    ?>
 
 </main>
 

@@ -191,15 +191,19 @@ $is_sol  = is_post_type_archive('hprt_solution') || is_singular('hprt_solution')
                     </li>
 
                     <li class="hprt-nav-item has-hprt-nav-dropdown">
-                        <a href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>" class="hprt-nav-link <?php echo (is_page(['gioi-thieu', 'about', 'thu-vien', 'gallery']) || is_home() || is_category() || is_singular('post')) ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.about')); ?></a>
+                        <?php $about_is_en = (hprt_lang() === 'en'); ?>
+                        <a href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>" class="hprt-nav-link <?php echo (is_page(['gioi-thieu', 'about', 'thu-vien', 'gallery', 'su-kien', 'events', 'trien-lam', 'exhibition', 'tin-tuc', 'news', 'blog', 'blog-2', 'bai-viet-noi-bat', 'featured-articles']) || is_home() || is_category() || is_singular('post') || is_singular('hprt_policy')) ? 'active' : ''; ?>"><?php echo esc_html(hprt_t('nav.about')); ?></a>
                         <ul class="hprt-nav-dropdown hprt-nav-simple-hprt-nav-dropdown">
-                            <li><a href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>"><?php echo esc_html(hprt_t('nav.about_us')); ?></a></li>
-                            <li><a href="<?php echo esc_url(hprt_url('/tin-tuc/')); ?>"><?php echo esc_html(hprt_t('nav.news_events')); ?></a></li>
-                            <li><a href="<?php echo esc_url(hprt_url('/category/blog-huong-dan/')); ?>"><?php echo esc_html(hprt_t('nav.blog_guides')); ?></a></li>
-                            <li><a href="<?php echo esc_url(hprt_url('/category/bai-viet-noi-bat/')); ?>"><?php echo esc_html(hprt_t('nav.featured_articles')); ?></a></li>
-                            <li><a href="<?php echo esc_url(hprt_url('/thu-vien/')); ?>"><?php echo esc_html(hprt_t('nav.gallery')); ?></a></li>
-                            <li><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener"><?php echo esc_html(hprt_t('nav.video')); ?></a></li>
-                            <li><a href="<?php echo esc_url(hprt_url('/chinh-sach/chinh-sach-an-toan-san-pham/')); ?>"><?php echo esc_html(hprt_t('nav.support')); ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/gioi-thieu/')); ?>"><?php echo $about_is_en ? 'About HPRT' : 'Về HPRT'; ?></a></li>
+                            <li><a href="https://shop.hprt.com/?hprtwebsite" target="_blank" rel="noopener"><?php echo $about_is_en ? 'Online Store' : 'Cửa hàng trực tuyến'; ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/su-kien/')); ?>"><?php echo $about_is_en ? 'Events' : 'Sự kiện'; ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/thu-vien/')); ?>"><?php echo $about_is_en ? 'Gallery' : 'Thư viện'; ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/trien-lam/')); ?>"><?php echo $about_is_en ? 'Exhibition' : 'Triển lãm'; ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/tin-tuc/')); ?>"><?php echo $about_is_en ? 'News' : 'Tin tức'; ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/blog/')); ?>"><?php echo $about_is_en ? 'Blog' : 'Blog'; ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/bai-viet-noi-bat/')); ?>"><?php echo $about_is_en ? 'Featured Articles' : 'Bài viết nổi bật'; ?></a></li>
+                            <li><a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener"><?php echo $about_is_en ? 'Video' : 'Video'; ?></a></li>
+                            <li><a href="<?php echo esc_url(hprt_url('/chinh-sach/chinh-sach-an-toan-san-pham/')); ?>"><?php echo $about_is_en ? 'Support' : 'Hỗ trợ'; ?></a></li>
                         </ul>
                     </li>
                 </ul>

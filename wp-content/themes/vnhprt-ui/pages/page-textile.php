@@ -1078,60 +1078,12 @@ $lbl_cut_piece = $is_en
     </div>
 
     <!-- Dynamic Inquiry Form -->
-    <section id="inquiry-form" class="hprt-textile-inquiry">
-        <div class="hprt-textile-inquiry-card">
-            <h2><?php echo $is_en ? 'Send an Inquiry Now' : 'Gửi yêu cầu ngay'; ?></h2>
-            <p class="hprt-textile-inquiry-sub"><?php echo $is_en
-                ? 'Leave your project requirements and our Vietnam engineering team will respond promptly.'
-                : 'Vui lòng để lại thông tin yêu cầu, đội ngũ kỹ thuật HPRT Việt Nam sẽ liên hệ hỗ trợ sớm nhất.'; ?></p>
-
-            <form class="hprt-ajax-quote-form" method="post">
-                <input type="hidden" name="action" value="hprt_submit_quote">
-                <input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('hprt_vn_quote_nonce')); ?>">
-                <input type="hidden" name="topic" value="<?php echo esc_attr($is_en ? 'Digital Textile Printer Inquiry' : 'Yêu cầu tư vấn Máy in dệt kỹ thuật số'); ?>">
-
-                <div class="hprt-quote-grid">
-                    <div class="hprt-quote-field">
-                        <label for="textile-fullname"><?php echo $is_en ? 'Full Name *' : 'Họ và tên *'; ?></label>
-                        <input id="textile-fullname" type="text" name="full_name" required placeholder="<?php echo esc_attr($is_en ? 'Enter your name' : 'Nhập họ và tên'); ?>">
-                    </div>
-
-                    <div class="hprt-quote-field">
-                        <label for="textile-phone"><?php echo $is_en ? 'Phone Number *' : 'Số điện thoại *'; ?></label>
-                        <input id="textile-phone" type="tel" name="phone" required placeholder="<?php echo esc_attr($is_en ? 'Enter phone number' : 'Nhập số điện thoại'); ?>">
-                    </div>
-
-                    <div class="hprt-quote-field">
-                        <label for="textile-email">Email *</label>
-                        <input id="textile-email" type="email" name="email" required placeholder="<?php echo esc_attr($is_en ? 'Enter email address' : 'Nhập địa chỉ email'); ?>">
-                    </div>
-
-                    <div class="hprt-quote-field">
-                        <label for="textile-company"><?php echo $is_en ? 'Company Name' : 'Tên công ty'; ?></label>
-                        <input id="textile-company" type="text" name="company" placeholder="<?php echo esc_attr($is_en ? 'Optional' : 'Không bắt buộc'); ?>">
-                    </div>
-
-                    <div class="hprt-quote-field full">
-                        <label for="textile-branch"><?php echo $is_en ? 'Support Branch *' : 'Chi nhánh tiếp nhận *'; ?></label>
-                        <select id="textile-branch" name="branch" required>
-                            <?php if (function_exists('hprt_vn_render_branch_options')) { hprt_vn_render_branch_options(true); } ?>
-                        </select>
-                    </div>
-
-                    <div class="hprt-quote-field full">
-                        <label for="textile-message"><?php echo $is_en ? 'Message / Requirements *' : 'Nội dung yêu cầu *'; ?></label>
-                        <textarea id="textile-message" name="message" rows="4" required placeholder="<?php echo esc_attr($is_en ? 'Enter your requirements...' : 'Nhập nội dung yêu cầu của bạn...'); ?>"></textarea>
-                    </div>
-
-                    <div class="hprt-quote-field full" style="align-items: center; margin-top: 6px;">
-                        <button type="submit"><?php echo $is_en ? 'Submit' : 'Gửi yêu cầu'; ?></button>
-                    </div>
-                </div>
-
-                <div class="hprt-ajax-feedback" style="margin-top: 14px; text-align: center;"></div>
-            </form>
-        </div>
-    </section>
+    <?php
+    get_template_part('template-parts/inquiry-form', null, array(
+        'section_id'      => 'inquiry-form',
+        'default_product' => $is_en ? 'Digital Textile Printer' : 'Máy in dệt kỹ thuật số',
+    ));
+    ?>
 
 </main>
 

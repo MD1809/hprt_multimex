@@ -1,272 +1,275 @@
 <?php
 /**
  * Template Name: Về chúng tôi (Giới thiệu HPRT Việt Nam)
+ * Bilingual (Vietnamese + English) matching https://www.hprt.com/AboutHPRT.html
  */
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+$is_en    = (function_exists('hprt_lang') && hprt_lang() === 'en');
+$img_base = get_template_directory_uri() . '/assets/images/about/';
+
 get_header();
-$company    = function_exists('hprt_vn_company_info') ? hprt_vn_company_info() : [];
-$banner_img = hprt_image_url('banners/pc-moved-to-haningroup.jpg');
-$is_en      = (function_exists('hprt_lang') && hprt_lang() === 'en');
 ?>
-<?php hprt_vn_breadcrumbs(); ?>
+<link rel="stylesheet" href="<?php echo esc_url(get_template_directory_uri() . '/assets/css/about-hprt.css?v=1.2'); ?>">
 
-<div class="g-bannerBoxLink" style="background-image: url('<?php echo esc_url($banner_img); ?>'); background-size: cover; background-position: center;">
-    <div class="menu">
-        <a href="javascript:void(0)" class="on"><?php echo esc_html(hprt_t('nav.about_us')); ?></a>
-        <a href="<?php echo esc_url(hprt_url('/tin-tuc/')); ?>"><?php echo esc_html(hprt_t('nav.news_events')); ?></a>
-        <a href="<?php echo esc_url(hprt_url('/category/su-kien-trien-lam/')); ?>"><?php echo esc_html(hprt_t('nav.events_exhibitions', 'Sự kiện & Triển lãm')); ?></a>
-        <a href="<?php echo esc_url(hprt_url('/category/blog-huong-dan/')); ?>"><?php echo esc_html(hprt_t('nav.blog_guides')); ?></a>
-        <a href="<?php echo esc_url(hprt_url('/category/bai-viet-noi-bat/')); ?>"><?php echo esc_html(hprt_t('nav.featured_articles')); ?></a>
-        <a href="<?php echo esc_url(hprt_url('/thu-vien/')); ?>"><?php echo esc_html(hprt_t('nav.gallery')); ?></a>
-        <a href="https://www.youtube.com/channel/UC8Bb4ybZVKUwrX5OfGDbcDg/videos" target="_blank" rel="noopener"><?php echo esc_html(hprt_t('nav.video')); ?></a>
-    </div>
-</div>
+<main class="hprt-about-page">
 
-<section class="container-fluid uc-about-1">
-    <div class="container">
-        <div class="row">
-            <div class="col-24 uc-pb20">
-                <img src="<?php echo esc_url(hprt_image_url('logo.png')); ?>" alt="HPRT" class="logo">
+    <!-- 1. Banner & Sub-navigation Bar -->
+    <?php
+    get_template_part('template-parts/about-banner-nav', null, array(
+        'banner_img' => $img_base . 'company.jpg',
+        'active_key' => 'about',
+    ));
+    ?>
+
+    <!-- 2. WHO ARE WE -->
+    <section class="uc-about-1">
+        <div class="about-card">
+            <img src="<?php echo esc_url($img_base . 'brand.png'); ?>" alt="HPRT Brand" class="logo">
+            <div class="g-title">
+                <h2><?php echo $is_en ? 'WHO ARE WE' : 'CHÚNG TÔI LÀ AI'; ?></h2>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-24">
-                <div class="g-title">
-                    <h2><?php echo $is_en ? 'WHO WE ARE' : 'CHÚNG TÔI LÀ AI'; ?></h2>
-                </div>
-            </div>
-            <div class="col-24 intro">
+            <div class="intro">
                 <?php if ($is_en) : ?>
-                <p>
-                    <strong>HPRT</strong> is a global brand under Xiamen Hanin Co., Ltd. Founded in 2012, Hanin is a national high-tech enterprise and a world-leading printing equipment manufacturer providing professional, integrated printing solutions across industries. With proprietary core technologies and presence in over 80 countries and regions, HPRT empowers businesses with IoT connectivity and smart automation.<br><br>
-                    HPRT's product ecosystem spans the full spectrum of printing technology: from thermal print mechanisms to complete printers, from 2D to 3D printing, and from traditional devices to smart connected solutions across industrial, commercial, mobile, and consumer segments.<br><br>
-                    Our continuous innovation has earned prestigious international accolades including the <em>Red Dot: Best of the Best Design Award</em> and the China Patent Award, while contributing to global printing industry standards and operating certified Green Factories.<br><br>
-                    In Vietnam, official distribution and nationwide warranty services are operated by <strong><?php echo esc_html($company['company_name'] ?? 'Multimex Vietnam Co., Ltd.'); ?></strong> (Tax ID: <strong><?php echo esc_html($company['mst'] ?? '0107267493'); ?></strong>), ensuring genuine CO/CQ documentation and dedicated technical support across Hanoi, Da Nang, and Ho Chi Minh City.
-                </p>
+                    <p>HPRT is a leading global brand powered by Xiamen Hanin Co., Ltd. Founded in 2012, Hanin is a national high-tech enterprise and a global leader in printing equipment, offering professional, end-to-end printing solutions across diverse industries. With self-developed core technologies and a strong presence in over 80 countries and regions, Hanin empowers businesses with IoT-enabled connectivity and intelligent automation.</p>
+                    <p>Hanin boasts an exceptionally comprehensive product portfolio, covering the full spectrum of printing technology. Our offerings range from core printer mechanisms to fully-assembled machines, from 2D to 3D printing, and from traditional to smart, IoT-enabled solutions. Catering to every need, our products are designed for applications spanning industrial-grade to portable, commercial to consumer, and monochrome to full-color. This extensive lineup ensures we support the entire workflow, from data acquisition to final output, creating a complete ecosystem of printing solutions.</p>
+                    <p>Our commitment to innovation has earned us prestigious international honors, including the Red Dot: Best of the Best Design Award and the China Patent Award, as well as national titles such as "state-level technologically advanced 'little giant' enterprises" and "state-level model enterprises in service manufacturing". Hanin also leads in setting industry standards, actively shaping the future of the global printing sector.</p>
+                    <p>From manufacturing floors to smart offices, Hanin's products are engineered to optimize efficiency while aligning with global sustainability initiatives. We operate Fujian Provincial Green Factory-certified facilities and align our eco-conscious manufacturing practices with global carbon neutrality goals. Hanin doesn't just print—we transform how industries create, communicate, and collaborate.</p>
                 <?php else : ?>
-                <p>
-                    <strong>HPRT</strong> là thương hiệu toàn cầu trực thuộc Xiamen Hanin Co., Ltd. Được thành lập từ năm 2012, Hanin là doanh nghiệp công nghệ cao cấp quốc gia và nhà cung cấp thiết bị in ấn hàng đầu thế giới, mang đến các giải pháp in ấn chuyên nghiệp, đồng bộ cho nhiều ngành nghề. Với công nghệ lõi tự chủ và sự hiện diện tại hơn 80 quốc gia và vùng lãnh thổ, HPRT hỗ trợ doanh nghiệp kết nối IoT và tự động hóa thông minh.<br><br>
-                    Hệ sinh thái sản phẩm của HPRT bao phủ toàn diện công nghệ in ấn: từ cơ chế đầu in nhiệt đến máy in hoàn chỉnh, từ in 2D đến in 3D, từ thiết bị truyền thống đến các giải pháp thông minh kết nối mạng. Các dòng sản phẩm đáp ứng linh hoạt từ quy mô công nghiệp đến di động, thương mại đến tiêu dùng, in đơn sắc đến in màu, tối ưu toàn bộ quy trình từ thu thập dữ liệu đến xuất bản in.<br><br>
-                    Những nỗ lực đổi mới sáng tạo đã giúp HPRT đạt nhiều giải thưởng uy tín quốc tế như <em>Red Dot: Best of the Best Design Award</em>, Giải thưởng Sáng chế Trung Quốc và tham gia xây dựng nhiều tiêu chuẩn kỹ thuật của ngành in ấn toàn cầu, đồng thời vận hành nhà máy đạt chứng nhận Nhà máy Xanh hướng tới phát triển bền vững.<br><br>
-                    Tại Việt Nam, hệ thống phân phối và bảo hành chính hãng được vận hành bởi <strong><?php echo esc_html($company['company_name'] ?? 'Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam'); ?></strong> (MST: <strong><?php echo esc_html($company['mst'] ?? '0107267493'); ?></strong>), đảm bảo đầy đủ chứng từ CO/CQ, bảo hành 3 miền (Hà Nội, Đà Nẵng, TP.HCM) và hỗ trợ kỹ thuật chuyên sâu cho doanh nghiệp &amp; đại lý trên toàn quốc.
-                </p>
+                    <p>HPRT là thương hiệu toàn cầu hàng đầu thuộc Xiamen Hanin Co., Ltd. Thành lập từ năm 2012, Hanin là doanh nghiệp công nghệ cao cấp quốc gia và nhà sản xuất thiết bị in ấn hàng đầu thế giới, mang đến các giải pháp in ấn chuyên nghiệp, khép kín cho đa dạng ngành nghề. Với công nghệ lõi tự phát triển cùng mạng lưới tại hơn 80 quốc gia và vùng lãnh thổ, Hanin giúp doanh nghiệp kết nối IoT và tự động hóa thông minh.</p>
+                    <p>Hanin sở hữu danh mục sản phẩm toàn diện bao phủ mọi công nghệ in ấn: từ cơ chế đầu in nhiệt đến máy in hoàn chỉnh, từ in 2D đến in 3D, và từ thiết bị truyền thống đến các giải pháp thông minh kết nối IoT. Sản phẩm đáp ứng linh hoạt từ quy mô công nghiệp đến di động, thương mại đến tiêu dùng, in đơn sắc đến in màu, tạo thành hệ sinh thái giải pháp in ấn hoàn chỉnh từ thu thập dữ liệu đến xuất bản in.</p>
+                    <p>Cam kết đổi mới sáng tạo đã mang lại cho chúng tôi nhiều giải thưởng quốc tế danh giá như Red Dot: Best of the Best Design Award và Giải thưởng Sáng chế Trung Quốc, cùng các danh hiệu cấp quốc gia như Doanh nghiệp công nghệ chuyên sâu "Little Giant" và Doanh nghiệp kiểu mẫu sản xuất dịch vụ. Hanin cũng tiên phong tham gia xây dựng các tiêu chuẩn ngành in toàn cầu.</p>
+                    <p>Từ dây chuyền sản xuất công nghiệp đến văn phòng thông minh, sản phẩm Hanin được tối ưu hiệu suất gắn liền với phát triển bền vững, vận hành các nhà máy đạt chứng nhận Nhà máy Xanh cấp tỉnh Phúc Kiến và hướng tới mục tiêu trung hòa carbon toàn cầu.</p>
                 <?php endif; ?>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="container-fluid uc-about-7">
-    <div class="container">
-        <div class="row">
-            <div class="col-24 g-title">
-                <h2><?php echo esc_html(hprt_t('nav.video')); ?></h2>
+    <!-- 3. Video -->
+    <section class="uc-about-7">
+        <div class="about-inner">
+            <div class="g-title">
+                <h2><?php echo $is_en ? 'Video' : 'Video giới thiệu'; ?></h2>
                 <p><?php echo $is_en ? 'Watch the video to learn more about HPRT' : 'Xem video để tìm hiểu thêm về HPRT'; ?></p>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-24 hprt-about-video-wrap">
-                <iframe width="1200" height="600" src="https://www.youtube.com/embed/f6ulUEN21vQ" title="Giới thiệu HPRT - Xiamen Hanin Electronic Technology Co., Ltd." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/f6ulUEN21vQ" title="About HPRT - Xiamen Hanin Electronic Technology Co., Ltd." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="container-fluid uc-index-4 uc-bg">
-    <div class="container">
-        <div class="row">
-            <div class="col-24 g-title">
-                <h2><?php echo esc_html(hprt_t('home.why_title')); ?></h2>
-                <p><?php echo esc_html(hprt_t('home.why_sub')); ?></p>
-            </div>
-        </div>
-        <div class="row list">
-            <div class="col-12 col-sm-6 item animate">
-                <div class="img"><img src="<?php echo esc_url(hprt_vn_site_asset('why_1-img74-2-1.jpg')); ?>" alt="HPRT Production Lines" class="cover"></div>
-                <h3><span class="timer1" data-speed="2500" data-from="0" data-to="56">56</span><sup>+</sup></h3>
-                <div class="info"><?php echo esc_html(hprt_t('home.stat_1')); ?></div>
-            </div>
-            <div class="col-12 col-sm-6 item animate">
-                <div class="img"><img src="<?php echo esc_url(hprt_vn_site_asset('why_2-img74-2-2.jpg')); ?>" alt="HPRT Patents" class="cover"></div>
-                <h3><span class="timer1" data-speed="2500" data-from="0" data-to="700">700</span><sup>+</sup></h3>
-                <div class="info"><?php echo esc_html(hprt_t('home.stat_2')); ?></div>
-            </div>
-            <div class="col-12 col-sm-6 item animate">
-                <div class="img"><img src="<?php echo esc_url(hprt_vn_site_asset('why_3-img74-2-3.jpg')); ?>" alt="HPRT R&D Team" class="cover"></div>
-                <h3><span class="timer1" data-speed="2500" data-from="0" data-to="2000">2000</span><sup>+</sup></h3>
-                <div class="info"><?php echo esc_html(hprt_t('home.stat_3')); ?></div>
-            </div>
-            <div class="col-12 col-sm-6 item animate">
-                <div class="img"><img src="<?php echo esc_url(hprt_vn_site_asset('why_4-img74-2-4.jpg')); ?>" alt="HPRT Global Distribution" class="cover"></div>
-                <h3><span class="timer1" data-speed="2500" data-from="0" data-to="80">80</span><sup>+</sup></h3>
-                <div class="info"><?php echo esc_html(hprt_t('home.stat_4')); ?></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="container-fluid uc-about-3">
-    <div class="row">
-        <div class="col-24 col-sm-14 intro">
+    <!-- 4. WHY HPRT -->
+    <section class="uc-index-4">
+        <div class="about-inner">
             <div class="g-title">
-                <h2><?php echo $is_en ? 'Manufacturing Capacity' : 'Năng lực sản xuất'; ?></h2>
-                <p><?php echo $is_en ? 'Professional printing equipment manufacturer' : 'Nhà sản xuất thiết bị in ấn chuyên nghiệp'; ?></p>
-            </div>
-            <div class="title">
-                <div class="txt"><?php echo $is_en ? 'SMT Lines' : 'Dây chuyền SMT'; ?></div>
-                <div class="txt">
-                    <i>7</i><i>49</i>
-                </div>
-                <div class="txt"><?php echo $is_en ? 'Printer Assembly Lines' : 'Dây chuyền lắp ráp máy in'; ?></div>
-            </div>
-            <div class="table">
-                <table>
-                    <tbody>
-                        <tr>
-                            <th><?php echo $is_en ? 'Factory Area' : 'Khu vực nhà máy'; ?></th>
-                            <th><?php echo $is_en ? 'Campus Area (m&sup2;)' : 'Diện tích khuôn viên (m&sup2;)'; ?></th>
-                            <th><?php echo $is_en ? 'Floor Area (m&sup2;)' : 'Diện tích nhà xưởng (m&sup2;)'; ?></th>
-                        </tr>
-                        <tr>
-                            <td><?php echo $is_en ? 'Huli Factory' : 'Nhà máy Huli'; ?></td>
-                            <td>2,965</td>
-                            <td>14,824</td>
-                        </tr>
-                        <tr>
-                            <td><?php echo $is_en ? "Tong'an Factory" : "Nhà máy Tong'an"; ?></td>
-                            <td>19,195</td>
-                            <td>21,056</td>
-                        </tr>
-                        <tr>
-                            <td><strong><?php echo $is_en ? 'Total' : 'Tổng cộng'; ?></strong></td>
-                            <td><strong>22,160</strong></td>
-                            <td><strong>35,880</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="col-24 col-sm-10 img">
-            <img src="<?php echo esc_url(hprt_image_url('pillar_industrial-hanin-industrial.png')); ?>" alt="Nhà máy sản xuất HPRT">
-        </div>
-    </div>
-</section>
-
-<section class="container-fluid uc-about-4 uc-bg">
-    <div class="container">
-        <div class="row">
-            <div class="col-24 g-title">
-                <h2><?php echo $is_en ? 'Corporate Culture' : 'Văn hóa doanh nghiệp'; ?></h2>
-                <p><?php echo $is_en ? 'Efficiency builds the brand, integrity shapes the future' : 'Hiệu quả tạo nên thương hiệu, uy tín kiến tạo tương lai'; ?></p>
-            </div>
-        </div>
-        <div class="row list">
-            <div class="col-24 col-sm-8 item">
-                <span class="hprt-culture-icon" aria-hidden="true">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f36f2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                </span>
-                <h3><?php echo $is_en ? 'VISION' : 'TẦM NHÌN'; ?></h3>
-                <p><?php echo $is_en ? 'To become a pioneering global leader in printing technology' : 'Trở thành thương hiệu tiên phong dẫn đầu toàn cầu trong ngành công nghệ in ấn'; ?></p>
-            </div>
-            <div class="col-24 col-sm-8 item">
-                <span class="hprt-culture-icon" aria-hidden="true">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f36f2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                </span>
-                <h3><?php echo $is_en ? 'MISSION' : 'SỨ MỆNH'; ?></h3>
-                <p><?php echo $is_en ? 'To simplify printing and elevate the value of life' : 'Đơn giản hóa việc in ấn và nâng tầm giá trị cuộc sống'; ?></p>
-            </div>
-            <div class="col-24 col-sm-8 item">
-                <span class="hprt-culture-icon" aria-hidden="true">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f36f2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </span>
-                <h3><?php echo $is_en ? 'VALUES' : 'GIÁ TRỊ'; ?></h3>
-                <?php if ($is_en) : ?>
-                    <p>Innovation &amp; Expertise<br>Customer-Centricity &amp; Open Collaboration<br>Perseverance &amp; Pursuit of Perfection</p>
-                <?php else : ?>
-                    <p>Đổi mới &amp; Chuyên môn cao<br>Lấy khách hàng làm trung tâm &amp; Hợp tác cởi mở<br>Bền bỉ kiên định &amp; Theo đuổi sự hoàn hảo</p>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="container-fluid uc-about-5">
-    <div class="row">
-        <div class="col-24 col-sm-10 img-box">
-            <img src="<?php echo esc_url(hprt_image_url('pillar_commercial-intelligent-commercial.png')); ?>" alt="Giá trị cốt lõi HPRT">
-        </div>
-        <div class="col-24 col-sm-14 intro">
-            <div class="g-title">
-                <h2><?php echo $is_en ? 'Core Values' : 'Giá trị cốt lõi'; ?></h2>
-                <p><?php echo $is_en ? 'Printing the world, shaping the future' : 'In ấn thế giới, kiến tạo tương lai'; ?></p>
+                <h2><?php echo $is_en ? 'WHY HPRT' : 'VÌ SAO CHỌN HPRT'; ?></h2>
+                <p><?php echo $is_en ? 'Easier Printing, Better Life' : 'In ấn dễ dàng hơn, Cuộc sống tốt đẹp hơn'; ?></p>
             </div>
             <div class="list">
                 <div class="item">
-                    <h3><?php echo $is_en ? 'Integrity' : 'Chính trực'; ?></h3>
-                    <p><?php echo $is_en ? 'Integrity is the foundation of sustainable growth; transparent and honest governance builds lasting trust.' : 'Chính trực là nguyên tắc đầu tiên trong phát triển doanh nghiệp; chỉ có quản trị minh bạch và trung thực mới giúp doanh nghiệp đứng vững lâu dài.'; ?></p>
+                    <div class="img"><img src="<?php echo esc_url($img_base . 'why_hprt_22.jpg'); ?>" alt="56 production lines"></div>
+                    <h3>56</h3>
+                    <div class="info"><?php echo $is_en ? '56 production lines' : '56 dây chuyền sản xuất hiện đại'; ?></div>
                 </div>
                 <div class="item">
-                    <h3><?php echo $is_en ? 'Pursuit of Excellence' : 'Theo đuổi sự xuất sắc'; ?></h3>
-                    <p><?php echo $is_en ? 'Continuously raising quality standards to craft refined products with engineering dedication.' : 'Không ngừng nâng cao tiêu chuẩn chất lượng để tạo ra những sản phẩm hoàn thiện nhất bằng tinh thần kỹ nghệ.'; ?></p>
+                    <div class="img"><img src="<?php echo esc_url($img_base . 'why_hprt_100.jpg'); ?>" alt="700+ patents"></div>
+                    <h3>700<sup>+</sup></h3>
+                    <div class="info"><?php echo $is_en ? 'Obtained 700+ authorized patents' : 'Sở hữu hơn 700 bằng sáng chế được cấp phép'; ?></div>
                 </div>
                 <div class="item">
-                    <h3><?php echo $is_en ? 'Dedication & Care' : 'Tận tâm & Nhân ái'; ?></h3>
-                    <p><?php echo $is_en ? 'Listening closely, sharing openly, and bringing genuine care to every interaction with partners and customers.' : 'Bắt đầu từ chính mình, luôn lắng nghe, sẻ chia và đặt sự tận tâm trong từng tương tác với đồng nghiệp, đối tác và khách hàng.'; ?></p>
+                    <div class="img"><img src="<?php echo esc_url($img_base . 'why_hprt_2000.jpg'); ?>" alt="2000+ employees"></div>
+                    <h3>2000<sup>+</sup></h3>
+                    <div class="info"><?php echo $is_en ? 'Nearly 2000 employees, including more than 400 engineers in the R&D team.' : 'Gần 2.000 nhân sự, trong đó có hơn 400 kỹ sư thuộc đội ngũ R&D.'; ?></div>
                 </div>
                 <div class="item">
-                    <h3><?php echo $is_en ? 'Win-Win Cooperation' : 'Hợp tác cùng thắng'; ?></h3>
-                    <p><?php echo $is_en ? 'Collaboration is essential for sustainable success—uniting teams and partner ecosystems to grow together.' : 'Hợp tác là nền tảng không thể thiếu của sự phát triển bền vững; kết nối sức mạnh tập thể và hệ sinh thái đối tác để cùng thành công.'; ?></p>
-                </div>
-                <div class="item">
-                    <h3><?php echo $is_en ? 'Pragmatism' : 'Thực tiễn'; ?></h3>
-                    <p><?php echo $is_en ? 'Connecting innovative thinking with practical execution and measurable results.' : 'Luôn gắn tư duy đổi mới với hành động thực tế và hiệu quả đo lường được.'; ?></p>
-                </div>
-                <div class="item">
-                    <h3><?php echo $is_en ? 'Innovation' : 'Đổi mới sáng tạo'; ?></h3>
-                    <p><?php echo $is_en ? 'Daring to pioneer, experiment, and create next-generation printing technologies.' : 'Dám tiên phong, không ngừng thử nghiệm và kiến tạo những công nghệ mới cho thị trường.'; ?></p>
+                    <div class="img"><img src="<?php echo esc_url($img_base . 'why_hprt_60.jpg'); ?>" alt="80+ countries"></div>
+                    <h3>80<sup>+</sup></h3>
+                    <div class="info"><?php echo $is_en ? 'Our products have been exported to more than 80 countries and have nearly 120 partners.' : 'Sản phẩm đã xuất khẩu tới hơn 80 quốc gia với gần 120 đối tác toàn cầu.'; ?></div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="container-fluid uc-about-6 uc-bg">
-    <div class="row">
-        <div class="col-24 col-sm-14 intro">
+    <!-- 5. Manufacturing -->
+    <section class="uc-about-3">
+        <div class="mfg-grid">
+            <div class="intro">
+                <div class="g-title">
+                    <h2><?php echo $is_en ? 'Manufacturing' : 'Năng lực sản xuất'; ?></h2>
+                    <p><?php echo $is_en ? 'Professional printer manufacturer' : 'Nhà sản xuất máy in chuyên nghiệp'; ?></p>
+                </div>
+                <div class="title">
+                    <div class="txt"><?php echo $is_en ? 'SMT Production Lines' : 'Dây chuyền SMT'; ?></div>
+                    <div class="txt"><i>7</i><i>49</i></div>
+                    <div class="txt"><?php echo $is_en ? 'Printer Production Lines' : 'Dây chuyền lắp ráp máy in'; ?></div>
+                </div>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><?php echo $is_en ? 'Category' : 'Cơ sở sản xuất'; ?></th>
+                                <th><?php echo $is_en ? 'Area Covered (sq.m.)' : 'Diện tích khuôn viên (m²)'; ?></th>
+                                <th><?php echo $is_en ? 'Workshop Covered (sq. m.)' : 'Diện tích nhà xưởng (m²)'; ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><?php echo $is_en ? 'Huli Manufacturing Base' : 'Nhà máy Huli'; ?></td>
+                                <td>2,965</td>
+                                <td>14,824</td>
+                            </tr>
+                            <tr>
+                                <td><?php echo $is_en ? "Tong'an Manufacturing Base" : "Nhà máy Tong'an"; ?></td>
+                                <td>19,195</td>
+                                <td>21,056</td>
+                            </tr>
+                            <tr>
+                                <td><?php echo $is_en ? 'Total' : 'Tổng cộng'; ?></td>
+                                <td>22,160</td>
+                                <td>35,880</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="img">
+                <img src="<?php echo esc_url($img_base . 'img7633.jpg'); ?>" alt="HPRT Manufacturing Base">
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Company Culture -->
+    <section class="uc-about-4">
+        <div class="about-inner">
             <div class="g-title">
-                <h2><?php echo $is_en ? 'R&D Organization' : 'Cơ cấu tổ chức R&D'; ?></h2>
-                <p><?php echo $is_en ? 'Strict quality control across every product line' : 'Chất lượng sản phẩm được kiểm soát nghiêm ngặt'; ?></p>
+                <h2><?php echo $is_en ? 'Company Culture' : 'Văn hóa doanh nghiệp'; ?></h2>
+                <p><?php echo $is_en ? 'Efficiency makes the brand, and integrity creates the future' : 'Hiệu quả tạo nên thương hiệu, Chính trực kiến tạo tương lai'; ?></p>
             </div>
             <div class="list">
                 <div class="item">
-                    <h3><?php echo $is_en ? 'Software & Hardware Dept.' : 'Phòng Phần mềm & Phòng Phần cứng'; ?></h3>
-                    <p><?php echo $is_en ? 'Research, development, and testing of firmware and control boards for printers and print mechanisms.' : 'Nghiên cứu, phát triển và kiểm thử firmware, mạch điều khiển cho máy in và cơ chế đầu in.'; ?></p>
+                    <img src="<?php echo esc_url($img_base . 'icon74-4-1.png'); ?>" alt="Vision">
+                    <h3><?php echo $is_en ? 'VISION' : 'TẦM NHÌN'; ?></h3>
+                    <p><?php echo $is_en ? 'To pioneer as the global leader in the printing industry' : 'Tiên phong trở thành doanh nghiệp dẫn đầu ngành công nghiệp in ấn toàn cầu'; ?></p>
                 </div>
                 <div class="item">
-                    <h3><?php echo $is_en ? 'Design Quality Assurance (DQA)' : 'Phòng Đảm bảo chất lượng (DQA)'; ?></h3>
-                    <p><?php echo $is_en ? 'Testing durability, reliability, and operational standards of printers and components.' : 'Thực hiện kiểm thử độ bền, độ ổn định và tiêu chuẩn vận hành của máy in và linh kiện.'; ?></p>
+                    <img src="<?php echo esc_url($img_base . 'icon74-4-2.png'); ?>" alt="Mission">
+                    <h3><?php echo $is_en ? 'MISSION' : 'SỨ MỆNH'; ?></h3>
+                    <p><?php echo $is_en ? "To simplify printing and elevate life's brilliance" : 'Đơn giản hóa việc in ấn và nâng tầm giá trị cuộc sống'; ?></p>
                 </div>
                 <div class="item">
-                    <h3><?php echo $is_en ? 'Mechanical Engineering Dept.' : 'Phòng Cơ khí'; ?></h3>
-                    <p><?php echo $is_en ? 'Industrial design, mechanical structure optimization, and assembly precision.' : 'Thiết kế kiểu dáng công nghiệp, tối ưu kết cấu cơ khí và độ chính xác lắp ráp.'; ?></p>
-                </div>
-                <div class="item">
-                    <h3><?php echo $is_en ? 'Engineering Dept.' : 'Phòng Kỹ thuật'; ?></h3>
-                    <p><?php echo $is_en ? 'Pilot production, field technical support, and test fixture design.' : 'Phụ trách sản xuất thử nghiệm, hỗ trợ kỹ thuật hiện trường và thiết kế đồ gá kiểm tra.'; ?></p>
-                </div>
-                <div class="item">
-                    <h3><?php echo $is_en ? 'System Application Dept.' : 'Phòng Ứng dụng hệ thống'; ?></h3>
-                    <p><?php echo $is_en ? 'Developing cross-platform SDKs, drivers, and enterprise software integration solutions.' : 'Phát triển SDK, driver đa nền tảng và giải pháp tích hợp phần mềm cho khách hàng doanh nghiệp.'; ?></p>
+                    <img src="<?php echo esc_url($img_base . 'icon74-4-3.png'); ?>" alt="Values">
+                    <h3><?php echo $is_en ? 'VALUES' : 'GIÁ TRỊ'; ?></h3>
+                    <p><?php echo $is_en
+                        ? 'Innovation &amp; Expertise<br>Customer Centricity &amp; Inclusive Collaboration<br>Relentless Tenacity &amp; Uncompromising Excellence'
+                        : 'Đổi mới &amp; Chuyên môn<br>Lấy khách hàng làm trung tâm &amp; Hợp tác toàn diện<br>Bền bỉ kiên định &amp; Chất lượng vượt trội'; ?></p>
                 </div>
             </div>
-            <div class="tag-box">
-                <div class="uc-tag red"><?php echo $is_en ? '400+ R&D Staff' : '400+ Nhân sự R&D'; ?></div>
-                <div class="uc-tag red"><?php echo $is_en ? '70% Bachelor Degree or Above' : '70% Trình độ Đại học trở lên'; ?></div>
-            </div>
         </div>
-        <div class="col-24 col-sm-10 img-box">
-            <img src="<?php echo esc_url(hprt_image_url('pillar_consumer-consumer-electronics.png')); ?>" alt="Đội ngũ kỹ sư R&amp;D HPRT">
-        </div>
-    </div>
-</section>
+    </section>
 
-<?php get_footer();
+    <!-- 7. Core Value -->
+    <section class="uc-about-5">
+        <div class="split-grid">
+            <div class="img-box">
+                <img src="<?php echo esc_url($img_base . 'img765.jpg'); ?>" alt="HPRT Core Value">
+            </div>
+            <div class="intro">
+                <div class="g-title">
+                    <h2><?php echo $is_en ? 'Core Value' : 'Giá trị cốt lõi'; ?></h2>
+                    <p><?php echo $is_en ? 'Print the world, print the future' : 'In ấn thế giới, kiến tạo tương lai'; ?></p>
+                </div>
+                <div class="list">
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Integrity' : 'Chính trực (Integrity)'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Integrity is the first principle of enterprise development, only integrity management can stand still for a long run.'
+                            : 'Chính trực là nguyên tắc hàng đầu trong phát triển doanh nghiệp; chỉ có quản trị minh bạch và giữ chữ tín mới có thể phát triển bền vững.'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Pursuit of Excellence' : 'Theo đuổi sự xuất sắc (Pursuit of Excellence)'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Pursue the best quality, to make the highest quality products with craftsmanship.'
+                            : 'Luôn hướng tới chất lượng tốt nhất, chế tác từng sản phẩm với tinh thần tỉ mỉ và chuẩn mực cao nhất.'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Universal Love' : 'Tận tâm &amp; Sẻ chia (Universal Love)'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Begin with oneself, learn to use caring language and caring expression, for oneself and for others.'
+                            : 'Bắt đầu từ chính bản thân, luôn lắng nghe, quan tâm và đồng hành cùng đồng nghiệp, đối tác và khách hàng.'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Win-win Cooperation' : 'Hợp tác cùng thắng (Win-win Cooperation)'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Cooperation is indispensable for development of modern society, and fighting alone is destined to fail.'
+                            : 'Hợp tác là nền tảng không thể thiếu trong xã hội hiện đại; đồng hành và chia sẻ lợi ích giúp mọi bên cùng phát triển.'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Practice' : 'Thực tiễn (Practice)'; ?></h3>
+                        <p><?php echo $is_en ? 'Be sure to think and do.' : 'Tư duy đi đôi với hành động thực tế hiệu quả.'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Innovation' : 'Đổi mới (Innovation)'; ?></h3>
+                        <p><?php echo $is_en ? 'Dare to be the first, try and create the new thing.' : 'Dám tiên phong, không ngừng thử nghiệm và sáng tạo những giải pháp mới.'; ?></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Organization -->
+    <section class="uc-about-6">
+        <div class="split-grid">
+            <div class="intro">
+                <div class="g-title">
+                    <h2><?php echo $is_en ? 'Organization' : 'Cơ cấu tổ chức R&amp;D'; ?></h2>
+                    <p><?php echo $is_en ? 'Product quality is strictly controlled' : 'Chất lượng sản phẩm được kiểm soát nghiêm ngặt'; ?></p>
+                </div>
+                <div class="list">
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Software Dept. and Hardware Dept.' : 'Phòng Phần mềm &amp; Phần cứng'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Responsible for development and tests of firmware for printer and printer mechanism'
+                            : 'Phụ trách nghiên cứu, phát triển và kiểm thử firmware cho máy in và cơ chế đầu in'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'DQA Dept.' : 'Phòng Đảm bảo chất lượng thiết kế (DQA)'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Responsible for reliability tests of printer and printer mechanism'
+                            : 'Phụ trách kiểm thử độ tin cậy, độ bền của máy in và cơ chế in'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Mechanical Dept.' : 'Phòng Cơ khí'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Responsible for appearance design and confirmation as well as mechanical structure design'
+                            : 'Phụ trách thiết kế kiểu dáng công nghiệp và kết cấu cơ khí chính xác'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'Engineering Dept.' : 'Phòng Kỹ thuật'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Responsible for product trial production, technical support, jig design and making, etc.'
+                            : 'Phụ trách sản xuất thử nghiệm, hỗ trợ kỹ thuật và chế tạo đồ gá sản xuất'; ?></p>
+                    </div>
+                    <div class="item">
+                        <h3><?php echo $is_en ? 'System Application Dept.' : 'Phòng Ứng dụng hệ thống'; ?></h3>
+                        <p><?php echo $is_en
+                            ? 'Responsible for system integration, driver/SDK development, and customer application solutions.'
+                            : 'Phụ trách tích hợp hệ thống, phát triển driver/SDK và giải pháp ứng dụng cho khách hàng.'; ?></p>
+                    </div>
+                </div>
+                <div class="tag-box">
+                    <div class="uc-tag red"><?php echo $is_en ? '400 + R&amp;D Staff' : '400+ Kỹ sư R&amp;D'; ?></div>
+                    <div class="uc-tag red"><?php echo $is_en ? '70% Bachelor Degree or above' : '70% trình độ Đại học trở lên'; ?></div>
+                </div>
+            </div>
+            <div class="img-box">
+                <img src="<?php echo esc_url($img_base . 'img766.jpg'); ?>" alt="HPRT Organization">
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<?php
+get_footer();

@@ -59,6 +59,11 @@ function hprt_vn_get_gallery_albums(): array {
     return is_array($saved) ? $saved : [];
 }
 
+function hprt_vn_get_exhibition_albums(): array {
+    $saved = get_option('hprt_vn_exhibition_albums', []);
+    return is_array($saved) ? $saved : [];
+}
+
 function hprt_vn_get_gallery_videos(): array {
     if (!get_option('hprt_vn_gallery_initialized', false)) {
         return hprt_vn_default_gallery_videos();
@@ -89,12 +94,13 @@ function hprt_vn_render_gallery_admin_page(): void {
     if (!current_user_can('edit_posts')) {
         wp_die('Không có quyền truy cập.');
     }
-    $albums = hprt_vn_get_gallery_albums();
-    $videos = hprt_vn_get_gallery_videos();
+    $albums     = hprt_vn_get_gallery_albums();
+    $ex_albums  = hprt_vn_get_exhibition_albums();
+    $videos     = hprt_vn_get_gallery_videos();
     ?>
     <div class="wrap hprt-dashboard-wrap">
         <?php if (isset($_GET['updated']) && $_GET['updated'] === '1') : ?>
-            <div class="notice notice-success is-dismissible inline" style="margin:0 0 16px;"><p>Đã lưu cấu hình Thư viện ảnh &amp; Video thành công.</p></div>
+            <div class="notice notice-success is-dismissible inline" style="margin:0 0 16px;"><p>Đã lưu cấu hình Thư viện ảnh, Triển lãm &amp; Video thành công.</p></div>
         <?php endif; ?>
 
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="hprtGalleryForm">
@@ -102,24 +108,26 @@ function hprt_vn_render_gallery_admin_page(): void {
             <input type="hidden" name="action" value="hprt_save_gallery">
 
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
-                <h1 style="margin:0;">Quản lý Thư viện ảnh &amp; Video</h1>
+                <h1 style="margin:0;">Quản lý Thư viện ảnh, Triển lãm &amp; Video</h1>
                 <button type="submit" class="button button-primary button-large">Lưu cấu hình Thư viện</button>
             </div>
 
             <div class="hprt-card" style="padding:20px;margin-bottom:24px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-                    <h2 style="margin:0;font-size:16px;">Các nhóm hình ảnh (Phòng trưng bày)</h2>
-                    <button type="button" class="button" id="hprtAddAlbumBtn">+ Thêm nhóm ảnh</button>
+                    <h2 style="margin:0;font-size:16px;">Các nhóm hình ảnh — Thư viện (Gallery)</h2>
+                    <button type="button" class="button hprt-add-album-btn" data-container="#hprtAlbumsContainer" data-prefix="albums">+ Thêm nhóm ảnh</button>
                 </div>
 
                 <div id="hprtAlbumsContainer" style="display:flex;flex-direction:column;gap:16px;">
                     <?php foreach ($albums as $a_idx => $album) :
-                        $a_title  = (string) ($album['title'] ?? '');
-                        $a_images = is_array($album['images'] ?? null) ? $album['images'] : [];
+                        $a_title    = (string) ($album['title'] ?? '');
+                        $a_title_en = (string) ($album['title_en'] ?? '');
+                        $a_images   = is_array($album['images'] ?? null) ? $album['images'] : [];
                     ?>
-                        <div class="hprt-album-box" data-album-idx="<?php echo (int) $a_idx; ?>" style="border:1px solid #e2e8f0;border-radius:10px;padding:16px;background:#f8fafc;">
-                            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-                                <input type="text" name="albums[<?php echo (int) $a_idx; ?>][title]" value="<?php echo esc_attr($a_title); ?>" placeholder="Tiêu đề nhóm ảnh (vd: NRF 2020, GITEX 2019...)" style="flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;">
+                        <div class="hprt-album-box" data-prefix="albums" data-album-idx="<?php echo (int) $a_idx; ?>" style="border:1px solid #e2e8f0;border-radius:10px;padding:16px;background:#f8fafc;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+                                <input type="text" name="albums[<?php echo (int) $a_idx; ?>][title]" value="<?php echo esc_attr($a_title); ?>" placeholder="Tiêu đề Tiếng Việt (vd: QUẦY LỄ TÂN)" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;">
+                                <input type="text" name="albums[<?php echo (int) $a_idx; ?>][title_en]" value="<?php echo esc_attr($a_title_en); ?>" placeholder="Tiêu đề Tiếng Anh (vd: RECEPTION)" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">
                                 <button type="button" class="button hprt-pick-album-imgs">+ Chọn / Tải ảnh</button>
                                 <button type="button" class="button hprt-remove-album" style="color:#dc2626;border-color:#fca5a5;">Xóa nhóm</button>
                             </div>
@@ -127,6 +135,37 @@ function hprt_vn_render_gallery_admin_page(): void {
                                 <?php foreach ($a_images as $img_url) : ?>
                                     <div class="hprt-album-img-item" style="position:relative;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff;height:96px;">
                                         <input type="hidden" name="albums[<?php echo (int) $a_idx; ?>][images][]" value="<?php echo esc_attr($img_url); ?>">
+                                        <img src="<?php echo esc_url($img_url); ?>" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
+                                        <button type="button" class="hprt-remove-album-img" title="Xóa ảnh" style="position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,0.65);color:#fff;cursor:pointer;line-height:1;">&times;</button>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <div class="hprt-card" style="padding:20px;margin-bottom:24px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                    <h2 style="margin:0;font-size:16px;">Các nhóm hình ảnh — Triển lãm (Exhibition)</h2>
+                    <button type="button" class="button hprt-add-album-btn" data-container="#hprtExhibitionContainer" data-prefix="exhibition_albums">+ Thêm nhóm triển lãm</button>
+                </div>
+
+                <div id="hprtExhibitionContainer" style="display:flex;flex-direction:column;gap:16px;">
+                    <?php foreach ($ex_albums as $e_idx => $album) :
+                        $e_title  = (string) ($album['title'] ?? '');
+                        $e_images = is_array($album['images'] ?? null) ? $album['images'] : [];
+                    ?>
+                        <div class="hprt-album-box" data-prefix="exhibition_albums" data-album-idx="<?php echo (int) $e_idx; ?>" style="border:1px solid #e2e8f0;border-radius:10px;padding:16px;background:#f8fafc;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+                                <input type="text" name="exhibition_albums[<?php echo (int) $e_idx; ?>][title]" value="<?php echo esc_attr($e_title); ?>" placeholder="Tên triển lãm (vd: NRF 2020, GITEX 2019...)" style="flex:1;min-width:220px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;">
+                                <button type="button" class="button hprt-pick-album-imgs">+ Chọn / Tải ảnh</button>
+                                <button type="button" class="button hprt-remove-album" style="color:#dc2626;border-color:#fca5a5;">Xóa nhóm</button>
+                            </div>
+                            <div class="hprt-album-imgs-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;">
+                                <?php foreach ($e_images as $img_url) : ?>
+                                    <div class="hprt-album-img-item" style="position:relative;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff;height:96px;">
+                                        <input type="hidden" name="exhibition_albums[<?php echo (int) $e_idx; ?>][images][]" value="<?php echo esc_attr($img_url); ?>">
                                         <img src="<?php echo esc_url($img_url); ?>" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
                                         <button type="button" class="hprt-remove-album-img" title="Xóa ảnh" style="position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,0.65);color:#fff;cursor:pointer;line-height:1;">&times;</button>
                                     </div>
@@ -171,20 +210,29 @@ function hprt_vn_render_gallery_admin_page(): void {
 
     <script>
     jQuery(function ($) {
-        var nextAlbumIdx = <?php echo count($albums); ?>;
+        var nextAlbumIdx = {
+            albums: <?php echo count($albums); ?>,
+            exhibition_albums: <?php echo count($ex_albums); ?>
+        };
         var nextVideoIdx = <?php echo count($videos); ?>;
 
-        $('#hprtAddAlbumBtn').on('click', function () {
-            var idx = nextAlbumIdx++;
-            var html = '<div class="hprt-album-box" data-album-idx="' + idx + '" style="border:1px solid #e2e8f0;border-radius:10px;padding:16px;background:#f8fafc;">' +
-                '<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">' +
-                    '<input type="text" name="albums[' + idx + '][title]" value="" placeholder="Tiêu đề nhóm ảnh (vd: NRF 2020, GITEX 2019...)" style="flex:1;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;">' +
+        $('.hprt-add-album-btn').on('click', function () {
+            var prefix = $(this).data('prefix');
+            var $container = $($(this).data('container'));
+            var idx = nextAlbumIdx[prefix]++;
+            var extraEn = prefix === 'albums'
+                ? '<input type="text" name="' + prefix + '[' + idx + '][title_en]" value="" placeholder="Tiêu đề Tiếng Anh" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;">'
+                : '';
+            var html = '<div class="hprt-album-box" data-prefix="' + prefix + '" data-album-idx="' + idx + '" style="border:1px solid #e2e8f0;border-radius:10px;padding:16px;background:#f8fafc;">' +
+                '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">' +
+                    '<input type="text" name="' + prefix + '[' + idx + '][title]" value="" placeholder="Tiêu đề nhóm ảnh..." style="flex:1;min-width:180px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;">' +
+                    extraEn +
                     '<button type="button" class="button hprt-pick-album-imgs">+ Chọn / Tải ảnh</button>' +
                     '<button type="button" class="button hprt-remove-album" style="color:#dc2626;border-color:#fca5a5;">Xóa nhóm</button>' +
                 '</div>' +
                 '<div class="hprt-album-imgs-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;"></div>' +
             '</div>';
-            $('#hprtAlbumsContainer').append(html);
+            $container.append(html);
         });
 
         $(document).on('click', '.hprt-remove-album', function () {
@@ -197,6 +245,7 @@ function hprt_vn_render_gallery_admin_page(): void {
 
         $(document).on('click', '.hprt-pick-album-imgs', function () {
             var $box = $(this).closest('.hprt-album-box');
+            var prefix = $box.data('prefix') || 'albums';
             var idx = $box.data('album-idx');
             var $grid = $box.find('.hprt-album-imgs-grid');
             var frame = wp.media({
@@ -209,7 +258,7 @@ function hprt_vn_render_gallery_admin_page(): void {
                 selection.forEach(function (att) {
                     if (!att.url) return;
                     var itemHtml = '<div class="hprt-album-img-item" style="position:relative;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff;height:96px;">' +
-                        '<input type="hidden" name="albums[' + idx + '][images][]" value="' + $('<div>').text(att.url).html() + '">' +
+                        '<input type="hidden" name="' + prefix + '[' + idx + '][images][]" value="' + $('<div>').text(att.url).html() + '">' +
                         '<img src="' + $('<div>').text(att.url).html() + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">' +
                         '<button type="button" class="hprt-remove-album-img" title="Xóa ảnh" style="position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,0.65);color:#fff;cursor:pointer;line-height:1;">&times;</button>' +
                     '</div>';
@@ -270,29 +319,8 @@ add_action('admin_post_hprt_save_gallery', function (): void {
     }
     check_admin_referer('hprt_vn_save_gallery');
 
-    $raw_albums = isset($_POST['albums']) && is_array($_POST['albums']) ? $_POST['albums'] : [];
-    $clean_albums = [];
-    foreach ($raw_albums as $album) {
-        if (!is_array($album)) {
-            continue;
-        }
-        $title = sanitize_text_field(wp_unslash((string) ($album['title'] ?? '')));
-        $imgs  = [];
-        if (isset($album['images']) && is_array($album['images'])) {
-            foreach ($album['images'] as $u) {
-                $clean_u = esc_url_raw(wp_unslash((string) $u));
-                if ($clean_u !== '') {
-                    $imgs[] = $clean_u;
-                }
-            }
-        }
-        if ($title !== '' || !empty($imgs)) {
-            $clean_albums[] = [
-                'title'  => $title,
-                'images' => $imgs,
-            ];
-        }
-    }
+    $clean_albums = hprt_vn_sanitize_album_list($_POST['albums'] ?? []);
+    $clean_ex     = hprt_vn_sanitize_album_list($_POST['exhibition_albums'] ?? []);
 
     $raw_videos = isset($_POST['videos']) && is_array($_POST['videos']) ? $_POST['videos'] : [];
     $clean_videos = [];
@@ -315,9 +343,44 @@ add_action('admin_post_hprt_save_gallery', function (): void {
     }
 
     update_option('hprt_vn_gallery_albums', $clean_albums);
+    update_option('hprt_vn_exhibition_albums', $clean_ex);
     update_option('hprt_vn_gallery_videos', $clean_videos);
     update_option('hprt_vn_gallery_initialized', true);
 
     wp_safe_redirect(admin_url('admin.php?page=hprt-gallery&updated=1'));
     exit;
 });
+
+function hprt_vn_sanitize_album_list($raw_albums): array {
+    if (!is_array($raw_albums)) {
+        return [];
+    }
+    $clean = [];
+    foreach ($raw_albums as $album) {
+        if (!is_array($album)) {
+            continue;
+        }
+        $title    = sanitize_text_field(wp_unslash((string) ($album['title'] ?? '')));
+        $title_en = sanitize_text_field(wp_unslash((string) ($album['title_en'] ?? '')));
+        $imgs     = [];
+        if (isset($album['images']) && is_array($album['images'])) {
+            foreach ($album['images'] as $u) {
+                $clean_u = esc_url_raw(wp_unslash((string) $u));
+                if ($clean_u !== '') {
+                    $imgs[] = $clean_u;
+                }
+            }
+        }
+        if ($title !== '' || $title_en !== '' || !empty($imgs)) {
+            $entry = [
+                'title'  => $title,
+                'images' => $imgs,
+            ];
+            if ($title_en !== '') {
+                $entry['title_en'] = $title_en;
+            }
+            $clean[] = $entry;
+        }
+    }
+    return $clean;
+}
